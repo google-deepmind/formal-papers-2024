@@ -54,5 +54,12 @@ status:
   sorry_count: 0
   sorry_in_definitions: 0
 
+fidelity:
+  divergences: >-
+    The lower bounds in Section 3 are stated without proof and are false
+    for small p; the formalization proves the upper bounds and refutes
+    Theorems 3.1–3.3 and their lower bounds with explicit counterexamples.
+    See README, Formalization Notes.
+
 review:
   status: "agent-reviewed"

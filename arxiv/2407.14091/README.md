@@ -45,7 +45,7 @@ All declarations are proved without `sorry` and depend only on standard Lean axi
     `minDegreeAt_le_choose_of_sized_intersecting` (Theorem 1.1), existential and `Fin n`
     corollaries, `1`-star tightness (`starFamily_minDegreeAt_eq`,
     `exists_tight_dDegree_ekr_family`), and the open conjecture `MinDegreeEkrConjecture`
-    (Conjecture 4.1) with verified $d \in \{0, 2\}$ cases.
+    (Conjecture 4.1) with verified $d \in \{0, 1, 2\}$ cases.
   - `Witnesses.lean` — `(6, 3, 2)` design threshold counterexample, `(7, 3, 2)` Fano-plane tight
     non-star family, and Chvátal $d \ge 1$ counterexample on `Fin (2 * m + 1)`.
   - `Papers/arxiv_2407_14091.lean` — umbrella module re-exporting all paper modules.
@@ -65,7 +65,7 @@ All declarations are proved without `sorry` and depend only on standard Lean axi
 | Proof of Theorem 1.1, Eq. (1) | `Papers.arxiv_2407_14091.quadratic_intersecting_lt_minDegree` | `Papers.arxiv_2407_14091.MainTheorem` |
 | Theorem 1.1 | `Papers.arxiv_2407_14091.minDegreeAt_le_choose_of_sized_intersecting`, `Papers.arxiv_2407_14091.exists_starAt_card_le_choose_of_sized_intersecting`, `Papers.arxiv_2407_14091.minDegreeAt_le_choose_of_sized_intersecting_fin` | `Papers.arxiv_2407_14091.MainTheorem` |
 | $1$-star tightness (Sections 1, 4) | `Papers.arxiv_2407_14091.starFamily_minDegreeAt_eq`, `Papers.arxiv_2407_14091.exists_tight_dDegree_ekr_family` | `Papers.arxiv_2407_14091.MainTheorem` |
-| Conjecture 4.1 | `Papers.arxiv_2407_14091.MinDegreeEkrConjectureFor`, `Papers.arxiv_2407_14091.MinDegreeEkrConjecture`, `Papers.arxiv_2407_14091.minDegreeEkrConjectureFor_zero`, `Papers.arxiv_2407_14091.minDegreeEkrConjectureFor_two` | `Papers.arxiv_2407_14091.MainTheorem` |
+| Conjecture 4.1 | `Papers.arxiv_2407_14091.MinDegreeEkrConjectureFor`, `Papers.arxiv_2407_14091.MinDegreeEkrConjecture`, `Papers.arxiv_2407_14091.minDegreeEkrConjectureFor_zero`, `Papers.arxiv_2407_14091.minDegreeEkrConjectureFor_one`, `Papers.arxiv_2407_14091.minDegreeEkrConjectureFor_two` | `Papers.arxiv_2407_14091.MainTheorem` |
 | Section 1 $(6, 3, 2)$ counterexample | `Papers.arxiv_2407_14091.designSixThreeTwo`, `Papers.arxiv_2407_14091.designSixThreeTwo_counterexample` | `Papers.arxiv_2407_14091.Witnesses` |
 | Section 4 $(7, 3, 2)$ Fano family | `Papers.arxiv_2407_14091.fanoSevenThreeTwo`, `Papers.arxiv_2407_14091.fanoSevenThreeTwo_tight_non_star` | `Papers.arxiv_2407_14091.Witnesses` |
 | Section 4 Chvátal $d \ge 1$ construction | `Papers.arxiv_2407_14091.chvatal_dDegree_counterexample` | `Papers.arxiv_2407_14091.Witnesses` |
@@ -76,7 +76,7 @@ All substantive results of `arXiv:2407.14091v1` (Theorem 1.1, Lemmas 3.1–3.3, 
 
 - Theorem 1.1 and Lemmas 3.2–3.3 are stated over an arbitrary finite ground type `[Fintype α] [DecidableEq α]`, with an explicit `Fin n` specialization `minDegreeAt_le_choose_of_sized_intersecting_fin` for Theorem 1.1.
 - In Lemma 3.3 (`spectral_minDegree_ineq` and `spectral_minDegree_ineq_strict`), the paper's standing range assumptions $d < k$ and $2k \le n$ are stated explicitly as hypotheses.
-- Conjecture 4.1 is stated as `Prop` predicates (`MinDegreeEkrConjectureFor` and `MinDegreeEkrConjecture`) without assuming any axiom, together with verified proofs for the $d = 0$ and $d = 2$ cases.
+- Conjecture 4.1 is stated as `Prop` predicates (`MinDegreeEkrConjectureFor` and `MinDegreeEkrConjecture`) without assuming any axiom, together with verified proofs for $d = 0, 1, 2$. The $d = 1$ proof recovers the inequality from [Huang and Zhao, Theorem 1.1](https://arxiv.org/abs/1605.07535) by reusing the spectral argument; the equality classification is not formalized here.
 
 ## Building
 

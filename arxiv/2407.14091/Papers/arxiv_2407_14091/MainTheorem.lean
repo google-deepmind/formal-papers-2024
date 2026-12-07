@@ -44,7 +44,7 @@ We also formalize:
   `\delta_d(\mathcal{F}) = \binom{n - d - 1}{k - d - 1}`.
 - Conjecture 4.1 (`MinDegreeEkrConjectureFor`, `MinDegreeEkrConjecture`) formulated
   under standard Lean axioms as `Prop` predicates, together with unconditional verifications for
-  `d = 0` and `d = 2`.
+  `d = 0`, `d = 1`, and `d = 2`.
 
 ## Main declarations
 
@@ -61,7 +61,8 @@ We also formalize:
   exact `minDegreeAt` evaluation on `1`-stars and joint intended-domain non-vacuity witness.
 - `Papers.arxiv_2407_14091.MinDegreeEkrConjectureFor`,
   `Papers.arxiv_2407_14091.MinDegreeEkrConjecture`: open conjecture (Conjecture 4.1, under standard
-  Lean axioms), with `minDegreeEkrConjectureFor_zero` and `minDegreeEkrConjectureFor_two`.
+  Lean axioms), with `minDegreeEkrConjectureFor_zero`,
+  `minDegreeEkrConjectureFor_one`, and `minDegreeEkrConjectureFor_two`.
 
 ## Source correspondence
 
@@ -76,10 +77,11 @@ Anchored to `arXiv:2407.14091v1`:
 - Tightness by `1`-stars (lines 73, 122–125, 288):
   `Papers.arxiv_2407_14091.starFamily_minDegreeAt_eq`,
   `Papers.arxiv_2407_14091.exists_tight_dDegree_ekr_family`.
-- Conjecture 4.1 and $d \in \{0, 2\}$ cases (lines 291–295):
+- Conjecture 4.1 and $d \in \{0, 1, 2\}$ cases (lines 291–295):
   `Papers.arxiv_2407_14091.MinDegreeEkrConjectureFor`,
   `Papers.arxiv_2407_14091.MinDegreeEkrConjecture`,
   `Papers.arxiv_2407_14091.minDegreeEkrConjectureFor_zero`,
+  `Papers.arxiv_2407_14091.minDegreeEkrConjectureFor_one`,
   `Papers.arxiv_2407_14091.minDegreeEkrConjectureFor_two`.
 -/
 
@@ -619,12 +621,10 @@ private lemma quadratic_factor_identities {n k d : ℕ} (hd : 1 ≤ d) (hdk : d 
       _ = (k : ℝ) * ((n : ℝ) - (d : ℝ)) * ((n - d).choose d : ℝ) * (n.choose k : ℝ) *
               ((n - d - 1).choose (k - d - 1) : ℝ) ^ 2 * (n.choose d : ℝ) := by ring
 
-/-- Quadratic inequality `\label{imp_ineq}` derived from `spectral_intersecting_ineq`,
-`spectral_minDegree_ineq_strict`, and `technical_falling_factorial_ineq` under the assumption
-`(n - d - 1).choose (k - d - 1) < ℱ.minDegreeAt d`. -/
-theorem quadratic_intersecting_lt_minDegree {α : Type*} [Fintype α] [DecidableEq α]
-    {ℱ : Finset (Finset α)} {k d : ℕ} (hd : 2 ≤ d) (hdk : d < k)
-    (hn : 2 * k + 2 * d - 3 ≤ Fintype.card α) (hsz : (ℱ : Set (Finset α)).Sized k)
+private theorem quadratic_intersecting_lt_minDegree_aux {α : Type*} [Fintype α] [DecidableEq α]
+    {ℱ : Finset (Finset α)} {k d : ℕ} (hd1 : 1 ≤ d) (hdk : d < k)
+    (h2k : 2 * k + 1 ≤ Fintype.card α) (hn : 2 * k + 2 * d - 3 ≤ Fintype.card α)
+    (hsz : (ℱ : Set (Finset α)).Sized k)
     (hint : (ℱ : Set (Finset α)).Intersecting)
     (hdeg : (Fintype.card α - d - 1).choose (k - d - 1) < ℱ.minDegreeAt d) :
     0 <
@@ -633,8 +633,6 @@ theorem quadratic_intersecting_lt_minDegree {α : Type*} [Fintype α] [Decidable
           (((Fintype.card α).choose d : ℝ) / (k.choose d : ℝ))) := by
   set n := Fintype.card α
   set v := Johnson.sliceIndicator k ℱ
-  have hd1 : 1 ≤ d := by omega
-  have h2k : 2 * k + 1 ≤ n := by omega
   have hspec1 := spectral_intersecting_ineq hd1 hdk h2k hsz hint
   have hspec2 := spectral_minDegree_ineq_strict hdk (by omega) hsz hdeg
   have h1_rew :
@@ -774,19 +772,32 @@ theorem quadratic_intersecting_lt_minDegree {α : Type*} [Fintype α] [Decidable
     nlinarith [hfactor, h0_pos]
   exact (mul_pos_iff_of_pos_left hA_pos).mp hprod_pos
 
-/-! ### 3. Main $d$-degree Erdős–Ko–Rado theorem (`\label{thm_main}`) -/
-
-/-- **Main Theorem (`\label{thm_main}`)**: for any finite type `α` and integers `2 ≤ d < k` with
-`2 * k + 2 * d - 3 ≤ Fintype.card α`, every `k`-uniform intersecting family `ℱ : Finset (Finset α)`
-satisfies `ℱ.minDegreeAt d ≤ (Fintype.card α - d - 1).choose (k - d - 1)`. -/
-theorem minDegreeAt_le_choose_of_sized_intersecting {α : Type*} [Fintype α] [DecidableEq α]
+/-- Quadratic inequality `\label{imp_ineq}` derived from `spectral_intersecting_ineq`,
+`spectral_minDegree_ineq_strict`, and `technical_falling_factorial_ineq` under the assumption
+`(n - d - 1).choose (k - d - 1) < ℱ.minDegreeAt d`. -/
+theorem quadratic_intersecting_lt_minDegree {α : Type*} [Fintype α] [DecidableEq α]
     {ℱ : Finset (Finset α)} {k d : ℕ} (hd : 2 ≤ d) (hdk : d < k)
     (hn : 2 * k + 2 * d - 3 ≤ Fintype.card α) (hsz : (ℱ : Set (Finset α)).Sized k)
+    (hint : (ℱ : Set (Finset α)).Intersecting)
+    (hdeg : (Fintype.card α - d - 1).choose (k - d - 1) < ℱ.minDegreeAt d) :
+    0 <
+      ((#ℱ : ℝ) - ((Fintype.card α - 1).choose (k - 1) : ℝ)) *
+        ((#ℱ : ℝ) - ((Fintype.card α - d - 1).choose (k - d - 1) : ℝ) *
+          (((Fintype.card α).choose d : ℝ) / (k.choose d : ℝ))) :=
+  quadratic_intersecting_lt_minDegree_aux (by omega) hdk (by omega) hn hsz hint hdeg
+
+/-! ### 3. Main $d$-degree Erdős–Ko–Rado theorem (`\label{thm_main}`) -/
+
+private theorem minDegreeAt_le_choose_of_sized_intersecting_aux {α : Type*}
+    [Fintype α] [DecidableEq α]
+    {ℱ : Finset (Finset α)} {k d : ℕ} (hd1 : 1 ≤ d) (hdk : d < k)
+    (h2k : 2 * k + 1 ≤ Fintype.card α) (hn : 2 * k + 2 * d - 3 ≤ Fintype.card α)
+    (hsz : (ℱ : Set (Finset α)).Sized k)
     (hint : (ℱ : Set (Finset α)).Intersecting) :
     ℱ.minDegreeAt d ≤ (Fintype.card α - d - 1).choose (k - d - 1) := by
   by_contra hlt
   have hdeg : (Fintype.card α - d - 1).choose (k - d - 1) < ℱ.minDegreeAt d := Nat.lt_of_not_le hlt
-  have hquad := quadratic_intersecting_lt_minDegree hd hdk hn hsz hint hdeg
+  have hquad := quadratic_intersecting_lt_minDegree_aux hd1 hdk h2k hn hsz hint hdeg
   have hdc_nat : (Fintype.card α - d - 1).choose (k - d - 1) * (Fintype.card α).choose d <
       k.choose d * #ℱ :=
     Finset.lt_card_mul_choose_of_lt_minDegreeAt (by omega : d ≤ Fintype.card α) hsz hdeg
@@ -813,6 +824,16 @@ theorem minDegreeAt_le_choose_of_sized_intersecting {α : Type*} [Fintype α] [D
         0 :=
     mul_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr hekr_real) (sub_nonneg.mpr hdc_real.le)
   linarith
+
+/-- **Main Theorem (`\label{thm_main}`)**: for any finite type `α` and integers `2 ≤ d < k` with
+`2 * k + 2 * d - 3 ≤ Fintype.card α`, every `k`-uniform intersecting family `ℱ : Finset (Finset α)`
+satisfies `ℱ.minDegreeAt d ≤ (Fintype.card α - d - 1).choose (k - d - 1)`. -/
+theorem minDegreeAt_le_choose_of_sized_intersecting {α : Type*} [Fintype α] [DecidableEq α]
+    {ℱ : Finset (Finset α)} {k d : ℕ} (hd : 2 ≤ d) (hdk : d < k)
+    (hn : 2 * k + 2 * d - 3 ≤ Fintype.card α) (hsz : (ℱ : Set (Finset α)).Sized k)
+    (hint : (ℱ : Set (Finset α)).Intersecting) :
+    ℱ.minDegreeAt d ≤ (Fintype.card α - d - 1).choose (k - d - 1) :=
+  minDegreeAt_le_choose_of_sized_intersecting_aux (by omega) hdk (by omega) hn hsz hint
 
 /-- Existential `d`-subset formulation of the main theorem: under `2 ≤ d < k` and
 `2 * k + 2 * d - 3 ≤ Fintype.card α`, there exists `S : Finset α` with `#S = d` contained in at
@@ -937,7 +958,7 @@ theorem exists_tight_dDegree_ekr_family {α : Type*} [Fintype α] [DecidableEq �
   exact ⟨Finset.starFamily x₀ k, Finset.sized_starFamily x₀ k,
     Finset.intersecting_starFamily x₀ k, starFamily_minDegreeAt_eq x₀ hdk (by omega)⟩
 
-/-! ### 5. Conjecture `\label{main_conj}` and verified cases $d \in \{0, 2\}$ -/
+/-! ### 5. Conjecture `\label{main_conj}` and verified cases $d \in \{0, 1, 2\}$ -/
 
 /-- The `d`-degree Erdős–Ko–Rado conjecture (`\label{main_conj}` specialized to fixed `d`):
 for every `k > d`, `n ≥ 2 * k + 1`, and intersecting `k`-uniform family `ℱ` on a finite ground
@@ -970,6 +991,12 @@ theorem minDegreeEkrConjectureFor_zero : MinDegreeEkrConjectureFor 0 := by
   intro α _ _ ℱ k h0k hn hsz hint
   rw [Finset.minDegreeAt_zero, Nat.sub_zero]
   exact Finset.card_le_choose_pred_of_sized_intersecting (by omega) (by omega) hsz hint
+
+/-- Verification of Conjecture 4.1 for $d = 1$ (the Huang–Zhao bound).
+The higher harmonic correction has an empty index range in this case. -/
+theorem minDegreeEkrConjectureFor_one : MinDegreeEkrConjectureFor 1 := by
+  intro α _ _ ℱ k h1k hn hsz hint
+  exact minDegreeAt_le_choose_of_sized_intersecting_aux le_rfl h1k hn (by omega) hsz hint
 
 /-- Verification of `\label{main_conj}` for `d = 2` via
 `minDegreeAt_le_choose_of_sized_intersecting` and `2 * k + 2 * 2 - 3 = 2 * k + 1`. -/

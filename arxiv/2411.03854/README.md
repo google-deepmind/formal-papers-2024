@@ -22,6 +22,16 @@ infrastructure from `Mathlib`, `TauCeti`, and `PaperLib`.
 
 ## Scope & Summary of Results
 
+### Counterexamples to Problems 1.1 and 1.2
+
+[`CyclicPdCounterexample.lean`](Papers/arxiv_2411_03854/CyclicPdCounterexample.lean)
+proves the negations of `PdTilingImpliesProperTilingProblem` and
+`PdTilingCovenMeyerowitzProblem`. A single 60-point set in `ZMod 1800` has a pd-tiling
+complement and fails `(T1)`. The necessary `(T1)` condition excludes a proper tiling
+complement. The construction is from Pietro Bogani's AI-assisted Weak Tiling project.
+The Lean proofs use OpenAI Codex and OpenAI Batch assistance and build on the original
+authors’ definitions, Mathlib and PaperLib. Both negations use the standard Lean axioms.
+
 Every mathematical definition, theorem, proposition, lemma, corollary, and proof in the compiled
 source (`Final_version.tex`) is formalized inside
 `namespace Papers.arxiv_2411_03854` under standard Lean axioms:

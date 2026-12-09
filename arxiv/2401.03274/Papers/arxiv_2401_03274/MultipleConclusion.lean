@@ -12,7 +12,7 @@ module
 -/
 
 public import Papers.arxiv_2401_03274.Defs
-public import PaperLib.Logic.MatrixLogic.FilterDuality
+public import Papers.arxiv_2401_03274.Prerequisites.Logic.MatrixLogic.FilterDuality
 
 /-!
 # Multiple-Conclusion ($\textsc{Set-Set}$) Calculi, Rooted-Tree Derivations, and Filter Duality

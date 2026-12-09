@@ -18,9 +18,9 @@ import Mathlib.Analysis.Complex.ExponentialBounds
 import TauCeti.Probability.ProbabilityMassFunction.Finite
 
 /-!
-# Strict Three-Letter Gap and Case-2 Refutation of Lemma 1
+# Strict Three-Letter Gap and Full-Infimum Refutation of Lemma 1
 
-Formal counterexamples and Case-2 full-infimum refutation for Lemma 1
+Formal counterexamples and full-infimum refutation for Lemma 1
 (`\label{lemma:information-structure}`, Eqs. `\eqref{NRDF-simplified}`–`\eqref{CondMI-3-letter}`)
 of `arXiv:2411.11698v1`, proved under standard Lean axioms.
 
@@ -35,7 +35,7 @@ of `arXiv:2411.11698v1`, proved under standard Lean axioms.
   `Papers.arxiv_2411_11698.strictGapDistortion` (`_def`),
   `Papers.arxiv_2411_11698.strictGapThreshold` (`_def`),
   `Papers.arxiv_2411_11698.lemma_informationStructure_standing_nonvacuous`,
-  `Papers.arxiv_2411_11698.lemma_informationStructure_disproof`: Case-2 refutation under
+  `Papers.arxiv_2411_11698.lemma_informationStructure_disproof`: full-infimum refutation under
   strictly positive standing source, nonnegative distortion, and strictly positive feasibility
   hypotheses (`main.tex:231-246`).
 
@@ -761,7 +761,7 @@ private lemma threeLetterDirectedInfo_strictGap_ge
     linarith
   linarith [Real.log_two_gt_d9]
 
-/-- Case-2 full-infimum disproof of Lemma 1 (`\label{lemma:information-structure}`,
+/-- Full-infimum disproof of Lemma 1 (`\label{lemma:information-structure}`,
 `\eqref{NRDF-simplified}`–`\eqref{CondMI-3-letter}`) under all standing positivity and
 nonemptiness hypotheses on `(strictGapSource, strictGapDistortion, strictGapThreshold)`:
 both the normalized NRDF values and the raw infima over $\mathcal{Q}_{[0,2]}(D)$ and

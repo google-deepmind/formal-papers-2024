@@ -36,6 +36,11 @@ related_formalizations:
     relationship: "builds-on"
   - id: "https://github.com/leanprover-community/mathlib4"
     relationship: "builds-on"
+  - id: "https://github.com/JetBrains/arend-lib/tree/master/src/Topology/CoverSpace"
+    name: "JetBrains/arend-lib Topology.CoverSpace (Arend formalization by Valery Isaev)"
+    relationship: "independent"
+    url: "https://github.com/JetBrains/arend-lib/tree/master/src/Topology/CoverSpace"
+    note: "Author's original Arend formalization in arend-lib (src/Topology/CoverSpace.ard and src/Topology/CoverSpace/*) accompanying arXiv:2412.20835 (2024); this Lean 4 package is an independent AI-generated formalization from the paper."
 
 automation:
   methods:

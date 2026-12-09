@@ -13,7 +13,7 @@ module
 public import PaperLib.Logic.Substructural.BunchedLogic.BaseExtension
 public import PaperLib.Logic.Substructural.BunchedLogic.Bunch
 public import PaperLib.Logic.Intuitionistic.BaseExtension
-public import PaperLib.Logic.LinearLogic.BaseExtension
+public import Papers.arxiv_2402_09217.Prerequisites.Logic.LinearLogic.BaseExtension
 public import Mathlib.Algebra.Order.Monoid.Unbundled.Defs
 public import Mathlib.Order.Defs.Unbundled
 public import Mathlib.Order.UpperLower.Principal

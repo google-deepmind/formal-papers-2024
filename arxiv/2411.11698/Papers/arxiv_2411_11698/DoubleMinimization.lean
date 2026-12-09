@@ -17,9 +17,9 @@ public import PaperLib.InformationTheory.RateDistortion.BlahutArimoto
 import TauCeti.Probability.ProbabilityMassFunction.Finite
 
 /-!
-# Double Minimization Characterization and Exponential Boltzmann Tilting (Lemma 2)
+# Double Minimization Characterization and Exponential Boltzmann Tilting (Lemma 4)
 
-Formalization of Lemma 2 (`\label{lemma:double-min}`, Eqs. `\eqref{DM-CostToGo}`,
+Formalization of Lemma 4 (`\label{lemma:double-min}`, Eqs. `\eqref{DM-CostToGo}`,
 `\eqref{AM-output}`, `\eqref{AM-policy}`) and the distortion parameterization
 (`\eqref{distortion-point-s}`) from Section III.B of `arXiv:2411.11698v1`.
 
@@ -38,7 +38,7 @@ Formalization of Lemma 2 (`\label{lemma:double-min}`, Eqs. `\eqref{DM-CostToGo}`
   `Papers.arxiv_2411_11698.doubleMinObj_optimalTestChannel_eq`,
   `Papers.arxiv_2411_11698.doubleMinObj_optimalTestChannel_le`,
   `Papers.arxiv_2411_11698.optimalDistortion_eq`: exact KL-divergence identities, double
-  minimization characterizations (Lemma 2, `\eqref{DM-CostToGo}`),
+  minimization characterizations (Lemma 4, `\eqref{DM-CostToGo}`),
   and distortion parameterization (`\eqref{distortion-point-s}`).
 
 ## Source correspondence
@@ -336,7 +336,7 @@ theorem doubleMinObj_optimalOutputDist_eq_stageLagrangian
   rw [doubleMinObj_eq_baObjective_add, stageLagrangian_eq_rdLagrangian_add,
     optimalOutputDist_def, baObjective_channelOutputPMF_eq_rdLagrangian]
 
-/-- Exact KL-divergence excess identity for the inner minimization of Lemma 2
+/-- Exact KL-divergence excess identity for the inner minimization of Lemma 4
 (`\label{lemma:double-min}`, `\eqref{AM-output}`): for any output distribution $q$ dominating
 $q^* = \mathrm{optimalOutputDist}\;\mathrm{src}\;t\;\mathrm{belief}\;W$,
 $\mathrm{doubleMinObj}(W, q) = \mathrm{stageLagrangian}(W) + \sum_y q^*(y) \log(q^*(y) / q(y))$. -/
@@ -360,7 +360,7 @@ theorem doubleMinObj_eq_stageLagrangian_add_klDiv
     (beliefPredictedInput src t belief) (effDistortion ρ t s costToGoNext) 1 W q hdom
   linarith
 
-/-- Inner minimization inequality of Lemma 2 (`\label{lemma:double-min}`, `\eqref{AM-output}`):
+/-- Inner minimization inequality of Lemma 4 (`\label{lemma:double-min}`, `\eqref{AM-output}`):
 for any fixed test channel $W$, `optimalOutputDist src t belief W` minimizes `doubleMinObj` over
 all output distributions $q$. -/
 theorem stageLagrangian_le_doubleMinObj
@@ -380,7 +380,7 @@ theorem stageLagrangian_le_doubleMinObj
     (beliefPredictedInput src t belief) (effDistortion ρ t s costToGoNext) 1 W q hdom
   linarith
 
-/-- Inner infimum characterization of Lemma 2 (`\label{lemma:double-min}`, `\eqref{DM-CostToGo}`):
+/-- Inner infimum characterization of Lemma 4 (`\label{lemma:double-min}`, `\eqref{DM-CostToGo}`):
 for any fixed test channel $W$, `stageLagrangian` equals the infimum of `doubleMinObj` over
 dominating output distributions $q$. -/
 theorem stageLagrangian_eq_sInf_doubleMinObj
@@ -407,7 +407,7 @@ theorem stageLagrangian_eq_sInf_doubleMinObj
     rintro _ ⟨q, hdom, rfl⟩
     exact stageLagrangian_le_doubleMinObj src ρ t belief s D_stage costToGoNext W hdom
 
-/-- Exact double-infimum characterization of Lemma 2 (`\label{lemma:double-min}`,
+/-- Exact double-infimum characterization of Lemma 4 (`\label{lemma:double-min}`,
 `\eqref{DM-CostToGo}`): `dpCostToGo` equals the joint infimum of `doubleMinObj` over `(W, q)`
 satisfying `optimalOutputDist ... W yNext ≠ 0 → q yNext ≠ 0`. -/
 theorem dpCostToGo_eq_sInf_doubleMinObj
@@ -460,7 +460,7 @@ theorem dpCostToGo_eq_sInf_doubleMinObj
         hY ⟨q.support_nonempty.choose⟩
     rw [dpCostToGo_def, hS₁_empty, hS₂_empty]
 
-/-- Nested double-infimum characterization of Lemma 2 (`\label{lemma:double-min}`,
+/-- Nested double-infimum characterization of Lemma 4 (`\label{lemma:double-min}`,
 `\eqref{DM-CostToGo}`): `dpCostToGo` as `inf_W inf_q doubleMinObj`. -/
 theorem dpCostToGo_eq_nested_sInf_doubleMinObj
     {n : ℕ} {X Y : Fin (n + 1) → Type*}
@@ -496,7 +496,7 @@ theorem doubleMinObj_optimalTestChannel_eq
   simp_rw [boltzmannPartition_eq_baPartitionFn]
   ring
 
-/-- Outer minimization inequality of Lemma 2 (`\label{lemma:double-min}`, `\eqref{AM-policy}`):
+/-- Outer minimization inequality of Lemma 4 (`\label{lemma:double-min}`, `\eqref{AM-policy}`):
 for any fixed output distribution $q$ dominating $W$ on the support of $P^{\mathrm{M}o}$,
 `optimalTestChannel ρ t s costToGoNext q` minimizes `doubleMinObj` over all discrete test
 channels $W$. -/

@@ -1,4 +1,5 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
 version: "v0.4"
 
 project:
@@ -32,6 +33,11 @@ sources:
 related_formalizations:
   - id: "https://github.com/leanprover-community/mathlib4"
     relationship: "builds-on"
+  - id: "https://github.com/martinescardo/TypeTopology"
+    name: "TypeTopology Locales.PatchLocale / Locales.UniversalPropertyOfPatch (Agda formalization by Ayberk Tosun, Igor Arrieta, and Martin Hotzel Escardo)"
+    relationship: "independent"
+    url: "https://github.com/martinescardo/TypeTopology"
+    note: "Authors' original Agda formalization in TypeTopology (modules Locales.PatchLocale, Locales.PatchProperties, and Locales.UniversalPropertyOfPatch, indexed at https://martinescardo.github.io/TypeTopology/Locales.index.html) accompanying arXiv:2402.03134 (Math. Struct. Comp. Sci. 35, e18, 2025); this Lean 4 package is an independent AI-generated formalization from the paper."
 
 automation:
   methods:
@@ -41,9 +47,9 @@ automation:
 
 status:
   axioms:
-    - propext
-    - Classical.choice
-    - Quot.sound
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
   sorry_count: 0
   sorry_in_definitions: 0
 

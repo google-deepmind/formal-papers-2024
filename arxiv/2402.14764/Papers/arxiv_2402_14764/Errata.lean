@@ -27,10 +27,11 @@ standard Lean axioms for statement discrepancies in the source preprint:
 
 1. **Unbounded higher moments under a pointwise finiteness condition**: With a single stratum
    of size `n ≥ 2` and `δ = 1`, taking `b i = (-1 : ℝ) ^ i` and
-   `c n i = ± (n : ℝ) ^ (3 / 10)` on `i ∈ {0, 1}` (and `0` otherwise) satisfies the uniform
-   fifth-moment bound `n⁻¹ ∑ |b i| ^ 5 < 2`, positive stratum covariance, and pointwise
-   finiteness of `n⁻¹ ∑ |c n i| ^ 5` for every `n`, yet `n⁻¹ ∑ |c n i| ^ 5 → ∞` as `n → ∞`
-   and the Lyapunov upper bound equals `√2` rather than converging to `0`.
+   `c n i = ± (n : ℝ) ^ (1 / 2)` on `i ∈ {0, 1}` (and `0` otherwise) satisfies the uniform
+   fifth-moment bound `n⁻¹ ∑ |b i| ^ 5 < 2`, uniform stratum covariance lower bound
+   `singleStratumCov (2 * m) = 4 * m / (2 * m - 1) > 2`, and pointwise finiteness of
+   `n⁻¹ ∑ |c n i| ^ 5` for every `n`, yet `n⁻¹ ∑ |c n i| ^ 5 = 2 * n ^ (3 / 2) → ∞` as `n → ∞`
+   and the Lyapunov upper bound equals `√2 * n ^ (1 / 2)` rather than converging to `0`.
 2. **Unregularized Lebesgue integral versus grid Riemann sum**: For `m ≥ 2` and `δ = 1`, the
    single-point spike score `spikeScore m x` supported at `1 / (m + 1)` has zero Lebesgue
    integral `∫ x in 0..1, |spikeScore m x| ^ 3 = 0 < 1`, yet its grid Riemann sum equals
@@ -56,10 +57,10 @@ open Filter MeasureTheory
 def counterexampleB (i : ℕ) : ℝ :=
   (-1 : ℝ) ^ i
 
-/-- Two-point spike array `c n` supported at indices `0` and `1` with amplitude `n ^ (3 / 10)`. -/
+/-- Two-point spike array `c n` supported at indices `0` and `1` with amplitude `n ^ (1 / 2)`. -/
 noncomputable def counterexampleC (n i : ℕ) : ℝ :=
-  if i = 0 then (n : ℝ) ^ ((3 : ℝ) / 10)
-  else if i = 1 then -((n : ℝ) ^ ((3 : ℝ) / 10))
+  if i = 0 then (n : ℝ) ^ ((1 : ℝ) / 2)
+  else if i = 1 then -((n : ℝ) ^ ((1 : ℝ) / 2))
   else 0
 
 /-- Lyapunov fifth-moment upper bound expression for a single stratum of size `n` and `δ = 1`. -/
@@ -131,12 +132,12 @@ lemma counterexampleC_sum_eq_zero {n : ℕ} (hn : 2 ≤ n) :
   simp [counterexampleC]
 
 /-- For `n ≥ 2`, the sum of fifth absolute powers of `counterexampleC n` on `Fin n` is
-`2 * (n : ℝ) ^ (3 / 2)`. -/
+`2 * (n : ℝ) ^ (5 / 2)`. -/
 lemma counterexampleC_sum_fifth_moment {n : ℕ} (hn : 2 ≤ n) :
-    ∑ i : Fin n, |counterexampleC n i| ^ (5 : ℝ) = 2 * (n : ℝ) ^ ((3 : ℝ) / 2) := by
+    ∑ i : Fin n, |counterexampleC n i| ^ (5 : ℝ) = 2 * (n : ℝ) ^ ((5 : ℝ) / 2) := by
   have hn_nonneg : (0 : ℝ) ≤ (n : ℝ) := Nat.cast_nonneg n
   rw [sum_fin_eq_zero_one hn _ (fun b hb0 hb1 => by simp [counterexampleC, hb0, hb1])]
-  have hpow : ((n : ℝ) ^ ((3 : ℝ) / 10)) ^ (5 : ℝ) = (n : ℝ) ^ ((3 : ℝ) / 2) := by
+  have hpow : ((n : ℝ) ^ ((1 : ℝ) / 2)) ^ (5 : ℝ) = (n : ℝ) ^ ((5 : ℝ) / 2) := by
     rw [← Real.rpow_mul hn_nonneg]
     norm_num
   simp only [counterexampleC, ↓reduceIte, one_ne_zero, abs_neg,
@@ -144,22 +145,23 @@ lemma counterexampleC_sum_fifth_moment {n : ℕ} (hn : 2 ≤ n) :
   ring
 
 /-- For `n ≥ 2`, the empirical fifth moment of `counterexampleC n` equals
-`2 * (n : ℝ) ^ (1 / 2)`. -/
+`2 * (n : ℝ) ^ (3 / 2)`. -/
 lemma counterexampleC_mean_fifth_moment {n : ℕ} (hn : 2 ≤ n) :
-    (n : ℝ)⁻¹ * ∑ i : Fin n, |counterexampleC n i| ^ (5 : ℝ) = 2 * (n : ℝ) ^ ((1 : ℝ) / 2) := by
+    (n : ℝ)⁻¹ * ∑ i : Fin n, |counterexampleC n i| ^ (5 : ℝ) = 2 * (n : ℝ) ^ ((3 : ℝ) / 2) := by
   have hn_pos : (0 : ℝ) < (n : ℝ) := Nat.cast_pos.mpr (by omega)
   rw [counterexampleC_sum_fifth_moment hn]
-  have hpow : (n : ℝ)⁻¹ * (n : ℝ) ^ ((3 : ℝ) / 2) = (n : ℝ) ^ ((1 : ℝ) / 2) := by
+  have hpow : (n : ℝ)⁻¹ * (n : ℝ) ^ ((5 : ℝ) / 2) = (n : ℝ) ^ ((3 : ℝ) / 2) := by
     rw [← Real.rpow_neg_one, ← Real.rpow_add hn_pos]
     norm_num
   calc
-    (n : ℝ)⁻¹ * (2 * (n : ℝ) ^ ((3 : ℝ) / 2)) =
-        2 * ((n : ℝ)⁻¹ * (n : ℝ) ^ ((3 : ℝ) / 2)) := by ring
-    _ = 2 * (n : ℝ) ^ ((1 : ℝ) / 2) := by rw [hpow]
+    (n : ℝ)⁻¹ * (2 * (n : ℝ) ^ ((5 : ℝ) / 2)) =
+        2 * ((n : ℝ)⁻¹ * (n : ℝ) ^ ((5 : ℝ) / 2)) := by ring
+    _ = 2 * (n : ℝ) ^ ((3 : ℝ) / 2) := by rw [hpow]
 
-/-- For every `n ≥ 2`, the Lyapunov fifth-moment bound equals `√2` rather than tending to `0`. -/
-lemma lyapunovFifthMomentBound_eq_sqrt_two {n : ℕ} (hn : 2 ≤ n) :
-    lyapunovFifthMomentBound n = Real.sqrt 2 := by
+/-- For every `n ≥ 2`, the Lyapunov fifth-moment bound equals `√2 * n ^ (1 / 2)` rather than
+tending to `0`. -/
+lemma lyapunovFifthMomentBound_eq {n : ℕ} (hn : 2 ≤ n) :
+    lyapunovFifthMomentBound n = Real.sqrt 2 * (n : ℝ) ^ ((1 : ℝ) / 2) := by
   have hn_pos : (0 : ℝ) < (n : ℝ) := Nat.cast_pos.mpr (by omega)
   have hn_nonneg : (0 : ℝ) ≤ (n : ℝ) := hn_pos.le
   have hb_sum : ∑ i : Fin n, |counterexampleB i| ^ (5 : ℝ) = (n : ℝ) := by
@@ -168,25 +170,26 @@ lemma lyapunovFifthMomentBound_eq_sqrt_two {n : ℕ} (hn : 2 ≤ n) :
   rw [lyapunovFifthMomentBound, hb_sum, counterexampleC_sum_fifth_moment hn]
   rw [Real.mul_rpow (by norm_num) (Real.rpow_nonneg hn_nonneg _)]
   rw [← Real.rpow_mul hn_nonneg]
-  have hexp1 : ((3 : ℝ) / 2) * ((1 : ℝ) / 2) = (3 : ℝ) / 4 := by norm_num
+  have hexp1 : ((5 : ℝ) / 2) * ((1 : ℝ) / 2) = (5 : ℝ) / 4 := by norm_num
   rw [hexp1, Real.sqrt_eq_rpow]
   calc
     (n : ℝ) ^ ((-5 : ℝ) / 4) * (n : ℝ) ^ ((1 : ℝ) / 2) *
-        ((2 : ℝ) ^ ((1 : ℝ) / 2) * (n : ℝ) ^ ((3 : ℝ) / 4)) =
+        ((2 : ℝ) ^ ((1 : ℝ) / 2) * (n : ℝ) ^ ((5 : ℝ) / 4)) =
         (2 : ℝ) ^ ((1 : ℝ) / 2) *
-          ((n : ℝ) ^ ((-5 : ℝ) / 4) * (n : ℝ) ^ ((1 : ℝ) / 2) * (n : ℝ) ^ ((3 : ℝ) / 4)) := by
+          ((n : ℝ) ^ ((-5 : ℝ) / 4) * (n : ℝ) ^ ((1 : ℝ) / 2) * (n : ℝ) ^ ((5 : ℝ) / 4)) := by
       ring
-    _ = (2 : ℝ) ^ ((1 : ℝ) / 2) * (n : ℝ) ^ (((-5 : ℝ) / 4) + (1 : ℝ) / 2 + (3 : ℝ) / 4) := by
+    _ = (2 : ℝ) ^ ((1 : ℝ) / 2) * (n : ℝ) ^ (((-5 : ℝ) / 4) + (1 : ℝ) / 2 + (5 : ℝ) / 4) := by
       rw [← Real.rpow_add hn_pos, ← Real.rpow_add hn_pos]
-    _ = (2 : ℝ) ^ ((1 : ℝ) / 2) := by
+    _ = (2 : ℝ) ^ ((1 : ℝ) / 2) * (n : ℝ) ^ ((1 : ℝ) / 2) := by
       norm_num
 
 /-- For every even sample size `2 * m ≥ 2`, the single-stratum covariance `singleStratumCov (2 * m)`
-is strictly positive. -/
-lemma singleStratumCov_pos_of_even {m : ℕ} (hm : 1 ≤ m) :
-    0 < singleStratumCov (2 * m) := by
+is uniformly bounded below by `2` (explicitly, `4 * m / (2 * m - 1) > 2`). -/
+lemma two_lt_singleStratumCov_of_even {m : ℕ} (hm : 1 ≤ m) :
+    2 < singleStratumCov (2 * m) := by
   have hn2 : 2 ≤ 2 * m := by omega
   have hn_pos : (0 : ℝ) < ((2 * m : ℕ) : ℝ) := Nat.cast_pos.mpr (by omega)
+  have hn_nonneg : (0 : ℝ) ≤ ((2 * m : ℕ) : ℝ) := hn_pos.le
   have hn1_pos : (0 : ℝ) < ((2 * m : ℕ) : ℝ) - 1 := by
     have : (2 : ℝ) ≤ ((2 * m : ℕ) : ℝ) := Nat.ofNat_le_cast.mpr hn2
     linarith
@@ -195,8 +198,9 @@ lemma singleStratumCov_pos_of_even {m : ℕ} (hm : 1 ≤ m) :
   have hc_mean : ((2 * m : ℕ) : ℝ)⁻¹ * ∑ j : Fin (2 * m), counterexampleC (2 * m) j = 0 := by
     rw [counterexampleC_sum_eq_zero hn2, mul_zero]
   have hb_ss :
-      0 < ∑ i : Fin (2 * m),
-        (counterexampleB i - ((2 * m : ℕ) : ℝ)⁻¹ * ∑ j : Fin (2 * m), counterexampleB j) ^ 2 := by
+      ∑ i : Fin (2 * m),
+        (counterexampleB i - ((2 * m : ℕ) : ℝ)⁻¹ * ∑ j : Fin (2 * m), counterexampleB j) ^ 2 =
+        ((2 * m : ℕ) : ℝ) := by
     have hsq : ∀ i : Fin (2 * m),
         (counterexampleB i - ((2 * m : ℕ) : ℝ)⁻¹ * ∑ j : Fin (2 * m), counterexampleB j) ^ 2 =
           1 := by
@@ -205,26 +209,44 @@ lemma singleStratumCov_pos_of_even {m : ℕ} (hm : 1 ≤ m) :
       norm_num
     simp_rw [hsq]
     simp
-    omega
   have hc_ss :
-      0 < ∑ i : Fin (2 * m),
+      ∑ i : Fin (2 * m),
         (counterexampleC (2 * m) i -
-          ((2 * m : ℕ) : ℝ)⁻¹ * ∑ j : Fin (2 * m), counterexampleC (2 * m) j) ^ 2 := by
+          ((2 * m : ℕ) : ℝ)⁻¹ * ∑ j : Fin (2 * m), counterexampleC (2 * m) j) ^ 2 =
+        2 * ((2 * m : ℕ) : ℝ) := by
     simp only [hc_mean, sub_zero]
-    let i0 : Fin (2 * m) := ⟨0, by omega⟩
-    refine Finset.sum_pos' (fun i _ => sq_nonneg _) ⟨i0, Finset.mem_univ i0, ?_⟩
-    simp only [counterexampleC, i0, ↓reduceIte]
-    exact sq_pos_of_pos (Real.rpow_pos_of_pos hn_pos _)
+    rw [sum_fin_eq_zero_one hn2 _ (fun b hb0 hb1 => by simp [counterexampleC, hb0, hb1])]
+    have hsq : (((2 * m : ℕ) : ℝ) ^ ((1 : ℝ) / 2)) ^ 2 = ((2 * m : ℕ) : ℝ) := by
+      rw [← Real.sqrt_eq_rpow, Real.sq_sqrt hn_nonneg]
+    simp only [counterexampleC, ↓reduceIte, one_ne_zero, neg_sq, hsq]
+    ring
   unfold singleStratumCov
-  exact mul_pos (mul_pos (mul_pos (inv_pos.mpr hn_pos) (inv_pos.mpr hn1_pos)) hb_ss) hc_ss
+  rw [hb_ss, hc_ss]
+  have hval : ((2 * m : ℕ) : ℝ)⁻¹ * (((2 * m : ℕ) : ℝ) - 1)⁻¹ * ((2 * m : ℕ) : ℝ) *
+      (2 * ((2 * m : ℕ) : ℝ)) = 2 * ((2 * m : ℕ) : ℝ) / (((2 * m : ℕ) : ℝ) - 1) := by
+    field_simp [hn_pos.ne', hn1_pos.ne']
+  rw [hval, lt_div_iff₀ hn1_pos]
+  linarith
+
+/-- For every even sample size `2 * m ≥ 2`, the single-stratum covariance `singleStratumCov (2 * m)`
+is strictly positive. -/
+lemma singleStratumCov_pos_of_even {m : ℕ} (hm : 1 ≤ m) :
+    0 < singleStratumCov (2 * m) := by
+  linarith [two_lt_singleStratumCov_of_even hm]
 
 /-- Counterexample showing that pointwise finiteness of the `(4 + δ)`-moment of `c` without a
 uniform upper bound does not prevent the `(4 + δ)`-moment from diverging to `+∞` or keep the
-Lyapunov upper bound from failing to converge to `0`. -/
+Lyapunov upper bound from diverging to `+∞`, even under the uniform covariance lower bound
+`2 < singleStratumCov (2 * m)`. -/
 theorem exists_unbounded_fifth_moment_counterexample :
     ∃ (b : ℕ → ℝ) (c : ℕ → ℕ → ℝ),
       (∀ n : ℕ, 2 ≤ n → (n : ℝ)⁻¹ * ∑ i : Fin n, |b i| ^ (5 : ℝ) < 2) ∧
-      (∀ m : ℕ, 1 ≤ m → 0 < singleStratumCov (2 * m)) ∧
+      (∀ m : ℕ, 1 ≤ m →
+        2 < ((2 * m : ℕ) : ℝ)⁻¹ * (((2 * m : ℕ) : ℝ) - 1)⁻¹ *
+          (∑ i : Fin (2 * m),
+            (b i - ((2 * m : ℕ) : ℝ)⁻¹ * ∑ j : Fin (2 * m), b j) ^ 2) *
+          (∑ i : Fin (2 * m),
+            (c (2 * m) i - ((2 * m : ℕ) : ℝ)⁻¹ * ∑ j : Fin (2 * m), c (2 * m) j) ^ 2)) ∧
       (∀ n : ℕ, ∃ M : ℝ, (n : ℝ)⁻¹ * ∑ i : Fin n, |c n i| ^ (5 : ℝ) ≤ M) ∧
       Filter.Tendsto
         (fun n : ℕ => (n : ℝ)⁻¹ * ∑ i : Fin n, |c n i| ^ (5 : ℝ))
@@ -232,24 +254,25 @@ theorem exists_unbounded_fifth_moment_counterexample :
       (∀ n : ℕ, 2 ≤ n →
         (n : ℝ) ^ ((-5 : ℝ) / 4) *
           (∑ i : Fin n, |b i| ^ (5 : ℝ)) ^ ((1 : ℝ) / 2) *
-          (∑ i : Fin n, |c n i| ^ (5 : ℝ)) ^ ((1 : ℝ) / 2) = Real.sqrt 2) := by
+          (∑ i : Fin n, |c n i| ^ (5 : ℝ)) ^ ((1 : ℝ) / 2) =
+          Real.sqrt 2 * (n : ℝ) ^ ((1 : ℝ) / 2)) := by
   refine ⟨counterexampleB, counterexampleC, ?_, ?_, ?_, ?_, ?_⟩
   · intro n hn
     rw [counterexampleB_mean_fifth_moment (by omega)]
     norm_num
   · intro m hm
-    exact singleStratumCov_pos_of_even hm
+    exact two_lt_singleStratumCov_of_even hm
   · intro n
     exact ⟨(n : ℝ)⁻¹ * ∑ i : Fin n, |counterexampleC n i| ^ (5 : ℝ), le_rfl⟩
   · have htend_rpow :
-        Tendsto (fun n : ℕ => 2 * (n : ℝ) ^ ((1 : ℝ) / 2)) atTop atTop :=
+        Tendsto (fun n : ℕ => 2 * (n : ℝ) ^ ((3 : ℝ) / 2)) atTop atTop :=
       Tendsto.const_mul_atTop (by norm_num)
         ((tendsto_rpow_atTop (by norm_num)).comp tendsto_natCast_atTop_atTop)
     refine (Filter.tendsto_congr' ?_).mpr htend_rpow
     filter_upwards [eventually_ge_atTop 2] with n hn
     exact counterexampleC_mean_fifth_moment hn
   · intro n hn
-    exact lyapunovFifthMomentBound_eq_sqrt_two hn
+    exact lyapunovFifthMomentBound_eq hn
 
 /-! ### Counterexample 2: Unregularized Lebesgue integral versus grid Riemann sum -/
 

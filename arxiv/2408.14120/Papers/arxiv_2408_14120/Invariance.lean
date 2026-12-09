@@ -11,7 +11,7 @@ module
 
 public import Papers.arxiv_2408_14120.IntertwiningKernels
 public import Papers.arxiv_2408_14120.TransposedKernels
-public import PaperLib.Analysis.InvariantSubspace.NearInvariance
+public import Papers.arxiv_2408_14120.Prerequisites.Analysis.InvariantSubspace.NearInvariance
 
 import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 import Mathlib.LinearAlgebra.Dimension.Finrank

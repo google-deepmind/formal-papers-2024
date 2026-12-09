@@ -10,7 +10,7 @@ module
 -/
 
 public import PaperLib.Computability.Complexity.APP
-public import PaperLib.Computability.Quantum.ObliviousQMA
+public import Papers.arxiv_2403_09994.Prerequisites.Computability.Quantum.ObliviousQMA
 
 import CslibFrontier.Computability.Complexity.Classes.BQP.Counting
 import CslibFrontier.Computability.Complexity.Classes.QMA.MA

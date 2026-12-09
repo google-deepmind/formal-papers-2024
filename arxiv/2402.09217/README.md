@@ -95,7 +95,7 @@ Every definition, theorem, formal remark, semantic clause, and distributed-syste
 `Classical.choice`, `Quot.sound`), with no external megatheorems or unproved hypotheses:
 
 - **Shared `PaperLib` foundations** (`PaperLib.Logic.Intuitionistic.BaseExtension`,
-  `PaperLib.Logic.LinearLogic.BaseExtension`, `PaperLib.Logic.BunchedLogic.Bunch`,
+  `Papers.arxiv_2402_09217.Prerequisites.Logic.LinearLogic.BaseExtension`, `PaperLib.Logic.BunchedLogic.Bunch`,
   `PaperLib.Logic.BunchedLogic.BaseExtension`, and
   `PaperLib.Logic.BunchedLogic.Completeness`):
   - Sandqvist's base-extension semantics (`B-eS`), soundness, completeness over infinite atomic

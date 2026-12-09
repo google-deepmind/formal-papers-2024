@@ -16,7 +16,7 @@ public import Papers.arxiv_2411_11698.DoubleMinimization
 import TauCeti.Probability.ProbabilityMassFunction.Finite
 
 /-!
-# Stagewise Alternating Minimization and Convergence (Theorem 3)
+# Stagewise Alternating Minimization and Convergence (Theorem 5)
 
 Formalization of Section III.B of `arXiv:2411.11698v1`: the dynamic alternating minimization (AM)
 iteration (`\eqref{policy-update}`, `\eqref{output-update}`), monotone Lagrangian descent,
@@ -43,7 +43,7 @@ stagewise rate-distortion curve (`\label{theorem:convergence}`, `\eqref{CostToGo
   `Papers.arxiv_2411_11698.tendsto_stageAMRate`,
   `Papers.arxiv_2411_11698.theorem_stageAM_convergence`: monotone descent, Csiszár–Tusnády
   telescoping KL bound, and unconditional convergence of all AM iterates
-  (Theorem 3).
+  (Theorem 5).
 
 ## Source correspondence
 
@@ -965,7 +965,7 @@ private lemma dpCostToGo_shift_D (src : MarkovSource n X) (ρ : DistortionFamily
     rw [stageLagrangian_shift_D]
     exact add_le_add (dpCostToGo_le_stageLagrangian src ρ t belief s 0 costToGoNext W) le_rfl
 
-/-- **Full unconditional convergence of stagewise alternating minimization (Theorem 3)**:
+/-- **Full unconditional convergence of stagewise alternating minimization (Theorem 5)**:
 starting from any full-support initial marginal
 `q₀` (`∀ yNext, q₀ yNext ≠ 0`), there exists a fixed-point marginal `qStar` with tilted channel
 `WStar = optimalTestChannel ρ t s costToGoNext qStar` and stagewise distortion

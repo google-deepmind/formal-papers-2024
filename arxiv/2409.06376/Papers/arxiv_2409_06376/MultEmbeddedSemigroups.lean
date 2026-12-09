@@ -11,7 +11,7 @@ module
    authors is implied. See README.md.
 -/
 
-public import PaperLib.Algebra.AffineMonoid.ConeSemigroup.WilfConjectures
+public import Papers.arxiv_2409_06376.Prerequisites.Algebra.AffineMonoid.ConeSemigroup.WilfConjectures
 
 /-!
 # Section 5: Mult-Embedded $\mathbb{N}^2$-Semigroups and Wilf's Conjectures

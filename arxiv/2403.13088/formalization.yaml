@@ -39,6 +39,11 @@ related_formalizations:
     relationship: "builds-on"
   - id: "https://github.com/TauCetiProject/TauCeti"
     relationship: "builds-on"
+  - id: "https://github.com/agda/cubical/blob/master/Cubical/Papers/FunctorialQcQsSchemes.agda"
+    name: "Companion Lean/Rocq/Coq formalization (Max Zeuner, Matthias Hutzler)"
+    relationship: "independent"
+    url: "https://github.com/agda/cubical/blob/master/Cubical/Papers/FunctorialQcQsSchemes.agda"
+    note: "Original Lean/Rocq/Coq formalization referenced in arXiv:2403.13088; this Lean 4 package is an independent AI-generated formalization from the paper."
 
 automation:
   methods:

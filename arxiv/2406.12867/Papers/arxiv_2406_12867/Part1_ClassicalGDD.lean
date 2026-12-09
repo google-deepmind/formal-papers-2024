@@ -9,7 +9,7 @@ module
    endorsement by the original authors is implied. See README.md.
 -/
 
-public import PaperLib.RepresentationTheory.NicholsAlgebra.ClassicalSubdiagrams
+public import Papers.arxiv_2406_12867.Prerequisites.RepresentationTheory.NicholsAlgebra.ClassicalSubdiagrams
 public import Papers.arxiv_2406_12867.Prelims
 
 /-!

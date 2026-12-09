@@ -51,3 +51,7 @@ lake build
 lake exe runLinter --no-build
 lake env .lake/build/bin/module-system 'Papers.arxiv_2402_15074'
 ```
+
+## Related formalizations
+
+- **Companion Agda formalization (Yuta Takahashi)** ([https://github.com/takahashi-yt/czf-in-mahlo](https://github.com/takahashi-yt/czf-in-mahlo)) — Original Agda formalization referenced in arXiv:2402.15074; this Lean 4 package is an independent AI-generated formalization from the paper.

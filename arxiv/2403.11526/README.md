@@ -131,7 +131,7 @@ statement used downstream.
   (`Papers.arxiv_2403_11526.exists_subseq_tendsto_pseudoInverse_and_cumulDist`).
 - **Theorem 4.2 (`main.tex:1709`, `DiscreteEntropyLimit.lean`, `EntropyPassage.lean`)**:
   `Papers.arxiv_2403_11526.isLWREntropySolution_of_weak_and_interiorEntropy` specializes the
-  Chen–Rascle–Panov strong-trace theorem (`PaperLib.Analysis.PDE.ChenRascleEntropy`) to the LWR flux
+  Chen–Rascle–Panov strong-trace theorem (`Papers.arxiv_2403_11526.Prerequisites.Analysis.PDE.ChenRascleEntropy`) to the LWR flux
   `lwrFlux v` under `(V1)` and `(V2)` (which imply strict concavity and hence genuine nonlinearity on
   `[0, 1]`), dropping the unused compact-support assumption on `\bar{\rho}`. Moreover, the `(H1)`
   branch of Theorem 1.1 (`Papers.arxiv_2403_11526.isLWREntropySolution_of_init_tv_bdd_limit`)
@@ -207,7 +207,7 @@ This formalization establishes all main theorems and supporting results of the p
 | `PaperLib.Analysis.PDE.KruzkovUniqueness` | Finite speed of propagation (light-cone contraction) and global $L^1_{\mathrm{loc}}$ uniqueness |
 | `PaperLib.Analysis.PDE.KruzkovApproximation` | Piecewise-constant mollification, viscous parabolic approximation, maximum principle, and $BV$ compactness |
 | `PaperLib.Analysis.PDE.KruzkovWellPosedness` | Global existence and uniqueness of bounded Kružkov entropy solutions (`ScalarConservation.exists_unique_isBoundaryEntropySolution`) |
-| `PaperLib.Analysis.PDE.ChenRascleEntropy` | Chen–Rascle–Panov strong-trace theorem proved unconditionally under standard Lean axioms (`ScalarConservation.chen_rascle_panov_strong_trace_boundary_entropy`) |
+| `Papers.arxiv_2403_11526.Prerequisites.Analysis.PDE.ChenRascleEntropy` | Chen–Rascle–Panov strong-trace theorem proved unconditionally under standard Lean axioms (`ScalarConservation.chen_rascle_panov_strong_trace_boundary_entropy`) |
 
 ### Paper Formalization (`Papers/arxiv_2403_11526/`)
 

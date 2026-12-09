@@ -94,7 +94,7 @@ All formal counterexamples and amended formulations referenced below are proved 
 ## Module Map
 
 - **Shared `PaperLib` carrier**:
-  - `PaperLib/Dynamics/NonautonomousDichotomy/RandomCocycle.lean`: measure-preserving
+  - `Papers/arxiv_2410_13697/Prerequisites/Dynamics/NonautonomousDichotomy/RandomCocycle.lean`: measure-preserving
     $\mathbb{Z}$-actions, metric dynamical systems, skew-product shifts, forward $\Theta$-invariant
     random variables, linear NRDS, random norms, and unit-sphere projection bounds.
 - **Paper modules (`Papers.arxiv_2410_13697`)**:

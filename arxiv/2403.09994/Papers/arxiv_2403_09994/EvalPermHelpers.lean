@@ -11,7 +11,7 @@ module
 
 public import PaperLib.Computability.Complexity.PermanentIP
 public import PaperLib.Computability.Quantum.CircuitEncoding
-public import PaperLib.Computability.Quantum.ObliviousQMA
+public import Papers.arxiv_2403_09994.Prerequisites.Computability.Quantum.ObliviousQMA
 public import PaperLib.Computability.Quantum.ReversibleFunction
 
 import CslibFrontier.Computability.Circuit.Quantum.Controlled

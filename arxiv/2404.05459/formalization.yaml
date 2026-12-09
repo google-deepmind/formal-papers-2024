@@ -37,6 +37,10 @@ classification:
 related_formalizations:
   - id: "https://github.com/leanprover-community/mathlib4"
     relationship: "builds-on"
+  - id: "prior-mechanization-arxiv-2404.05459"
+    name: "Original Rocq/Coq formalization (Qinxiang Cao, Xiwei Wu, Yalun Liang)"
+    relationship: "independent"
+    note: "Original Rocq/Coq formalization described in arXiv:2404.05459; this Lean 4 package is an independent AI-generated formalization from the paper."
 
 automation:
   methods:

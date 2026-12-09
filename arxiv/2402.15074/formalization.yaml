@@ -1,4 +1,5 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
 version: "v0.4"
 
 project:
@@ -38,6 +39,11 @@ related_formalizations:
     relationship: "builds-on"
   - id: "https://github.com/TauCetiProject/TauCeti"
     relationship: "builds-on"
+  - id: "https://github.com/takahashi-yt/czf-in-mahlo"
+    name: "Companion Agda formalization (Yuta Takahashi)"
+    relationship: "independent"
+    url: "https://github.com/takahashi-yt/czf-in-mahlo"
+    note: "Original Agda formalization referenced in arXiv:2402.15074; this Lean 4 package is an independent AI-generated formalization from the paper."
 
 automation:
   methods:

@@ -16,7 +16,7 @@ public import Papers.arxiv_2403_09994.YQPinAPP
 import CslibFrontier.Computability.Complexity.Classes.QMA.Counting
 import CslibFrontier.Computability.Complexity.Classes.QMA.MA
 import PaperLib.Computability.Quantum.CircuitLowerBound
-import PaperLib.Computability.Quantum.NonuniformCircuit
+import Papers.arxiv_2403_09994.Prerequisites.Computability.Quantum.NonuniformCircuit
 
 /-!
 # Section 3 Main Results: Corollary 3.2 (`PP^{YQP*} = PP`), Theorem 3.3, and Theorem 3.4

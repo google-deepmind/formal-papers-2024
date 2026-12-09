@@ -252,7 +252,11 @@ theorem bochnerLaplaceTransformℂ_deriv_of_tendsto {s : ℂ} {h : ℝ → E}
     _ = -h 0 + s • bochnerLaplaceTransformℂ h s := by rw [hibp]
     _ = s • bochnerLaplaceTransformℂ h s - h 0 := by abel
 
-private lemma integral_cexp_neg_mul_rpow {α : ℝ} (hα : 0 < α) {z : ℂ} (hz : 0 < z.re) :
+omit [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E] in
+/-- Complex-frequency Laplace integral of $w^{\alpha - 1}$ for $\alpha > 0$ and
+$\mathrm{Re}(z) > 0$:
+$\int_0^\infty e^{-z w} w^{\alpha - 1}\,dw = \Gamma(\alpha) z^{-\alpha}$. -/
+theorem integral_cexp_neg_mul_rpow {α : ℝ} (hα : 0 < α) {z : ℂ} (hz : 0 < z.re) :
     (∫ w in Ioi (0 : ℝ), Complex.exp (-z * (w : ℂ)) * ((w ^ (α - 1) : ℝ) : ℂ)) =
       (Real.Gamma α : ℂ) * z ^ (-(α : ℂ)) := by
   let Ω : Set ℂ := {w : ℂ | 0 < w.re}

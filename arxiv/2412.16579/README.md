@@ -68,7 +68,7 @@ machine-checked counterexamples and sharp repairs under [Formalization Notes](#f
 
 - [`PaperLib/NumberTheory/Cyclotomic/SelfConjugate.lean`](https://github.com/google-deepmind/formal-papers/blob/main/PaperLib/NumberTheory/Cyclotomic/SelfConjugate.lean)
 - [`PaperLib/LinearAlgebra/Matrix/ButsonHadamard.lean`](https://github.com/google-deepmind/formal-papers/blob/main/PaperLib/LinearAlgebra/Matrix/ButsonHadamard.lean)
-- [`PaperLib/LinearAlgebra/Matrix/CirculantHadamard.lean`](https://github.com/google-deepmind/formal-papers/blob/main/PaperLib/LinearAlgebra/Matrix/CirculantHadamard.lean)
+- [`Papers/arxiv_2412_16579/Prerequisites/LinearAlgebra/Matrix/CirculantHadamard.lean`](Papers/arxiv_2412_16579/Prerequisites/LinearAlgebra/Matrix/CirculantHadamard.lean)
 - [`PaperLib/InformationTheory/Coding/ButsonCode.lean`](https://github.com/google-deepmind/formal-papers/blob/main/PaperLib/InformationTheory/Coding/ButsonCode.lean)
 
 ## Formalization Notes

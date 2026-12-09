@@ -9,7 +9,7 @@ module
    authors is implied. See README.md.
 -/
 
-public import PaperLib.Probability.AffineTermStructure.Stationary
+public import Papers.arxiv_2402_07503.Prerequisites.Probability.AffineTermStructure.Stationary
 public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
 public import Papers.arxiv_2402_07503.MomentTruncatedGronwall
 

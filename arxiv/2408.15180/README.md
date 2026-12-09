@@ -172,3 +172,7 @@ comparison results across Sections 1 through 8 and the Appendix are formalized i
 | §7 Comparison with Previous Works | `7comparison.tex` | `Preliminaries`, `MasonStothers` | `isCoprime_pair_iff_of_add_add_eq_zero`, `isUnit_gcd_gcd_iff_pairwise_isCoprime_of_add_add_eq_zero`, `eberl_fermat_poly`, `flt_char_dvd_or_natDegree_eq_zero`, `natDegree_le_natDegree_gcd_derivative_add_natDegree_radical` |
 | §8 Future Works | `8futureworks.tex` | `FunctionField` | `mason_function_field_algClosed_charZero`, `mason_function_field_charZero`, `mason_function_field_algClosed`, `mason_function_field_perfectField`, `mason_function_field_char_p_counterexample`, `mason_function_field_p1_reduction` |
 | Appendix | `appendix.tex` | `MasonStothers` | `fermatLastTheoremWith'_polynomial` |
+
+## Related formalizations
+
+- **Companion Lean/Rocq/Coq formalization (Jineon Baek, Seewoo Lee)** ([https://github.com/seewoo5/lean-poly-abc](https://github.com/seewoo5/lean-poly-abc)) — Original Lean/Rocq/Coq formalization referenced in arXiv:2408.15180; this Lean 4 package is an independent AI-generated formalization from the paper.

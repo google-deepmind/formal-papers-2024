@@ -43,6 +43,11 @@ related_formalizations:
     relationship: "builds-on"
   - id: "https://github.com/TauCetiProject/TauCeti"
     relationship: "builds-on"
+  - id: "https://chenyili0818.github.io/optlib-blueprint/dep_graph_document.html"
+    name: "Companion Lean/Rocq/Coq formalization (Chenyi Li, Ziyu Wang, Wanyi He et al.)"
+    relationship: "independent"
+    url: "https://chenyili0818.github.io/optlib-blueprint/dep_graph_document.html"
+    note: "Original Lean/Rocq/Coq formalization referenced in arXiv:2403.11437; this Lean 4 package is an independent AI-generated formalization from the paper."
 
 automation:
   methods:

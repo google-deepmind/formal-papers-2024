@@ -28,39 +28,39 @@ the homogeneous zero-trace subspace $\mathcal{O}_0^{\alpha, G}(\Lambda, \mathbb{
 fundamental functional-analytic properties.
 
 ## Main declarations
-- `Papers.«arxiv-2408.01842».HasWeakCaputoDerivWithInit` and
-  `Papers.«arxiv-2408.01842».HasWeakCaputoDeriv`: weak left-sided Caputo derivative relation
+- `Papers.arxiv_2408_01842.HasWeakCaputoDerivWithInit` and
+  `Papers.arxiv_2408_01842.HasWeakCaputoDeriv`: weak left-sided Caputo derivative relation
   against $C^1([0, T])$ test functions vanishing at `T`, with explicit initial-trace
   subtraction, uniqueness (`HasWeakCaputoDerivWithInit.unique`), and consistency with classical
   Caputo derivatives on all $C^1([0, T])$ functions (`HasWeakCaputoDerivWithInit.of_contDiffOn`
   with trace `v 0`).
-- `Papers.«arxiv-2408.01842».caputoInitTrace`: continuous linear functional recovering the initial
+- `Papers.arxiv_2408_01842.caputoInitTrace`: continuous linear functional recovering the initial
   trace `c` from `(v, w)`.
-- `Papers.«arxiv-2408.01842».caputoOrliczSubmodule` and
-  `Papers.«arxiv-2408.01842».CaputoOrliczSpace`: closed graph submodule
+- `Papers.arxiv_2408_01842.caputoOrliczSubmodule` and
+  `Papers.arxiv_2408_01842.CaputoOrliczSpace`: closed graph submodule
   $\mathcal{O}^{\alpha, G}(\Lambda, \mathbb{R})$ inside the $\ell^2$ product of two copies of
   `OrliczSpace ℝ G (intervalMeasure T)`, with seminorm `caputoSemiNorm`, paper $\ell^1$ sum norm
   `caputoAddNorm`, and modulars `caputoModular`, `caputoZeroModular`.
-- `Papers.«arxiv-2408.01842».caputoOrliczConst` and
-  `Papers.«arxiv-2408.01842».nonempty_caputoOrliczSpace`: constant functions `x ↦ C` in
+- `Papers.arxiv_2408_01842.caputoOrliczConst` and
+  `Papers.arxiv_2408_01842.nonempty_caputoOrliczSpace`: constant functions `x ↦ C` in
   `CaputoOrliczSpace` with Caputo derivative `0` and initial trace `C` (Remark 3.1).
-- `Papers.«arxiv-2408.01842».completeSpace_caputoOrliczSpace`: Banach space completeness
+- `Papers.arxiv_2408_01842.completeSpace_caputoOrliczSpace`: Banach space completeness
   (Theorem 3.1).
-- `Papers.«arxiv-2408.01842».separableSpace_caputoOrliczSpace`,
-  `Papers.«arxiv-2408.01842».uniformConvexSpace_caputoOrliczSpace`, and
-  `Papers.«arxiv-2408.01842».surjective_inclusionInDoubleDual_caputoOrliczSpace`: separability,
+- `Papers.arxiv_2408_01842.separableSpace_caputoOrliczSpace`,
+  `Papers.arxiv_2408_01842.uniformConvexSpace_caputoOrliczSpace`, and
+  `Papers.arxiv_2408_01842.surjective_inclusionInDoubleDual_caputoOrliczSpace`: separability,
   uniform convexity, and reflexivity via the Milman–Pettis theorem (Lemma 3.1).
-- `Papers.«arxiv-2408.01842».caputoZeroModular_bounds_of_one_lt` and
-  `Papers.«arxiv-2408.01842».caputoZeroModular_bounds_of_lt_one`: Simonenko modular-seminorm
-  inequalities (Proposition 3.1 (`\label{P32}`), equations `(3.5)`–`(3.6)`).
-- `Papers.«arxiv-2408.01842».CaputoOrliczZeroSpace`,
-  `Papers.«arxiv-2408.01842».CaputoOrliczZeroSpace.hasWeakCaputoDerivWithInit_zero`, and
-  `Papers.«arxiv-2408.01842».nontrivial_caputoOrliczZeroSpace`: closure of compactly supported
+- `Papers.arxiv_2408_01842.caputoZeroModular_bounds_of_one_lt` and
+  `Papers.arxiv_2408_01842.caputoZeroModular_bounds_of_lt_one`: modular-seminorm
+  inequalities under `HasScalingBounds` (Proposition 3.1, equations `(3.5)`–`(3.6)`).
+- `Papers.arxiv_2408_01842.CaputoOrliczZeroSpace`,
+  `Papers.arxiv_2408_01842.CaputoOrliczZeroSpace.hasWeakCaputoDerivWithInit_zero`, and
+  `Papers.arxiv_2408_01842.nontrivial_caputoOrliczZeroSpace`: closure of compactly supported
   smooth test functions, vanishing initial trace `c = 0`, and non-triviality via smooth bumps.
 
 ## Source correspondence
 - `main.tex` (`sec3`, lines 265–406): equations `(3.1)`–`(3.12)`,
-  Remark 3.1, Theorem 3.1, Lemma 3.1, and Proposition 3.1 (`\label{P32}`).
+  Remark 3.1, Theorem 3.1, Lemma 3.1, and Proposition 3.1.
 
 ## Formalization notes
 - In Lemma 3.1 (`main.tex` line 326), the $\ell^1$ product norm `caputoAddNorm` on
@@ -1224,66 +1224,65 @@ end BanachAndGeometry
 
 section ModularBounds
 
-/-- **Proposition 3.1 (`\label{P32}`, equation `(3.5)`) of `main.tex`**: when `1 <
-caputoSemiNorm v`,
-`(caputoSemiNorm v) ^ gMin ≤ caputoZeroModular v ≤ (caputoSemiNorm v) ^ gMax`. -/
+/-- **Proposition 3.1 (equation `(3.5)`) of `main.tex`**: when `1 < caputoSemiNorm v`,
+`(caputoSemiNorm v) ^ gMin ≤ caputoZeroModular v ≤ (caputoSemiNorm v) ^ gMax`. Holds for any
+$N$-function `G` satisfying `HasScalingBounds G gMin gMax` (including any right-continuous
+Section 2.1 generator `g` satisfying `(2.7)`). -/
 theorem caputoZeroModular_bounds_of_one_lt {α T gMin gMax : ℝ}
-    {ϕ : ℝ → ℝ} (hϕ : IsNFunctionDensity ϕ)
-    [Fact (IsNFunction (nFunctionOfDensity ϕ))]
+    {G : ℝ → ℝ} [hG : Fact (IsNFunction G)]
     (hg_min : 1 < gMin) (hg_le : gMin ≤ gMax)
-    (hsim : HasSimonenkoBounds ϕ (nFunctionOfDensity ϕ) gMin gMax)
-    (v : CaputoOrliczSpace α T (nFunctionOfDensity ϕ))
+    (hsc : HasScalingBounds G gMin gMax)
+    (v : CaputoOrliczSpace α T G)
     (hv : 1 < caputoSemiNorm v) :
     (caputoSemiNorm v) ^ gMin ≤ caputoZeroModular v ∧
       caputoZeroModular v ≤ (caputoSemiNorm v) ^ gMax := by
-  have hsc := hϕ.hasScalingBounds (by linarith) hg_le hsim
   have hmod_eq : caputoZeroModular v =
-      ∫ x, nFunctionOfDensity ϕ ‖(CaputoOrliczSpace.caputoDeriv v : ℝ → ℝ) x‖
+      ∫ x, G ‖(CaputoOrliczSpace.caputoDeriv v : ℝ → ℝ) x‖
         ∂(intervalMeasure T) := by
     rw [caputoZeroModular_def, integral_intervalMeasure_eq_Ioc]
     simp_rw [Real.norm_eq_abs]
   have hnorm_eq : caputoSemiNorm v =
-      luxemburgNorm (nFunctionOfDensity ϕ) (CaputoOrliczSpace.caputoDeriv v : ℝ → ℝ)
+      luxemburgNorm G (CaputoOrliczSpace.caputoDeriv v : ℝ → ℝ)
         (intervalMeasure T) := by
     rw [caputoSemiNorm_def, OrliczSpace.norm_def]
-  have hlo := simonenkoLower_luxemburgNorm_le_integral hϕ.isNFunction (by linarith) hg_le hsc
+  have hlo := simonenkoLower_luxemburgNorm_le_integral hG.out (by linarith) hg_le hsc
     (OrliczSpace.memOrlicz (CaputoOrliczSpace.caputoDeriv v))
-  have hhi := integral_le_simonenkoUpper_luxemburgNorm hϕ.isNFunction (by linarith) hg_le hsc
+  have hhi := integral_le_simonenkoUpper_luxemburgNorm hG.out (by linarith) hg_le hsc
     (OrliczSpace.memOrlicz (CaputoOrliczSpace.caputoDeriv v))
   rw [← hnorm_eq, ← hmod_eq] at hlo hhi
   rw [simonenkoLower_of_one_le hg_le hv.le] at hlo
   rw [simonenkoUpper_of_one_le hg_le hv.le] at hhi
   exact ⟨hlo, hhi⟩
 
-/-- **Proposition 3.1 (`\label{P32}`, equation `(3.6)`) of `main.tex`**: when
-`0 < caputoSemiNorm v < 1`, `(caputoSemiNorm v) ^ gMax ≤ caputoZeroModular v ≤
-(caputoSemiNorm v) ^ gMin`. -/
+/-- **Proposition 3.1 (equation `(3.6)`) of `main.tex`**: when `caputoSemiNorm v < 1` (including
+`caputoSemiNorm v = 0`), `(caputoSemiNorm v) ^ gMax ≤ caputoZeroModular v ≤
+(caputoSemiNorm v) ^ gMin`. Holds for any $N$-function `G` satisfying
+`HasScalingBounds G gMin gMax`. -/
 theorem caputoZeroModular_bounds_of_lt_one {α T gMin gMax : ℝ}
-    {ϕ : ℝ → ℝ} (hϕ : IsNFunctionDensity ϕ)
-    [Fact (IsNFunction (nFunctionOfDensity ϕ))]
+    {G : ℝ → ℝ} [hG : Fact (IsNFunction G)]
     (hg_min : 1 < gMin) (hg_le : gMin ≤ gMax)
-    (hsim : HasSimonenkoBounds ϕ (nFunctionOfDensity ϕ) gMin gMax)
-    (v : CaputoOrliczSpace α T (nFunctionOfDensity ϕ))
-    (hv0 : 0 < caputoSemiNorm v) (hv1 : caputoSemiNorm v < 1) :
+    (hsc : HasScalingBounds G gMin gMax)
+    (v : CaputoOrliczSpace α T G)
+    (hv1 : caputoSemiNorm v < 1) :
     (caputoSemiNorm v) ^ gMax ≤ caputoZeroModular v ∧
       caputoZeroModular v ≤ (caputoSemiNorm v) ^ gMin := by
-  have hsc := hϕ.hasScalingBounds (by linarith) hg_le hsim
+  have hv0 : 0 ≤ caputoSemiNorm v := by rw [caputoSemiNorm_def]; exact norm_nonneg _
   have hmod_eq : caputoZeroModular v =
-      ∫ x, nFunctionOfDensity ϕ ‖(CaputoOrliczSpace.caputoDeriv v : ℝ → ℝ) x‖
+      ∫ x, G ‖(CaputoOrliczSpace.caputoDeriv v : ℝ → ℝ) x‖
         ∂(intervalMeasure T) := by
     rw [caputoZeroModular_def, integral_intervalMeasure_eq_Ioc]
     simp_rw [Real.norm_eq_abs]
   have hnorm_eq : caputoSemiNorm v =
-      luxemburgNorm (nFunctionOfDensity ϕ) (CaputoOrliczSpace.caputoDeriv v : ℝ → ℝ)
+      luxemburgNorm G (CaputoOrliczSpace.caputoDeriv v : ℝ → ℝ)
         (intervalMeasure T) := by
     rw [caputoSemiNorm_def, OrliczSpace.norm_def]
-  have hlo := simonenkoLower_luxemburgNorm_le_integral hϕ.isNFunction (by linarith) hg_le hsc
+  have hlo := simonenkoLower_luxemburgNorm_le_integral hG.out (by linarith) hg_le hsc
     (OrliczSpace.memOrlicz (CaputoOrliczSpace.caputoDeriv v))
-  have hhi := integral_le_simonenkoUpper_luxemburgNorm hϕ.isNFunction (by linarith) hg_le hsc
+  have hhi := integral_le_simonenkoUpper_luxemburgNorm hG.out (by linarith) hg_le hsc
     (OrliczSpace.memOrlicz (CaputoOrliczSpace.caputoDeriv v))
   rw [← hnorm_eq, ← hmod_eq] at hlo hhi
-  rw [simonenkoLower_of_le_one (by linarith) hg_le hv0.le hv1.le] at hlo
-  rw [simonenkoUpper_of_le_one (by linarith) hg_le hv0.le hv1.le] at hhi
+  rw [simonenkoLower_of_le_one (by linarith) hg_le hv0 hv1.le] at hlo
+  rw [simonenkoUpper_of_le_one (by linarith) hg_le hv0 hv1.le] at hhi
   exact ⟨hlo, hhi⟩
 
 end ModularBounds

@@ -43,10 +43,10 @@ Formalization in Lean 4 of Vitor Greati, Giuseppe Greco, Sérgio Marcelino, Ales
 
 - [`PaperLib/Logic/MatrixLogic/Consequence.lean`](https://github.com/google-deepmind/formal-papers/blob/main/PaperLib/Logic/MatrixLogic/Consequence.lean)
 - [`PaperLib/Logic/MatrixLogic/Calculi.lean`](https://github.com/google-deepmind/formal-papers/blob/main/PaperLib/Logic/MatrixLogic/Calculi.lean)
-- [`PaperLib/Logic/MatrixLogic/Monadic.lean`](https://github.com/google-deepmind/formal-papers/blob/main/PaperLib/Logic/MatrixLogic/Monadic.lean)
-- [`PaperLib/Logic/MatrixLogic/FilterDuality.lean`](https://github.com/google-deepmind/formal-papers/blob/main/PaperLib/Logic/MatrixLogic/FilterDuality.lean)
-- [`PaperLib/Logic/MatrixLogic/Labelled3.lean`](https://github.com/google-deepmind/formal-papers/blob/main/PaperLib/Logic/MatrixLogic/Labelled3.lean)
-- [`PaperLib/Logic/MatrixLogic/LabelledStreamlining.lean`](https://github.com/google-deepmind/formal-papers/blob/main/PaperLib/Logic/MatrixLogic/LabelledStreamlining.lean)
+- [`Papers/arxiv_2401_03274/Prerequisites/Logic/MatrixLogic/Monadic.lean`](Papers/arxiv_2401_03274/Prerequisites/Logic/MatrixLogic/Monadic.lean)
+- [`Papers/arxiv_2401_03274/Prerequisites/Logic/MatrixLogic/FilterDuality.lean`](Papers/arxiv_2401_03274/Prerequisites/Logic/MatrixLogic/FilterDuality.lean)
+- [`Papers/arxiv_2401_03274/Prerequisites/Logic/MatrixLogic/Labelled3.lean`](Papers/arxiv_2401_03274/Prerequisites/Logic/MatrixLogic/Labelled3.lean)
+- [`Papers/arxiv_2401_03274/Prerequisites/Logic/MatrixLogic/LabelledStreamlining.lean`](Papers/arxiv_2401_03274/Prerequisites/Logic/MatrixLogic/LabelledStreamlining.lean)
 
 ## Formalization Notes
 

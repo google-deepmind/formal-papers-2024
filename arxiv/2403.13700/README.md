@@ -103,3 +103,7 @@ axioms together with its sharp repair and full downstream proofs:
   properties, `n`-ary inversion lemmas, soundness, negation counterexample, and finiteness.
 - `Papers/arxiv_2403_13700/ShadowLifting.lean`: Partial derivatives, L'Hôpital's rule,
   shadow-lifting proofs and disproofs across all 6 DLs, and Varnai et al.'s impossibility theorem.
+
+## Related formalizations
+
+- **Original Rocq/Coq formalization (Reynald Affeldt, Alessandro Bruni, Ekaterina Komendantskaya et al.)** — Original Rocq/Coq formalization described in arXiv:2403.13700; this Lean 4 package is an independent AI-generated formalization from the paper.

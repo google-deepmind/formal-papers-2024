@@ -11,7 +11,7 @@ module
    original authors is implied. See README.md.
 -/
 
-public import PaperLib.Analysis.PDE.ChenRascleEntropy
+public import Papers.arxiv_2403_11526.Prerequisites.Analysis.PDE.ChenRascleEntropy
 public import Papers.arxiv_2403_11526.LimitMeasures
 public import Papers.arxiv_2403_11526.Stability
 

@@ -30,6 +30,11 @@ sources:
 related_formalizations:
   - id: "https://github.com/leanprover-community/mathlib4"
     relationship: "builds-on"
+  - id: "https://github.com/digama0/lean4lean"
+    name: "Lean4Lean (Lean 4 kernel formalization by Mario Carneiro)"
+    relationship: "independent"
+    url: "https://github.com/digama0/lean4lean"
+    note: "Author's original Lean 4 formalization of the Lean 4 typechecker described in arXiv:2403.14064."
 
 automation:
   methods:
@@ -39,8 +44,8 @@ automation:
 
 status:
   axioms:
-    - propext
-    - Quot.sound
+    - "propext"
+    - "Quot.sound"
   sorry_count: 0
   sorry_in_definitions: 0
 

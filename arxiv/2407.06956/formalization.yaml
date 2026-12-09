@@ -36,6 +36,11 @@ classification:
 related_formalizations:
   - id: "https://github.com/leanprover-community/mathlib4"
     relationship: "builds-on"
+  - id: "https://github.com/martinescardo/TypeTopology/blob/master/source/DomainTheory/Continuous-and-algebraic-domains.lagda"
+    name: "TypeTopology DomainTheory.Continuous-and-algebraic-domains (Agda formalization by Tom de Jong and Martin Hoetzel Escardo)"
+    relationship: "independent"
+    url: "https://github.com/martinescardo/TypeTopology/blob/master/source/DomainTheory/Continuous-and-algebraic-domains.lagda"
+    note: "Authors' original Agda formalization in TypeTopology accompanying arXiv:2407.06956 (Journal of Pure and Applied Algebra 229(10), 2025, 108072); this Lean 4 package is an independent AI-generated formalization from the paper."
 
 automation:
   methods:
@@ -45,9 +50,9 @@ automation:
 
 status:
   axioms:
-    - propext
-    - Classical.choice
-    - Quot.sound
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
   sorry_count: 0
   sorry_in_definitions: 0
 

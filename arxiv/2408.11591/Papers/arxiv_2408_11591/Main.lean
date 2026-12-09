@@ -10,7 +10,7 @@ module
    authors is implied. See README.md.
 -/
 
-public import PaperLib.Combinatorics.Ramsey.SumSetProduct
+public import Papers.arxiv_2408_11591.Prerequisites.Combinatorics.Ramsey.SumSetProduct
 public import Papers.arxiv_2408_11591.LowerBounds
 public import Papers.arxiv_2408_11591.UpperBounds
 

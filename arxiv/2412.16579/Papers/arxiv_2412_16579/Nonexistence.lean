@@ -12,7 +12,7 @@ module
 -/
 
 public import Papers.arxiv_2412_16579.Basic
-public import PaperLib.LinearAlgebra.Matrix.CirculantHadamard
+public import Papers.arxiv_2412_16579.Prerequisites.LinearAlgebra.Matrix.CirculantHadamard
 
 import Mathlib.Tactic
 

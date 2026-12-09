@@ -11,7 +11,7 @@ module
    original authors is implied. See README.md.
 -/
 
-public import PaperLib.Logic.NonClassical.RelevantLogic.Hilbert
+public import Papers.arxiv_2409_08942.Prerequisites.Logic.NonClassical.RelevantLogic.Hilbert
 public import Papers.arxiv_2409_08942.FaithfulSubstitutions
 
 /-!

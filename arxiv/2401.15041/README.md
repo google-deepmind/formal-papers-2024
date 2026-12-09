@@ -117,3 +117,6 @@ All declarations live inside `namespace Papers.arxiv_2401_15041` across the five
   agreeing identically with `EnsembleIndist` on `PMF Bool` ensembles
   (`weightIndist_of_game_iff`).
 
+## Related formalizations
+
+- **uc-is-sc.github.io — compUCisRC (Isabelle/HOL formalization by Robert Künnemann, Marco Patrignani, and Ethan Cecchetti)** ([https://uc-is-sc.github.io/](https://uc-is-sc.github.io/)) — Authors' original Isabelle/HOL formalization (compUCisRC, hosted via https://github.com/uc-is-sc/uc-is-sc.github.io) accompanying arXiv:2401.15041 (IEEE CSF 2024); this Lean 4 package is an independent AI-generated formalization from the paper.

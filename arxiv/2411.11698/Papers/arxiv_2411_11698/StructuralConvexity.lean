@@ -19,8 +19,8 @@ import TauCeti.Probability.ProbabilityMassFunction.Finite
 /-!
 # Structural Properties and Convexity of Finite-Horizon Nonanticipative Rate-Distortion
 
-Formalization of the positive structural comparisons of Lemma 1, Theorem 1, and
-Theorem 2 from Section III of `arXiv:2411.11698v1`.
+Formalization of the positive structural comparisons of Lemma 1, Theorem 2, and
+Theorem 3 from Section III of `arXiv:2411.11698v1`.
 
 ## Main declarations
 
@@ -33,11 +33,11 @@ Theorem 2 from Section III of `arXiv:2411.11698v1`.
   `Papers.arxiv_2411_11698.threeLetterNRDF`, `Papers.arxiv_2411_11698.threeLetterNRDF_def`,
   `Papers.arxiv_2411_11698.nrdf_le_threeLetterNRDF`,
   `Papers.arxiv_2411_11698.nrdf_eq_threeLetterNRDF_of_le_one`.
-- Theorem 1 (sequential convexity): `Papers.arxiv_2411_11698.beliefCondMutualInfo_channelMix_le`,
+- Theorem 2 (sequential convexity): `Papers.arxiv_2411_11698.beliefCondMutualInfo_channelMix_le`,
   `Papers.arxiv_2411_11698.weightedBeliefCondMutualInfo_channelMix_le`,
   `Papers.arxiv_2411_11698.horizonBeliefCondMutualInfo` (`_def`),
   `Papers.arxiv_2411_11698.horizonBeliefCondMutualInfo_channelMix_le`.
-- Theorem 2 (convexity of distortion sets): `Papers.arxiv_2411_11698.MarkovYChannelSeq.mix`
+- Theorem 3 (convexity of distortion sets): `Papers.arxiv_2411_11698.MarkovYChannelSeq.mix`
   (`_def`, `_init`, `_step`), `Papers.arxiv_2411_11698.beliefCondDistortion_channelMix`,
   `Papers.arxiv_2411_11698.channelMix_mem_beliefDistortionSet`,
   `Papers.arxiv_2411_11698.beliefDistortionSet` (`_def`),
@@ -72,7 +72,7 @@ $\min_{\tilde{\mathcal{Q}}_{[0,n]}(D)} \sum_{t=0}^n I(X_t; Y_t \mid Y_{t-1})$ an
 $\frac{1}{n+1}$ factor. Because $Y^n$ need not be first-order Markov, only
 $I(X_t; Y_t \mid Y^{t-1}) \le I(X_t; Y_t \mid Y_{t-1})$ holds
 (`condMutualInfoHistory_le_threeLetter`), with equality for $t \in \{0, 1\}$ and $n \le 1$
-(`nrdf_eq_threeLetterNRDF_of_le_one`), while strict gaps and the Case-2 full-infimum refutation are
+(`nrdf_eq_threeLetterNRDF_of_le_one`), while strict gaps and the full-infimum refutation are
 proved in `InformationStructureDisproof.lean` (`lemma_informationStructure_standing_nonvacuous`,
 `lemma_informationStructure_disproof`). See `Papers/arxiv_2411_11698/README.md`.
 -/
@@ -504,7 +504,7 @@ private lemma stageMutualInfoNats_channelMix_le {α β : Type*} [Fintype α] [Fi
 
 /-- Stagewise belief-conditioned mutual information (`\eqref{CondMI-stagewise}`) is convex with
 respect to the test channel $P_t(y_t \mid y_{t-1}, x_t)$ for a fixed source and belief state
-(Theorem 1). -/
+(Theorem 2). -/
 theorem beliefCondMutualInfo_channelMix_le {n : ℕ} {X Y : Fin (n + 1) → Type*}
     (src : MarkovSource n X) (t : Fin n) [Fintype (X t.succ)] [Fintype (Y t.succ)]
     (belief : PMF (X t.castSucc)) {a b : ℝ≥0} (hab : a + b = 1)
@@ -516,7 +516,7 @@ theorem beliefCondMutualInfo_channelMix_le {n : ℕ} {X Y : Fin (n + 1) → Type
 
 /-- Nonnegative $P_t(y_{t-1})$-weighted finite-horizon sum of stagewise belief-conditioned mutual
 informations for $t \in \{1, \ldots, n\}$ is convex with respect to the test channels
-$\{P_t(y_t \mid y_{t-1}, x_t)\}$ (Theorem 1). -/
+$\{P_t(y_t \mid y_{t-1}, x_t)\}$ (Theorem 2). -/
 theorem weightedBeliefCondMutualInfo_channelMix_le {n : ℕ} {X Y : Fin (n + 1) → Type*}
     [∀ t, Fintype (X t)] [∀ t, Fintype (Y t)]
     (src : MarkovSource n X) (belief : (t : Fin n) → Y t.castSucc → PMF (X t.castSucc))
@@ -559,7 +559,7 @@ lemma horizonBeliefCondMutualInfo_def {n : ℕ} {X Y : Fin (n + 1) → Type*}
 /-- Full-horizon belief-conditioned mutual information (`\eqref{CondMI-fixed-y_pre}`), including
 the $t = 0$ stage $I(X_0; Y_0)$, is convex with respect to the full channel sequence
 $(W_0, \{W_{t+1}(\cdot \mid y_t, \cdot)\})$ whenever the weights $P_{t+1}(y_t)$ are nonnegative
-(Theorem 1). -/
+(Theorem 2). -/
 theorem horizonBeliefCondMutualInfo_channelMix_le {n : ℕ} {X Y : Fin (n + 1) → Type*}
     [∀ t, Fintype (X t)] [∀ t, Fintype (Y t)]
     (src : MarkovSource n X) (belief : (t : Fin n) → Y t.castSucc → PMF (X t.castSucc))
@@ -577,7 +577,7 @@ theorem horizonBeliefCondMutualInfo_channelMix_le {n : ℕ} {X Y : Fin (n + 1) �
 
 end SequentialConvexity
 
-/-! ### 3. Convexity of Belief-Conditioned Distortion Constraint Sets (Theorem 2) -/
+/-! ### 3. Convexity of Belief-Conditioned Distortion Constraint Sets (Theorem 3) -/
 
 section ConvexityOfDistortionSet
 
@@ -632,7 +632,7 @@ theorem beliefCondDistortion_channelMix {n : ℕ} {X Y : Fin (n + 1) → Type*}
 
 /-- The stagewise belief-conditioned distortion constraint set
 $\{W : \mathbb{E}^{P_{t+1}^o}\{\rho_{t+1}(X_{t+1}, Y_{t+1}) \mid Y_t = y_t\} \le
-D_{t+1}[y_t, P_{t+1}^o]\}$ (`\eqref{DistortionSet-fixed-parameters}`) is convex (Theorem 2). -/
+D_{t+1}[y_t, P_{t+1}^o]\}$ (`\eqref{DistortionSet-fixed-parameters}`) is convex (Theorem 3). -/
 theorem channelMix_mem_beliefDistortionSet {n : ℕ} {X Y : Fin (n + 1) → Type*}
     (src : MarkovSource n X) (ρ : DistortionFamily n X Y)
     (t : Fin n) [Fintype (X t.succ)] [Fintype (Y t.succ)]
@@ -678,7 +678,7 @@ lemma beliefDistortionSet_def {n : ℕ} {X Y : Fin (n + 1) → Type*}
 
 /-- Convexity of the full-horizon belief-conditioned distortion constraint set
 `beliefDistortionSet` (`\eqref{DistortionSet-fixed-parameters}`) under `MarkovYChannelSeq.mix`
-(Theorem 2). -/
+(Theorem 3). -/
 theorem channelMix_mem_beliefDistortionSet_horizon {n : ℕ} {X Y : Fin (n + 1) → Type*}
     [∀ t, Fintype (X t)] [∀ t, Fintype (Y t)]
     (src : MarkovSource n X) (ρ : DistortionFamily n X Y)
@@ -698,7 +698,7 @@ theorem channelMix_mem_beliefDistortionSet_horizon {n : ℕ} {X Y : Fin (n + 1) 
 
 /-- Averaging the stagewise belief-conditioned distortion constraints over
 $y_{t-1} \in \mathcal{Y}_{t-1}$ with arbitrary weights `weight` preserves convexity of the
-averaged constraint set (Theorem 2). -/
+averaged constraint set (Theorem 3). -/
 theorem channelMix_mem_averagedDistortionSet {n : ℕ} {X Y : Fin (n + 1) → Type*}
     [∀ t, Fintype (X t)] [∀ t, Fintype (Y t)]
     (src : MarkovSource n X) (ρ : DistortionFamily n X Y)
@@ -721,7 +721,7 @@ theorem channelMix_mem_averagedDistortionSet {n : ℕ} {X Y : Fin (n + 1) → Ty
 /-- Passing from fixed-belief per-$y_{t-1}$ distortion bounds (`beliefDistortionSet`) with
 nonnegative marginal weights `weight t y ≥ 0` summing against `D_stage t y` to at most `D_avg t`
 establishes feasibility of convex mixtures in the $y_{t-1}$-averaged constraint set
-(Theorem 2). -/
+(Theorem 3). -/
 theorem channelMix_mem_averagedDistortion_of_perY {n : ℕ} {X Y : Fin (n + 1) → Type*}
     [∀ t, Fintype (X t)] [∀ t, Fintype (Y t)]
     (src : MarkovSource n X) (ρ : DistortionFamily n X Y)

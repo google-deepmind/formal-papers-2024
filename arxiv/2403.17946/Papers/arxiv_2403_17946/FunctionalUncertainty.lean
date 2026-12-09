@@ -2,12 +2,12 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: K. Mahesh Krishna, "Nonlinear
-   Heisenberg-Robertson-Schrodinger Uncertainty Principle", arXiv:2403.17946,
-   https://arxiv.org/abs/2403.17946. Original paper copyright (c) 2026 the author(s), licensed
-   under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
-   (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
-   statements and proofs translated and formalized in Lean 4; no endorsement by the original
-   authors is implied. See README.md.
+   Heisenberg-Robertson-Schrodinger Uncertainty Principle", arXiv:2403.17946v3,
+   https://arxiv.org/abs/2403.17946v3. Original paper copyright (c) 2024–2026 the author(s),
+   licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
+   warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
+   mathematical statements and proofs translated and formalized in Lean 4; no endorsement by the
+   original authors is implied. See README.md.
 -/
 
 public import Papers.arxiv_2403_17946.HilbertUncertainty
@@ -19,7 +19,7 @@ public import Papers.arxiv_2403_17946.PointedLipschitz
 This module formalizes the functional Banach-space uncertainty principles and the reduction to the
 Hilbert-space Heisenberg--Robertson--Schrödinger uncertainty principle from Section 2 of
 K. Mahesh Krishna, *Nonlinear Heisenberg-Robertson-Schrodinger Uncertainty Principle*
-(`arXiv:2403.17946`), under standard Lean axioms.
+(`arXiv:2403.17946v3`), under standard Lean axioms.
 
 Given a complex normed space $\mathcal{X}$ with continuous dual $\mathcal{X}^*$ (`StrongDual ℂ X`)
 and possibly unbounded linear operators $A : \mathcal{D}(A) \to \mathcal{X}$ and
@@ -88,26 +88,31 @@ $B : \mathcal{D}(B) \to \mathcal{X}$ (`X →ₗ.[ℂ] X`), we formalize:
 
 ## Source correspondence
 
-* `HEISENBERG.tex`, Section 2 (lines 184–226):
-  - Functional Heisenberg--Robertson--Schrödinger Uncertainty Principle (lines 184–190):
-    `functional_hrs_uncertainty_ennreal`, `functional_hrs_uncertainty`,
+* `HEISENBERG.tex`, Section 2 (lines 186–230):
+  - Corollary 2.4 (Functional Heisenberg--Robertson--Schrödinger Uncertainty Principle,
+    lines 186–193): `functional_hrs_uncertainty_ennreal`, `functional_hrs_uncertainty`,
     `bounded_functional_hrs_uncertainty`.
-  - Functional commutator uncertainty inequality (lines 191–196):
+  - Corollary 2.5 (Functional commutator uncertainty inequality, lines 194–199):
     `functional_commutator_uncertainty_ennreal`, `functional_commutator_uncertainty`,
     `bounded_functional_commutator_uncertainty`.
-  - Functional anticommutator uncertainty equality and inequality (lines 197–202):
+  - Corollary 2.6 (Functional anticommutator uncertainty equality and inequality, lines 200–206):
     `functionalPrimalUncertainty_neg_point_eq_neg_functional`,
     `functional_anticommutator_uncertainty_ennreal`, `functional_anticommutator_uncertainty`,
     `bounded_functional_anticommutator_uncertainty`.
-  - Deduction of the Hilbert-space Heisenberg--Robertson--Schrödinger Uncertainty Principle
-    (lines 203–226): `innerSL_apply_self_of_norm_eq_one`,
+  - Corollary 2.7 (Deduction of Theorem 1.2, lines 207–230): `innerSL_apply_self_of_norm_eq_one`,
     `continuous_innerSL_comp_of_isSelfAdjoint`, `functionalPrimalUncertainty_innerSL_eq`,
     `functionalDualUncertainty_innerSL_eq`, `norm_innerSL_pcomp_sub_eq_covariance`,
     `hrs_from_functional_uncertainty`.
 
 ## Formalization Notes
 
-None.
+For possibly unbounded linear operators $A : \mathcal{D}(A) \to \mathcal{X}$ and
+$B : \mathcal{D}(B) \to \mathcal{X}$, the real-valued bounds in Corollaries 2.4–2.6 require
+continuity of $f \circ A$ (and $f \circ B$) on the operator domains, which is characterized as the
+exact finiteness condition of the unconditional `ℝ≥0∞` bounds. In Corollary 2.7, unbounded
+self-adjoint operators are not globally Lipschitz (`not_isLipschitz_witnessUnboundedDiag`), so
+`hrs_from_functional_uncertainty` deduces Theorem 1.2 directly from Corollary 2.4 via
+`continuous_innerSL_comp_of_isSelfAdjoint`. See `README.md#formalization-notes`.
 -/
 
 @[expose] public section
@@ -115,6 +120,9 @@ None.
 open scoped ComplexConjugate ENNReal NNReal LinearPMap
 
 namespace Papers.arxiv_2403_17946
+
+open PaperLib.LinearPMap
+  (pcomp pcomp_domain_le apply_mem_domain_of_mem_pcomp_domain pcomp_apply mem_pcomp_domain)
 
 /-! ### 1. Primal and Dual Functional Uncertainties on Complex Normed Spaces -/
 
@@ -577,21 +585,21 @@ private theorem ofReal_norm_eq_coe_nnnorm {E : Type*} [SeminormedAddCommGroup E]
 $x \in \mathcal{D}(A B) \cap \mathcal{D}(B A)$ and $f(x) = 1$:
 $(f \circ A - f(A x) f)(B x - f(B x) x) = f(A B x) - f(A x) f(B x)$. -/
 private theorem apply_centered_eq_pcomp_sub (A B : X →ₗ.[ℂ] X) {x : X}
-    (hx : x ∈ (A.pcomp B).domain ⊓ (B.pcomp A).domain) (f : StrongDual ℂ X) (hfx : f x = 1) :
-    f (A ⟨B ⟨x, LinearPMap.pcomp_domain_le A B hx.1⟩ -
-          f (B ⟨x, LinearPMap.pcomp_domain_le A B hx.1⟩) • x,
-        A.domain.sub_mem (LinearPMap.apply_mem_domain_of_mem_pcomp_domain hx.1)
-          (A.domain.smul_mem (f (B ⟨x, LinearPMap.pcomp_domain_le A B hx.1⟩))
-            (LinearPMap.pcomp_domain_le B A hx.2))⟩) -
-      f (A ⟨x, LinearPMap.pcomp_domain_le B A hx.2⟩) *
-        f (B ⟨x, LinearPMap.pcomp_domain_le A B hx.1⟩ -
-          f (B ⟨x, LinearPMap.pcomp_domain_le A B hx.1⟩) • x) =
-      f (A.pcomp B ⟨x, hx.1⟩) -
-        f (A ⟨x, LinearPMap.pcomp_domain_le B A hx.2⟩) *
-          f (B ⟨x, LinearPMap.pcomp_domain_le A B hx.1⟩) := by
-  set hxA : x ∈ A.domain := LinearPMap.pcomp_domain_le B A hx.2
-  set hxB : x ∈ B.domain := LinearPMap.pcomp_domain_le A B hx.1
-  set hBxA : B ⟨x, hxB⟩ ∈ A.domain := LinearPMap.apply_mem_domain_of_mem_pcomp_domain hx.1
+    (hx : x ∈ (pcomp A B).domain ⊓ (pcomp B A).domain) (f : StrongDual ℂ X) (hfx : f x = 1) :
+    f (A ⟨B ⟨x, pcomp_domain_le A B hx.1⟩ -
+          f (B ⟨x, pcomp_domain_le A B hx.1⟩) • x,
+        A.domain.sub_mem (apply_mem_domain_of_mem_pcomp_domain hx.1)
+          (A.domain.smul_mem (f (B ⟨x, pcomp_domain_le A B hx.1⟩))
+            (pcomp_domain_le B A hx.2))⟩) -
+      f (A ⟨x, pcomp_domain_le B A hx.2⟩) *
+        f (B ⟨x, pcomp_domain_le A B hx.1⟩ -
+          f (B ⟨x, pcomp_domain_le A B hx.1⟩) • x) =
+      f (pcomp A B ⟨x, hx.1⟩) -
+        f (A ⟨x, pcomp_domain_le B A hx.2⟩) *
+          f (B ⟨x, pcomp_domain_le A B hx.1⟩) := by
+  set hxA : x ∈ A.domain := pcomp_domain_le B A hx.2
+  set hxB : x ∈ B.domain := pcomp_domain_le A B hx.1
+  set hBxA : B ⟨x, hxB⟩ ∈ A.domain := apply_mem_domain_of_mem_pcomp_domain hx.1
   set hv : B ⟨x, hxB⟩ - f (B ⟨x, hxB⟩) • x ∈ A.domain :=
     A.domain.sub_mem hBxA (A.domain.smul_mem (f (B ⟨x, hxB⟩)) hxA)
   have hsub :
@@ -599,40 +607,40 @@ private theorem apply_centered_eq_pcomp_sub (A B : X →ₗ.[ℂ] X) {x : X}
         ⟨B ⟨x, hxB⟩, hBxA⟩ - f (B ⟨x, hxB⟩) • ⟨x, hxA⟩ :=
     rfl
   rw [hsub, A.map_sub, A.map_smul, map_sub, map_smul, map_sub, map_smul, hfx,
-    LinearPMap.pcomp_apply]
+    pcomp_apply]
   simp only [smul_eq_mul]
   ring
 
 /-- **Functional Heisenberg–Robertson–Schrödinger Uncertainty Principle (`ℝ≥0∞` form).** For any
 complex normed space `X`, arbitrary linear operators `A B : X →ₗ.[ℂ] X`, any
-`x ∈ (A.pcomp B).domain ⊓ (B.pcomp A).domain`, and any `f : StrongDual ℂ X` with `f x = 1`, we have
+`x ∈ (pcomp A B).domain ⊓ (pcomp B A).domain`, and any `f : StrongDual ℂ X` with `f x = 1`, we have
 the unconditional three-link chain in `ℝ≥0∞` bounding `‖f (A B x) - f (A x) f (B x)‖₊` by
 `∇ₑ(f, A, x) * Δ(B, x, f)`, `1/4 * (∇ₑ + Δ)²`, and `1/2 * (∇ₑ² + Δ²)`. -/
 theorem functional_hrs_uncertainty_ennreal (A B : X →ₗ.[ℂ] X) {x : X}
-    (hx : x ∈ (A.pcomp B).domain ⊓ (B.pcomp A).domain) (f : StrongDual ℂ X) (hfx : f x = 1) :
+    (hx : x ∈ (pcomp A B).domain ⊓ (pcomp B A).domain) (f : StrongDual ℂ X) (hfx : f x = 1) :
     (1 / 4 : ℝ≥0∞) *
-        (eFunctionalDualUncertainty f A (LinearPMap.pcomp_domain_le B A hx.2) +
+        (eFunctionalDualUncertainty f A (pcomp_domain_le B A hx.2) +
           ENNReal.ofReal
-            (functionalPrimalUncertainty B (LinearPMap.pcomp_domain_le A B hx.1) f)) ^ 2 ≤
+            (functionalPrimalUncertainty B (pcomp_domain_le A B hx.1) f)) ^ 2 ≤
       (1 / 2 : ℝ≥0∞) *
-        (eFunctionalDualUncertainty f A (LinearPMap.pcomp_domain_le B A hx.2) ^ 2 +
+        (eFunctionalDualUncertainty f A (pcomp_domain_le B A hx.2) ^ 2 +
           ENNReal.ofReal
-            (functionalPrimalUncertainty B (LinearPMap.pcomp_domain_le A B hx.1) f) ^ 2) ∧
-    eFunctionalDualUncertainty f A (LinearPMap.pcomp_domain_le B A hx.2) *
-        ENNReal.ofReal (functionalPrimalUncertainty B (LinearPMap.pcomp_domain_le A B hx.1) f) ≤
+            (functionalPrimalUncertainty B (pcomp_domain_le A B hx.1) f) ^ 2) ∧
+    eFunctionalDualUncertainty f A (pcomp_domain_le B A hx.2) *
+        ENNReal.ofReal (functionalPrimalUncertainty B (pcomp_domain_le A B hx.1) f) ≤
       (1 / 4 : ℝ≥0∞) *
-        (eFunctionalDualUncertainty f A (LinearPMap.pcomp_domain_le B A hx.2) +
+        (eFunctionalDualUncertainty f A (pcomp_domain_le B A hx.2) +
           ENNReal.ofReal
-            (functionalPrimalUncertainty B (LinearPMap.pcomp_domain_le A B hx.1) f)) ^ 2 ∧
-    (‖f (A.pcomp B ⟨x, hx.1⟩) -
-        f (A ⟨x, LinearPMap.pcomp_domain_le B A hx.2⟩) *
-          f (B ⟨x, LinearPMap.pcomp_domain_le A B hx.1⟩)‖₊ : ℝ≥0∞) ≤
-      eFunctionalDualUncertainty f A (LinearPMap.pcomp_domain_le B A hx.2) *
-        ENNReal.ofReal (functionalPrimalUncertainty B (LinearPMap.pcomp_domain_le A B hx.1) f) := by
-  set hxA : x ∈ A.domain := LinearPMap.pcomp_domain_le B A hx.2
-  set hxB : x ∈ B.domain := LinearPMap.pcomp_domain_le A B hx.1
+            (functionalPrimalUncertainty B (pcomp_domain_le A B hx.1) f)) ^ 2 ∧
+    (‖f (pcomp A B ⟨x, hx.1⟩) -
+        f (A ⟨x, pcomp_domain_le B A hx.2⟩) *
+          f (B ⟨x, pcomp_domain_le A B hx.1⟩)‖₊ : ℝ≥0∞) ≤
+      eFunctionalDualUncertainty f A (pcomp_domain_le B A hx.2) *
+        ENNReal.ofReal (functionalPrimalUncertainty B (pcomp_domain_le A B hx.1) f) := by
+  set hxA : x ∈ A.domain := pcomp_domain_le B A hx.2
+  set hxB : x ∈ B.domain := pcomp_domain_le A B hx.1
   refine ⟨ennreal_quarter_add_sq_le_half_add_sq _ _, ennreal_mul_le_quarter_add_sq _ _, ?_⟩
-  set hBxA : B ⟨x, hxB⟩ ∈ A.domain := LinearPMap.apply_mem_domain_of_mem_pcomp_domain hx.1
+  set hBxA : B ⟨x, hxB⟩ ∈ A.domain := apply_mem_domain_of_mem_pcomp_domain hx.1
   set v : X := B ⟨x, hxB⟩ - f (B ⟨x, hxB⟩) • x
   set hv : v ∈ A.domain := A.domain.sub_mem hBxA (A.domain.smul_mem (f (B ⟨x, hxB⟩)) hxA)
   rw [← apply_centered_eq_pcomp_sub A B hx f hfx, functionalPrimalUncertainty_def,
@@ -640,19 +648,19 @@ theorem functional_hrs_uncertainty_ennreal (A B : X →ₗ.[ℂ] X) {x : X}
   exact ennnorm_sub_le_eFunctionalDualUncertainty_mul f A hxA ⟨v, hv⟩
 
 /-- **Functional commutator uncertainty inequality (`ℝ≥0∞` form).** For arbitrary partial linear
-operators `A B : X →ₗ.[ℂ] X`, `x ∈ (A.pcomp B).domain ⊓ (B.pcomp A).domain`, and
+operators `A B : X →ₗ.[ℂ] X`, `x ∈ (pcomp A B).domain ⊓ (pcomp B A).domain`, and
 `f : StrongDual ℂ X` with `f x = 1`,
 `‖f ([A, B] x)‖₊ ≤ ∇ₑ(f, A, x) * Δ(B, x, f) + ‖f ∘ B‖ₑ * Δ(A, x, f)`. -/
 theorem functional_commutator_uncertainty_ennreal (A B : X →ₗ.[ℂ] X) {x : X}
-    (hx : x ∈ (A.pcomp B).domain ⊓ (B.pcomp A).domain) (f : StrongDual ℂ X) (hfx : f x = 1) :
+    (hx : x ∈ (pcomp A B).domain ⊓ (pcomp B A).domain) (f : StrongDual ℂ X) (hfx : f x = 1) :
     (‖f (commutatorPMap A B ⟨x, hx⟩)‖₊ : ℝ≥0∞) ≤
-      eFunctionalDualUncertainty f A (LinearPMap.pcomp_domain_le B A hx.2) *
-        ENNReal.ofReal (functionalPrimalUncertainty B (LinearPMap.pcomp_domain_le A B hx.1) f) +
+      eFunctionalDualUncertainty f A (pcomp_domain_le B A hx.2) *
+        ENNReal.ofReal (functionalPrimalUncertainty B (pcomp_domain_le A B hx.1) f) +
       eCompDualNorm f B *
-        ENNReal.ofReal (functionalPrimalUncertainty A (LinearPMap.pcomp_domain_le B A hx.2) f) := by
-  set hxA : x ∈ A.domain := LinearPMap.pcomp_domain_le B A hx.2
-  set hxB : x ∈ B.domain := LinearPMap.pcomp_domain_le A B hx.1
-  set hAxB : A ⟨x, hxA⟩ ∈ B.domain := LinearPMap.apply_mem_domain_of_mem_pcomp_domain hx.2
+        ENNReal.ofReal (functionalPrimalUncertainty A (pcomp_domain_le B A hx.2) f) := by
+  set hxA : x ∈ A.domain := pcomp_domain_le B A hx.2
+  set hxB : x ∈ B.domain := pcomp_domain_le A B hx.1
+  set hAxB : A ⟨x, hxA⟩ ∈ B.domain := apply_mem_domain_of_mem_pcomp_domain hx.2
   set w : X := A ⟨x, hxA⟩ - f (A ⟨x, hxA⟩) • x
   set hw : w ∈ B.domain := B.domain.sub_mem hAxB (B.domain.smul_mem (f (A ⟨x, hxA⟩)) hxB)
   have hw_eq : (⟨w, hw⟩ : B.domain) = ⟨A ⟨x, hxA⟩, hAxB⟩ - f (A ⟨x, hxA⟩) • ⟨x, hxB⟩ := rfl
@@ -661,12 +669,12 @@ theorem functional_commutator_uncertainty_ennreal (A B : X →ₗ.[ℂ] X) {x : 
     rw [hw_eq, B.map_sub, B.map_smul, map_sub, map_smul, smul_eq_mul]
   have hdecomp :
       f (commutatorPMap A B ⟨x, hx⟩) =
-        (f (A.pcomp B ⟨x, hx.1⟩) - f (A ⟨x, hxA⟩) * f (B ⟨x, hxB⟩)) - f (B ⟨w, hw⟩) := by
-    rw [commutatorPMap_apply_mk A B hx, map_sub, LinearPMap.pcomp_apply, hfBw]
+        (f (pcomp A B ⟨x, hx.1⟩) - f (A ⟨x, hxA⟩) * f (B ⟨x, hxB⟩)) - f (B ⟨w, hw⟩) := by
+    rw [commutatorPMap_apply_mk A B hx, map_sub, pcomp_apply, hfBw]
     ring
   have htri :
       (‖f (commutatorPMap A B ⟨x, hx⟩)‖₊ : ℝ≥0∞) ≤
-        (‖f (A.pcomp B ⟨x, hx.1⟩) - f (A ⟨x, hxA⟩) * f (B ⟨x, hxB⟩)‖₊ : ℝ≥0∞) +
+        (‖f (pcomp A B ⟨x, hx.1⟩) - f (A ⟨x, hxA⟩) * f (B ⟨x, hxB⟩)‖₊ : ℝ≥0∞) +
           (‖f (B ⟨w, hw⟩)‖₊ : ℝ≥0∞) := by
     rw [hdecomp, ← ENNReal.coe_add, ENNReal.coe_le_coe]
     exact nnNorm_sub_le _ _
@@ -679,32 +687,32 @@ theorem functional_commutator_uncertainty_ennreal (A B : X →ₗ.[ℂ] X) {x : 
   exact htri.trans (add_le_add h1 h2)
 
 /-- **Functional anticommutator uncertainty equality and inequality (`ℝ≥0∞` form).** For arbitrary
-partial linear operators `A B : X →ₗ.[ℂ] X`, `x ∈ (A.pcomp B).domain ⊓ (B.pcomp A).domain`, and
+partial linear operators `A B : X →ₗ.[ℂ] X`, `x ∈ (pcomp A B).domain ⊓ (pcomp B A).domain`, and
 `f : StrongDual ℂ X` with `f x = 1`, the upper bounds with `Δ(A, -x, f)` and `Δ(A, x, -f)` are
 equal and dominate `‖f ({A, B} x)‖₊`. -/
 theorem functional_anticommutator_uncertainty_ennreal (A B : X →ₗ.[ℂ] X) {x : X}
-    (hx : x ∈ (A.pcomp B).domain ⊓ (B.pcomp A).domain) (f : StrongDual ℂ X) (hfx : f x = 1) :
-    eFunctionalDualUncertainty f A (LinearPMap.pcomp_domain_le B A hx.2) *
-        ENNReal.ofReal (functionalPrimalUncertainty B (LinearPMap.pcomp_domain_le A B hx.1) f) +
+    (hx : x ∈ (pcomp A B).domain ⊓ (pcomp B A).domain) (f : StrongDual ℂ X) (hfx : f x = 1) :
+    eFunctionalDualUncertainty f A (pcomp_domain_le B A hx.2) *
+        ENNReal.ofReal (functionalPrimalUncertainty B (pcomp_domain_le A B hx.1) f) +
       eCompDualNorm f B *
         ENNReal.ofReal
           (functionalPrimalUncertainty A
-            (A.domain.neg_mem (LinearPMap.pcomp_domain_le B A hx.2)) f) =
-    eFunctionalDualUncertainty f A (LinearPMap.pcomp_domain_le B A hx.2) *
-        ENNReal.ofReal (functionalPrimalUncertainty B (LinearPMap.pcomp_domain_le A B hx.1) f) +
+            (A.domain.neg_mem (pcomp_domain_le B A hx.2)) f) =
+    eFunctionalDualUncertainty f A (pcomp_domain_le B A hx.2) *
+        ENNReal.ofReal (functionalPrimalUncertainty B (pcomp_domain_le A B hx.1) f) +
       eCompDualNorm f B *
         ENNReal.ofReal
-          (functionalPrimalUncertainty A (LinearPMap.pcomp_domain_le B A hx.2) (-f)) ∧
+          (functionalPrimalUncertainty A (pcomp_domain_le B A hx.2) (-f)) ∧
     (‖f (anticommutatorPMap A B ⟨x, hx⟩)‖₊ : ℝ≥0∞) ≤
-      eFunctionalDualUncertainty f A (LinearPMap.pcomp_domain_le B A hx.2) *
-        ENNReal.ofReal (functionalPrimalUncertainty B (LinearPMap.pcomp_domain_le A B hx.1) f) +
+      eFunctionalDualUncertainty f A (pcomp_domain_le B A hx.2) *
+        ENNReal.ofReal (functionalPrimalUncertainty B (pcomp_domain_le A B hx.1) f) +
       eCompDualNorm f B *
         ENNReal.ofReal
-          (functionalPrimalUncertainty A (LinearPMap.pcomp_domain_le B A hx.2) (-f)) := by
-  set hxA : x ∈ A.domain := LinearPMap.pcomp_domain_le B A hx.2
-  set hxB : x ∈ B.domain := LinearPMap.pcomp_domain_le A B hx.1
+          (functionalPrimalUncertainty A (pcomp_domain_le B A hx.2) (-f)) := by
+  set hxA : x ∈ A.domain := pcomp_domain_le B A hx.2
+  set hxB : x ∈ B.domain := pcomp_domain_le A B hx.1
   refine ⟨by rw [functionalPrimalUncertainty_neg_point_eq_neg_functional], ?_⟩
-  set hAxB : A ⟨x, hxA⟩ ∈ B.domain := LinearPMap.apply_mem_domain_of_mem_pcomp_domain hx.2
+  set hAxB : A ⟨x, hxA⟩ ∈ B.domain := apply_mem_domain_of_mem_pcomp_domain hx.2
   set w : X := A ⟨x, hxA⟩ + f (A ⟨x, hxA⟩) • x
   set hw : w ∈ B.domain := B.domain.add_mem hAxB (B.domain.smul_mem (f (A ⟨x, hxA⟩)) hxB)
   have hw_eq : (⟨w, hw⟩ : B.domain) = ⟨A ⟨x, hxA⟩, hAxB⟩ + f (A ⟨x, hxA⟩) • ⟨x, hxB⟩ := rfl
@@ -713,12 +721,12 @@ theorem functional_anticommutator_uncertainty_ennreal (A B : X →ₗ.[ℂ] X) {
     rw [hw_eq, B.map_add, B.map_smul, map_add, map_smul, smul_eq_mul]
   have hdecomp :
       f (anticommutatorPMap A B ⟨x, hx⟩) =
-        (f (A.pcomp B ⟨x, hx.1⟩) - f (A ⟨x, hxA⟩) * f (B ⟨x, hxB⟩)) + f (B ⟨w, hw⟩) := by
-    rw [anticommutatorPMap_apply_mk A B hx, map_add, LinearPMap.pcomp_apply, hfBw]
+        (f (pcomp A B ⟨x, hx.1⟩) - f (A ⟨x, hxA⟩) * f (B ⟨x, hxB⟩)) + f (B ⟨w, hw⟩) := by
+    rw [anticommutatorPMap_apply_mk A B hx, map_add, pcomp_apply, hfBw]
     ring
   have htri :
       (‖f (anticommutatorPMap A B ⟨x, hx⟩)‖₊ : ℝ≥0∞) ≤
-        (‖f (A.pcomp B ⟨x, hx.1⟩) - f (A ⟨x, hxA⟩) * f (B ⟨x, hxB⟩)‖₊ : ℝ≥0∞) +
+        (‖f (pcomp A B ⟨x, hx.1⟩) - f (A ⟨x, hxA⟩) * f (B ⟨x, hxB⟩)‖₊ : ℝ≥0∞) +
           (‖f (B ⟨w, hw⟩)‖₊ : ℝ≥0∞) := by
     rw [hdecomp, ← ENNReal.coe_add, ENNReal.coe_le_coe]
     exact nnNorm_add_le _ _
@@ -734,30 +742,30 @@ theorem functional_anticommutator_uncertainty_ennreal (A B : X →ₗ.[ℂ] X) {
 `f ∘ A` is continuous on `A.domain` and `f x = 1`, we have the finite real-valued three-link chain
 `‖f (A B x) - f (A x) f (B x)‖ ≤ ∇(f, A, x) * Δ(B, x, f) ≤ 1/4 * (∇ + Δ)² ≤ 1/2 * (∇² + Δ²)`. -/
 theorem functional_hrs_uncertainty (A B : X →ₗ.[ℂ] X) {x : X}
-    (hx : x ∈ (A.pcomp B).domain ⊓ (B.pcomp A).domain) (f : StrongDual ℂ X)
+    (hx : x ∈ (pcomp A B).domain ⊓ (pcomp B A).domain) (f : StrongDual ℂ X)
     (hA : Continuous (f.toLinearMap.comp A.toFun)) (hfx : f x = 1) :
     (1 / 4 : ℝ) *
-        (functionalDualUncertainty f A hA (LinearPMap.pcomp_domain_le B A hx.2) +
-          functionalPrimalUncertainty B (LinearPMap.pcomp_domain_le A B hx.1) f) ^ 2 ≤
+        (functionalDualUncertainty f A hA (pcomp_domain_le B A hx.2) +
+          functionalPrimalUncertainty B (pcomp_domain_le A B hx.1) f) ^ 2 ≤
       (1 / 2 : ℝ) *
-        (functionalDualUncertainty f A hA (LinearPMap.pcomp_domain_le B A hx.2) ^ 2 +
-          functionalPrimalUncertainty B (LinearPMap.pcomp_domain_le A B hx.1) f ^ 2) ∧
-    functionalDualUncertainty f A hA (LinearPMap.pcomp_domain_le B A hx.2) *
-        functionalPrimalUncertainty B (LinearPMap.pcomp_domain_le A B hx.1) f ≤
+        (functionalDualUncertainty f A hA (pcomp_domain_le B A hx.2) ^ 2 +
+          functionalPrimalUncertainty B (pcomp_domain_le A B hx.1) f ^ 2) ∧
+    functionalDualUncertainty f A hA (pcomp_domain_le B A hx.2) *
+        functionalPrimalUncertainty B (pcomp_domain_le A B hx.1) f ≤
       (1 / 4 : ℝ) *
-        (functionalDualUncertainty f A hA (LinearPMap.pcomp_domain_le B A hx.2) +
-          functionalPrimalUncertainty B (LinearPMap.pcomp_domain_le A B hx.1) f) ^ 2 ∧
-    ‖f (A.pcomp B ⟨x, hx.1⟩) -
-        f (A ⟨x, LinearPMap.pcomp_domain_le B A hx.2⟩) *
-          f (B ⟨x, LinearPMap.pcomp_domain_le A B hx.1⟩)‖ ≤
-      functionalDualUncertainty f A hA (LinearPMap.pcomp_domain_le B A hx.2) *
-        functionalPrimalUncertainty B (LinearPMap.pcomp_domain_le A B hx.1) f := by
-  set hxA : x ∈ A.domain := LinearPMap.pcomp_domain_le B A hx.2
-  set hxB : x ∈ B.domain := LinearPMap.pcomp_domain_le A B hx.1
+        (functionalDualUncertainty f A hA (pcomp_domain_le B A hx.2) +
+          functionalPrimalUncertainty B (pcomp_domain_le A B hx.1) f) ^ 2 ∧
+    ‖f (pcomp A B ⟨x, hx.1⟩) -
+        f (A ⟨x, pcomp_domain_le B A hx.2⟩) *
+          f (B ⟨x, pcomp_domain_le A B hx.1⟩)‖ ≤
+      functionalDualUncertainty f A hA (pcomp_domain_le B A hx.2) *
+        functionalPrimalUncertainty B (pcomp_domain_le A B hx.1) f := by
+  set hxA : x ∈ A.domain := pcomp_domain_le B A hx.2
+  set hxB : x ∈ B.domain := pcomp_domain_le A B hx.1
   let du : ℝ := functionalDualUncertainty f A hA hxA
   let pu : ℝ := functionalPrimalUncertainty B hxB f
   refine ⟨by nlinarith [sq_nonneg (du - pu)], by nlinarith [sq_nonneg (du - pu)], ?_⟩
-  set hBxA : B ⟨x, hxB⟩ ∈ A.domain := LinearPMap.apply_mem_domain_of_mem_pcomp_domain hx.1
+  set hBxA : B ⟨x, hxB⟩ ∈ A.domain := apply_mem_domain_of_mem_pcomp_domain hx.1
   set v : X := B ⟨x, hxB⟩ - f (B ⟨x, hxB⟩) • x
   set hv : v ∈ A.domain := A.domain.sub_mem hBxA (A.domain.smul_mem (f (B ⟨x, hxB⟩)) hxA)
   rw [← apply_centered_eq_pcomp_sub A B hx f hfx, functionalPrimalUncertainty_def]
@@ -767,17 +775,17 @@ theorem functional_hrs_uncertainty (A B : X →ₗ.[ℂ] X) {x : X}
 continuous on `A.domain` and `B.domain` and `f x = 1`,
 `‖f ([A, B] x)‖ ≤ ∇(f, A, x) * Δ(B, x, f) + ‖f ∘ B‖ * Δ(A, x, f)`. -/
 theorem functional_commutator_uncertainty (A B : X →ₗ.[ℂ] X) {x : X}
-    (hx : x ∈ (A.pcomp B).domain ⊓ (B.pcomp A).domain) (f : StrongDual ℂ X)
+    (hx : x ∈ (pcomp A B).domain ⊓ (pcomp B A).domain) (f : StrongDual ℂ X)
     (hA : Continuous (f.toLinearMap.comp A.toFun))
     (hB : Continuous (f.toLinearMap.comp B.toFun)) (hfx : f x = 1) :
     ‖f (commutatorPMap A B ⟨x, hx⟩)‖ ≤
-      functionalDualUncertainty f A hA (LinearPMap.pcomp_domain_le B A hx.2) *
-        functionalPrimalUncertainty B (LinearPMap.pcomp_domain_le A B hx.1) f +
+      functionalDualUncertainty f A hA (pcomp_domain_le B A hx.2) *
+        functionalPrimalUncertainty B (pcomp_domain_le A B hx.1) f +
       ‖compStrongDual f B hB‖ *
-        functionalPrimalUncertainty A (LinearPMap.pcomp_domain_le B A hx.2) f := by
-  set hxA : x ∈ A.domain := LinearPMap.pcomp_domain_le B A hx.2
-  set hxB : x ∈ B.domain := LinearPMap.pcomp_domain_le A B hx.1
-  set hAxB : A ⟨x, hxA⟩ ∈ B.domain := LinearPMap.apply_mem_domain_of_mem_pcomp_domain hx.2
+        functionalPrimalUncertainty A (pcomp_domain_le B A hx.2) f := by
+  set hxA : x ∈ A.domain := pcomp_domain_le B A hx.2
+  set hxB : x ∈ B.domain := pcomp_domain_le A B hx.1
+  set hAxB : A ⟨x, hxA⟩ ∈ B.domain := apply_mem_domain_of_mem_pcomp_domain hx.2
   set w : X := A ⟨x, hxA⟩ - f (A ⟨x, hxA⟩) • x
   set hw : w ∈ B.domain := B.domain.sub_mem hAxB (B.domain.smul_mem (f (A ⟨x, hxA⟩)) hxB)
   have hw_eq : (⟨w, hw⟩ : B.domain) = ⟨A ⟨x, hxA⟩, hAxB⟩ - f (A ⟨x, hxA⟩) • ⟨x, hxB⟩ := rfl
@@ -786,8 +794,8 @@ theorem functional_commutator_uncertainty (A B : X →ₗ.[ℂ] X) {x : X}
     rw [hw_eq, B.map_sub, B.map_smul, map_sub, map_smul, smul_eq_mul]
   have hdecomp :
       f (commutatorPMap A B ⟨x, hx⟩) =
-        (f (A.pcomp B ⟨x, hx.1⟩) - f (A ⟨x, hxA⟩) * f (B ⟨x, hxB⟩)) - f (B ⟨w, hw⟩) := by
-    rw [commutatorPMap_apply_mk A B hx, map_sub, LinearPMap.pcomp_apply, hfBw]
+        (f (pcomp A B ⟨x, hx.1⟩) - f (A ⟨x, hxA⟩) * f (B ⟨x, hxB⟩)) - f (B ⟨w, hw⟩) := by
+    rw [commutatorPMap_apply_mk A B hx, map_sub, pcomp_apply, hfBw]
     ring
   rw [hdecomp]
   refine (norm_sub_le _ _).trans (add_le_add (functional_hrs_uncertainty A B hx f hA hfx).2.2 ?_)
@@ -798,27 +806,27 @@ theorem functional_commutator_uncertainty (A B : X →ₗ.[ℂ] X) {x : X}
 and `f ∘ B` are continuous on `A.domain` and `B.domain` and `f x = 1`, the upper bounds with
 `Δ(A, -x, f)` and `Δ(A, x, -f)` are equal and dominate `‖f ({A, B} x)‖`. -/
 theorem functional_anticommutator_uncertainty (A B : X →ₗ.[ℂ] X) {x : X}
-    (hx : x ∈ (A.pcomp B).domain ⊓ (B.pcomp A).domain) (f : StrongDual ℂ X)
+    (hx : x ∈ (pcomp A B).domain ⊓ (pcomp B A).domain) (f : StrongDual ℂ X)
     (hA : Continuous (f.toLinearMap.comp A.toFun))
     (hB : Continuous (f.toLinearMap.comp B.toFun)) (hfx : f x = 1) :
-    functionalDualUncertainty f A hA (LinearPMap.pcomp_domain_le B A hx.2) *
-        functionalPrimalUncertainty B (LinearPMap.pcomp_domain_le A B hx.1) f +
+    functionalDualUncertainty f A hA (pcomp_domain_le B A hx.2) *
+        functionalPrimalUncertainty B (pcomp_domain_le A B hx.1) f +
       ‖compStrongDual f B hB‖ *
         functionalPrimalUncertainty A
-          (A.domain.neg_mem (LinearPMap.pcomp_domain_le B A hx.2)) f =
-    functionalDualUncertainty f A hA (LinearPMap.pcomp_domain_le B A hx.2) *
-        functionalPrimalUncertainty B (LinearPMap.pcomp_domain_le A B hx.1) f +
+          (A.domain.neg_mem (pcomp_domain_le B A hx.2)) f =
+    functionalDualUncertainty f A hA (pcomp_domain_le B A hx.2) *
+        functionalPrimalUncertainty B (pcomp_domain_le A B hx.1) f +
       ‖compStrongDual f B hB‖ *
-        functionalPrimalUncertainty A (LinearPMap.pcomp_domain_le B A hx.2) (-f) ∧
+        functionalPrimalUncertainty A (pcomp_domain_le B A hx.2) (-f) ∧
     ‖f (anticommutatorPMap A B ⟨x, hx⟩)‖ ≤
-      functionalDualUncertainty f A hA (LinearPMap.pcomp_domain_le B A hx.2) *
-        functionalPrimalUncertainty B (LinearPMap.pcomp_domain_le A B hx.1) f +
+      functionalDualUncertainty f A hA (pcomp_domain_le B A hx.2) *
+        functionalPrimalUncertainty B (pcomp_domain_le A B hx.1) f +
       ‖compStrongDual f B hB‖ *
-        functionalPrimalUncertainty A (LinearPMap.pcomp_domain_le B A hx.2) (-f) := by
-  set hxA : x ∈ A.domain := LinearPMap.pcomp_domain_le B A hx.2
-  set hxB : x ∈ B.domain := LinearPMap.pcomp_domain_le A B hx.1
+        functionalPrimalUncertainty A (pcomp_domain_le B A hx.2) (-f) := by
+  set hxA : x ∈ A.domain := pcomp_domain_le B A hx.2
+  set hxB : x ∈ B.domain := pcomp_domain_le A B hx.1
   refine ⟨by rw [functionalPrimalUncertainty_neg_point_eq_neg_functional], ?_⟩
-  set hAxB : A ⟨x, hxA⟩ ∈ B.domain := LinearPMap.apply_mem_domain_of_mem_pcomp_domain hx.2
+  set hAxB : A ⟨x, hxA⟩ ∈ B.domain := apply_mem_domain_of_mem_pcomp_domain hx.2
   set w : X := A ⟨x, hxA⟩ + f (A ⟨x, hxA⟩) • x
   set hw : w ∈ B.domain := B.domain.add_mem hAxB (B.domain.smul_mem (f (A ⟨x, hxA⟩)) hxB)
   have hw_eq : (⟨w, hw⟩ : B.domain) = ⟨A ⟨x, hxA⟩, hAxB⟩ + f (A ⟨x, hxA⟩) • ⟨x, hxB⟩ := rfl
@@ -827,8 +835,8 @@ theorem functional_anticommutator_uncertainty (A B : X →ₗ.[ℂ] X) {x : X}
     rw [hw_eq, B.map_add, B.map_smul, map_add, map_smul, smul_eq_mul]
   have hdecomp :
       f (anticommutatorPMap A B ⟨x, hx⟩) =
-        (f (A.pcomp B ⟨x, hx.1⟩) - f (A ⟨x, hxA⟩) * f (B ⟨x, hxB⟩)) + f (B ⟨w, hw⟩) := by
-    rw [anticommutatorPMap_apply_mk A B hx, map_add, LinearPMap.pcomp_apply, hfBw]
+        (f (pcomp A B ⟨x, hx.1⟩) - f (A ⟨x, hxA⟩) * f (B ⟨x, hxB⟩)) + f (B ⟨w, hw⟩) := by
+    rw [anticommutatorPMap_apply_mk A B hx, map_add, pcomp_apply, hfBw]
     ring
   rw [hdecomp]
   refine (norm_add_le _ _).trans (add_le_add (functional_hrs_uncertainty A B hx f hA hfx).2.2 ?_)
@@ -881,14 +889,14 @@ theorem bounded_functional_hrs_uncertainty
     ‖f (A (B x)) - f (A x) * f (B x)‖ ≤
       ‖f.comp A - f (A x) • f‖ * ‖B x - f (B x) • x‖ := by
   have hx :
-      x ∈ ((A.toLinearMap.toPMap ⊤).pcomp (B.toLinearMap.toPMap ⊤)).domain ⊓
-        ((B.toLinearMap.toPMap ⊤).pcomp (A.toLinearMap.toPMap ⊤)).domain :=
-    ⟨LinearPMap.mem_pcomp_domain.mpr ⟨Submodule.mem_top, Submodule.mem_top⟩,
-      LinearPMap.mem_pcomp_domain.mpr ⟨Submodule.mem_top, Submodule.mem_top⟩⟩
+      x ∈ (pcomp (A.toLinearMap.toPMap ⊤) (B.toLinearMap.toPMap ⊤)).domain ⊓
+        (pcomp (B.toLinearMap.toPMap ⊤) (A.toLinearMap.toPMap ⊤)).domain :=
+    ⟨mem_pcomp_domain.mpr ⟨Submodule.mem_top, Submodule.mem_top⟩,
+      mem_pcomp_domain.mpr ⟨Submodule.mem_top, Submodule.mem_top⟩⟩
   have h := functional_hrs_uncertainty (A.toLinearMap.toPMap ⊤) (B.toLinearMap.toPMap ⊤)
     hx f (continuous_comp_toPMap_top f A) hfx
   simpa only [functionalDualUncertainty_toPMap_top_eq, functionalPrimalUncertainty_def,
-    LinearPMap.pcomp_apply, toPMap_top_apply_mk] using h
+    pcomp_apply, toPMap_top_apply_mk] using h
 
 /-- **Bounded functional commutator uncertainty inequality.** For bounded continuous linear
 operators `A B : X →L[ℂ] X`, any `x : X`, and any `f : StrongDual ℂ X` with `f x = 1`,
@@ -900,10 +908,10 @@ theorem bounded_functional_commutator_uncertainty
       ‖f.comp A - f (A x) • f‖ * ‖B x - f (B x) • x‖ +
       ‖f.comp B‖ * ‖A x - f (A x) • x‖ := by
   have hx :
-      x ∈ ((A.toLinearMap.toPMap ⊤).pcomp (B.toLinearMap.toPMap ⊤)).domain ⊓
-        ((B.toLinearMap.toPMap ⊤).pcomp (A.toLinearMap.toPMap ⊤)).domain :=
-    ⟨LinearPMap.mem_pcomp_domain.mpr ⟨Submodule.mem_top, Submodule.mem_top⟩,
-      LinearPMap.mem_pcomp_domain.mpr ⟨Submodule.mem_top, Submodule.mem_top⟩⟩
+      x ∈ (pcomp (A.toLinearMap.toPMap ⊤) (B.toLinearMap.toPMap ⊤)).domain ⊓
+        (pcomp (B.toLinearMap.toPMap ⊤) (A.toLinearMap.toPMap ⊤)).domain :=
+    ⟨mem_pcomp_domain.mpr ⟨Submodule.mem_top, Submodule.mem_top⟩,
+      mem_pcomp_domain.mpr ⟨Submodule.mem_top, Submodule.mem_top⟩⟩
   have h := functional_commutator_uncertainty (A.toLinearMap.toPMap ⊤) (B.toLinearMap.toPMap ⊤)
     hx f (continuous_comp_toPMap_top f A) (continuous_comp_toPMap_top f B) hfx
   simpa only [functionalDualUncertainty_toPMap_top_eq, norm_compStrongDual_toPMap_top_eq,
@@ -922,10 +930,10 @@ theorem bounded_functional_anticommutator_uncertainty
       ‖f.comp A - f (A x) • f‖ * ‖B x - f (B x) • x‖ +
       ‖f.comp B‖ * ‖A x - (-f) (A x) • x‖ := by
   have hx :
-      x ∈ ((A.toLinearMap.toPMap ⊤).pcomp (B.toLinearMap.toPMap ⊤)).domain ⊓
-        ((B.toLinearMap.toPMap ⊤).pcomp (A.toLinearMap.toPMap ⊤)).domain :=
-    ⟨LinearPMap.mem_pcomp_domain.mpr ⟨Submodule.mem_top, Submodule.mem_top⟩,
-      LinearPMap.mem_pcomp_domain.mpr ⟨Submodule.mem_top, Submodule.mem_top⟩⟩
+      x ∈ (pcomp (A.toLinearMap.toPMap ⊤) (B.toLinearMap.toPMap ⊤)).domain ⊓
+        (pcomp (B.toLinearMap.toPMap ⊤) (A.toLinearMap.toPMap ⊤)).domain :=
+    ⟨mem_pcomp_domain.mpr ⟨Submodule.mem_top, Submodule.mem_top⟩,
+      mem_pcomp_domain.mpr ⟨Submodule.mem_top, Submodule.mem_top⟩⟩
   have h := functional_anticommutator_uncertainty (A.toLinearMap.toPMap ⊤) (B.toLinearMap.toPMap ⊤)
     hx f (continuous_comp_toPMap_top f A) (continuous_comp_toPMap_top f B) hfx
   simpa only [functionalDualUncertainty_toPMap_top_eq, norm_compStrongDual_toPMap_top_eq,
@@ -1050,39 +1058,39 @@ theorem functionalDualUncertainty_innerSL_eq {H : Type*} [NormedAddCommGroup H]
   rw [functionalDualUncertainty_def, hdev_eq, norm_innerSL_comp_subtypeL_of_dense hA.dense_domain,
     hilbertUncertainty_def]
 
-/-- For self-adjoint `A` and `h ∈ (A.pcomp B).domain ⊓ (B.pcomp A).domain`, evaluating `innerSL ℂ h`
+/-- For self-adjoint `A` and `h ∈ (pcomp A B).domain ⊓ (pcomp B A).domain`, evaluating `innerSL ℂ h`
 on `A B h` shifts `A` onto `h` to give the inner-product covariance
 `⟨A h, B h⟩ - ⟨h, A h⟩ ⟨h, B h⟩`. -/
 theorem innerSL_pcomp_sub_eq {H : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℂ H] [CompleteSpace H] {A B : H →ₗ.[ℂ] H} (hA : IsSelfAdjoint A)
-    {h : H} (hh : h ∈ (A.pcomp B).domain ⊓ (B.pcomp A).domain) :
-    innerSL ℂ h (A.pcomp B ⟨h, hh.1⟩) -
-        innerSL ℂ h (A ⟨h, LinearPMap.pcomp_domain_le B A hh.2⟩) *
-          innerSL ℂ h (B ⟨h, LinearPMap.pcomp_domain_le A B hh.1⟩) =
-      inner ℂ (A ⟨h, LinearPMap.pcomp_domain_le B A hh.2⟩)
-          (B ⟨h, LinearPMap.pcomp_domain_le A B hh.1⟩) -
-        inner ℂ h (A ⟨h, LinearPMap.pcomp_domain_le B A hh.2⟩) *
-          inner ℂ h (B ⟨h, LinearPMap.pcomp_domain_le A B hh.1⟩) := by
-  set hhA : h ∈ A.domain := LinearPMap.pcomp_domain_le B A hh.2
-  set hhB : h ∈ B.domain := LinearPMap.pcomp_domain_le A B hh.1
-  set hBh : B ⟨h, hhB⟩ ∈ A.domain := LinearPMap.apply_mem_domain_of_mem_pcomp_domain hh.1
-  rw [innerSL_apply_apply, innerSL_apply_apply, innerSL_apply_apply, LinearPMap.pcomp_apply,
+    {h : H} (hh : h ∈ (pcomp A B).domain ⊓ (pcomp B A).domain) :
+    innerSL ℂ h (pcomp A B ⟨h, hh.1⟩) -
+        innerSL ℂ h (A ⟨h, pcomp_domain_le B A hh.2⟩) *
+          innerSL ℂ h (B ⟨h, pcomp_domain_le A B hh.1⟩) =
+      inner ℂ (A ⟨h, pcomp_domain_le B A hh.2⟩)
+          (B ⟨h, pcomp_domain_le A B hh.1⟩) -
+        inner ℂ h (A ⟨h, pcomp_domain_le B A hh.2⟩) *
+          inner ℂ h (B ⟨h, pcomp_domain_le A B hh.1⟩) := by
+  set hhA : h ∈ A.domain := pcomp_domain_le B A hh.2
+  set hhB : h ∈ B.domain := pcomp_domain_le A B hh.1
+  set hBh : B ⟨h, hhB⟩ ∈ A.domain := apply_mem_domain_of_mem_pcomp_domain hh.1
+  rw [innerSL_apply_apply, innerSL_apply_apply, innerSL_apply_apply, pcomp_apply,
     ← inner_apply_eq_of_isSelfAdjoint hA hhA hBh]
 
-/-- For self-adjoint operators `A` and `B` and `h ∈ (A.pcomp B).domain ⊓ (B.pcomp A).domain`, the
+/-- For self-adjoint operators `A` and `B` and `h ∈ (pcomp A B).domain ⊓ (pcomp B A).domain`, the
 functional covariance modulus for `innerSL ℂ h` equals the Hilbert-space quantum covariance
 modulus. -/
 theorem norm_innerSL_pcomp_sub_eq_covariance {H : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℂ H] [CompleteSpace H] {A B : H →ₗ.[ℂ] H}
     (hA : IsSelfAdjoint A) (hB : IsSelfAdjoint B) {h : H}
-    (hh : h ∈ (A.pcomp B).domain ⊓ (B.pcomp A).domain) :
-    ‖innerSL ℂ h (A.pcomp B ⟨h, hh.1⟩) -
-        innerSL ℂ h (A ⟨h, LinearPMap.pcomp_domain_le B A hh.2⟩) *
-          innerSL ℂ h (B ⟨h, LinearPMap.pcomp_domain_le A B hh.1⟩)‖ =
-      ‖inner ℂ (B ⟨h, LinearPMap.pcomp_domain_le A B hh.1⟩)
-          (A ⟨h, LinearPMap.pcomp_domain_le B A hh.2⟩) -
-        inner ℂ h (A ⟨h, LinearPMap.pcomp_domain_le B A hh.2⟩) *
-          inner ℂ h (B ⟨h, LinearPMap.pcomp_domain_le A B hh.1⟩)‖ :=
+    (hh : h ∈ (pcomp A B).domain ⊓ (pcomp B A).domain) :
+    ‖innerSL ℂ h (pcomp A B ⟨h, hh.1⟩) -
+        innerSL ℂ h (A ⟨h, pcomp_domain_le B A hh.2⟩) *
+          innerSL ℂ h (B ⟨h, pcomp_domain_le A B hh.1⟩)‖ =
+      ‖inner ℂ (B ⟨h, pcomp_domain_le A B hh.1⟩)
+          (A ⟨h, pcomp_domain_le B A hh.2⟩) -
+        inner ℂ h (A ⟨h, pcomp_domain_le B A hh.2⟩) *
+          inner ℂ h (B ⟨h, pcomp_domain_le A B hh.1⟩)‖ :=
   (congrArg norm (innerSL_pcomp_sub_eq hA hh)).trans (norm_inner_covariance_symm hA hB hh)
 
 /-- **Deduction of the Hilbert-space Heisenberg–Robertson–Schrödinger Uncertainty Principle from
@@ -1092,24 +1100,24 @@ arbitrary unbounded self-adjoint operators `A B : H →ₗ.[ℂ] H`. -/
 theorem hrs_from_functional_uncertainty {H : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℂ H] [CompleteSpace H] {A B : H →ₗ.[ℂ] H}
     (hA : IsSelfAdjoint A) (hB : IsSelfAdjoint B) {h : H}
-    (hh : h ∈ (A.pcomp B).domain ⊓ (B.pcomp A).domain) (hnorm : ‖h‖ = 1) :
-    ‖inner ℂ (B ⟨h, LinearPMap.pcomp_domain_le A B hh.1⟩)
-        (A ⟨h, LinearPMap.pcomp_domain_le B A hh.2⟩) -
-      inner ℂ h (A ⟨h, LinearPMap.pcomp_domain_le B A hh.2⟩) *
-        inner ℂ h (B ⟨h, LinearPMap.pcomp_domain_le A B hh.1⟩)‖ ≤
-      hilbertUncertainty A h (LinearPMap.pcomp_domain_le B A hh.2) *
-        hilbertUncertainty B h (LinearPMap.pcomp_domain_le A B hh.1) ∧
-    ‖inner ℂ (B ⟨h, LinearPMap.pcomp_domain_le A B hh.1⟩)
-        (A ⟨h, LinearPMap.pcomp_domain_le B A hh.2⟩) -
-      inner ℂ h (A ⟨h, LinearPMap.pcomp_domain_le B A hh.2⟩) *
-        inner ℂ h (B ⟨h, LinearPMap.pcomp_domain_le A B hh.1⟩)‖ =
+    (hh : h ∈ (pcomp A B).domain ⊓ (pcomp B A).domain) (hnorm : ‖h‖ = 1) :
+    ‖inner ℂ (B ⟨h, pcomp_domain_le A B hh.1⟩)
+        (A ⟨h, pcomp_domain_le B A hh.2⟩) -
+      inner ℂ h (A ⟨h, pcomp_domain_le B A hh.2⟩) *
+        inner ℂ h (B ⟨h, pcomp_domain_le A B hh.1⟩)‖ ≤
+      hilbertUncertainty A h (pcomp_domain_le B A hh.2) *
+        hilbertUncertainty B h (pcomp_domain_le A B hh.1) ∧
+    ‖inner ℂ (B ⟨h, pcomp_domain_le A B hh.1⟩)
+        (A ⟨h, pcomp_domain_le B A hh.2⟩) -
+      inner ℂ h (A ⟨h, pcomp_domain_le B A hh.2⟩) *
+        inner ℂ h (B ⟨h, pcomp_domain_le A B hh.1⟩)‖ =
       Real.sqrt
         (‖inner ℂ h (commutatorPMap A B ⟨h, hh⟩)‖ ^ 2 +
           ‖inner ℂ h (anticommutatorPMap A B ⟨h, hh⟩) -
-            2 * inner ℂ h (A ⟨h, LinearPMap.pcomp_domain_le B A hh.2⟩) *
-              inner ℂ h (B ⟨h, LinearPMap.pcomp_domain_le A B hh.1⟩)‖ ^ 2) / 2 := by
-  set hhA : h ∈ A.domain := LinearPMap.pcomp_domain_le B A hh.2
-  set hhB : h ∈ B.domain := LinearPMap.pcomp_domain_le A B hh.1
+            2 * inner ℂ h (A ⟨h, pcomp_domain_le B A hh.2⟩) *
+              inner ℂ h (B ⟨h, pcomp_domain_le A B hh.1⟩)‖ ^ 2) / 2 := by
+  set hhA : h ∈ A.domain := pcomp_domain_le B A hh.2
+  set hhB : h ∈ B.domain := pcomp_domain_le A B hh.1
   have hfh : innerSL ℂ h h = 1 := innerSL_apply_self_of_norm_eq_one hnorm
   have hcontA : Continuous ((innerSL ℂ h).toLinearMap.comp A.toFun) :=
     continuous_innerSL_comp_of_isSelfAdjoint hA hhA
@@ -1124,7 +1132,7 @@ theorem hrs_from_functional_uncertainty {H : Type*} [NormedAddCommGroup H]
 /-- `witnessState` belongs to `witnessUnboundedDiag.domain`. -/
 theorem witnessState_mem_witnessUnboundedDiag_domain :
     witnessState ∈ witnessUnboundedDiag.domain :=
-  LinearPMap.pcomp_domain_le witnessSwapPMap witnessUnboundedDiag witnessState_mem_inter_domain.2
+  pcomp_domain_le witnessSwapPMap witnessUnboundedDiag witnessState_mem_inter_domain.2
 
 /-- Although `witnessUnboundedDiag` is not Lipschitz into `lp (fun _ : ℕ ↦ ℂ) 2`
 (`not_isLipschitz_witnessUnboundedDiag`), its composition with `innerSL ℂ witnessState` is

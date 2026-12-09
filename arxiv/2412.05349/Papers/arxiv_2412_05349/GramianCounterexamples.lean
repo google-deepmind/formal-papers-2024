@@ -52,8 +52,8 @@ differential systems* (`arXiv:2412.05349`):
 6. **Necessity of $s + \rho > 0$ in `\ref{transf:laplace:tempered}`
    (`not_temperedIntegral_laplace_of_le_neg_rho`)**: At $\alpha = 1, \rho = 1, s = -2$,
    $v = \mathbf{1}_{[0, 1]}$ is Laplace integrable at $s = -2$ while
-   $e^{2 t} ({}^T I_0^{1, 1} v)(t)$ fails to be integrable on $(0, \infty)$ and the Laplace
-   integral formula fails.
+   $e^{2 t} ({}^T I_0^{1, 1} v)(t)$ fails to be integrable on $(0, \infty)$ and its partial
+   integrals $\int_0^R e^{2t} ({}^T I_0^{1, 1} v)(t)\,\mathrm{d}t \to +\infty$ as $R \to \infty$.
 7. **Necessity of right-continuity at $0^+$ in `\ref{transf:laplace:tempered}`
    (`not_caputoTemperedDeriv_laplace_of_jump_zero`)**: At $\alpha = 1/2, \rho = 1, s = 1$,
    $v = \mathbf{1}_{\{0\}}$ is differentiable and exponentially integrable on $(0, \infty)$, yet
@@ -336,13 +336,14 @@ theorem not_caputoTemperedDeriv_ode_at_zero {α ρ : ℝ} (hα0 : 0 < α) (hα1 
 /-- Counterexample for `\ref{transf:laplace:tempered}` (`L263–273`, part 1) without `0 < s + ρ`:
 for `α = 1`, `ρ = 1`, `s = -2` (`s + ρ = -1 ≤ 0`), and `v = (Icc 0 1).indicator (fun _ ↦ 1)`,
 `t ↦ e^{-s t} v(t)` is integrable on `(0, ∞)`, yet `t ↦ e^{-s t} ({}^T I_0^{1, 1} v)(t)` is not
-integrable on `(0, ∞)` and the Laplace identity fails (`0 ≠ -(∫_0^1 e^{2 t} dt)`). -/
+integrable on `(0, ∞)` and its partial integrals diverge to `+∞` as `R → ∞`. -/
 theorem not_temperedIntegral_laplace_of_le_neg_rho :
     let v : ℝ → ℝ := (Icc (0 : ℝ) 1).indicator (fun _ ↦ 1)
     IntegrableOn (fun t : ℝ ↦ Real.exp (-(-2 : ℝ) * t) • v t) (Ioi 0) ∧
     ¬ IntegrableOn (fun t : ℝ ↦ Real.exp (-(-2 : ℝ) * t) • temperedIntegral 1 1 0 v t) (Ioi 0) ∧
-    bochnerLaplaceTransform (temperedIntegral 1 1 0 v) (-2) ≠
-      ((-2 : ℝ) + 1) ^ (-(1 : ℝ)) • bochnerLaplaceTransform v (-2) := by
+    Filter.Tendsto (fun R : ℝ ↦
+        ∫ t in (0 : ℝ)..R, Real.exp (-(-2 : ℝ) * t) • temperedIntegral 1 1 0 v t)
+      Filter.atTop Filter.atTop := by
   intro v
   have hv_eq : ∀ t ∈ Ioi (0 : ℝ), Real.exp (-(-2 : ℝ) * t) • v t =
       (Ioc (0 : ℝ) 1).indicator (fun x : ℝ ↦ Real.exp (2 * x)) t := fun t (ht : 0 < t) ↦ by
@@ -412,24 +413,66 @@ theorem not_temperedIntegral_laplace_of_le_neg_rho :
     · exact hc_pos.ne' (eNorm_eq_zero.mp hc0)
     · exact hvol.ne (by simp [Real.volume_Ioi])
   refine ⟨hv_int, hnot_int, ?_⟩
-  have hL_zero : bochnerLaplaceTransform (temperedIntegral 1 1 0 v) (-2) = 0 := by
-    rw [bochnerLaplaceTransform_def]
-    exact MeasureTheory.integral_undef hnot_int
-  have hR_ge : (1 : ℝ) ≤ bochnerLaplaceTransform v (-2) := by
-    rw [bochnerLaplaceTransform_def, setIntegral_congr_fun measurableSet_Ioi hv_eq,
-      integral_indicator measurableSet_Ioc, Measure.restrict_restrict_of_subset
-        (Ioc_subset_Ioi_self : Ioc (0 : ℝ) 1 ⊆ Ioi 0),
-      ← intervalIntegral.integral_of_le zero_le_one]
-    calc (1 : ℝ) = ∫ _ in (0 : ℝ)..1, (1 : ℝ) := by simp
-      _ ≤ ∫ x in (0 : ℝ)..1, Real.exp (2 * x) :=
-        intervalIntegral.integral_mono_on zero_le_one intervalIntegrable_const
-          ((Real.continuous_exp.comp (continuous_const.mul continuous_id)).intervalIntegrable 0 1)
-          fun x hx ↦ Real.one_le_exp (mul_nonneg (by norm_num) hx.1)
-  have hR_neg : ((-2 : ℝ) + 1) ^ (-(1 : ℝ)) • bochnerLaplaceTransform v (-2) ≤ -1 := by
-    rw [show ((-2 : ℝ) + 1) = (-1 : ℝ) by norm_num, Real.rpow_neg_one, inv_neg, inv_one,
-      smul_eq_mul, neg_one_mul]
-    linarith
-  rw [hL_zero]
+  have hval_le : ∀ t ∈ Ioc (0 : ℝ) 1,
+      Real.exp (-(-2 : ℝ) * t) • temperedIntegral 1 1 0 v t =
+        Real.exp (2 * t) * (1 - Real.exp (-t)) := by
+    intro t ht
+    have hker : ∀ x : ℝ, (Real.exp (-1 * (t - x)) * (t - x) ^ ((1 : ℝ) - 1)) • v x =
+        Real.exp (-t) * (Real.exp x * v x) := fun x ↦ by
+      rw [sub_self, Real.rpow_zero, mul_one, smul_eq_mul,
+        show Real.exp (-1 * (t - x)) = Real.exp (-t) * Real.exp x by
+          rw [← Real.exp_add]; congr 1; ring,
+        mul_assoc]
+    have hcongr : EqOn (fun x : ℝ ↦ Real.exp x * v x) Real.exp (Ioo 0 t) := fun x hx ↦ by
+      have hx_mem : x ∈ Icc (0 : ℝ) 1 := ⟨hx.1.le, hx.2.le.trans ht.2⟩
+      simp [v, indicator_of_mem hx_mem]
+    have hint_eq : (∫ x in Ioo 0 t, Real.exp x * v x) = Real.exp t - 1 := by
+      rw [setIntegral_congr_fun measurableSet_Ioo hcongr, ← integral_Ioc_eq_integral_Ioo,
+        ← intervalIntegral.integral_of_le ht.1.le, integral_exp, Real.exp_zero]
+    rw [temperedIntegral_eq_integral, Real.Gamma_one, inv_one, one_smul]
+    simp_rw [hker]
+    rw [integral_const_mul, hint_eq, smul_eq_mul, show -(-2 : ℝ) * t = 2 * t by ring,
+      show Real.exp (2 * t) * (Real.exp (-t) * (Real.exp t - 1)) =
+        Real.exp (2 * t) * (Real.exp (-t) * Real.exp t - Real.exp (-t)) by ring,
+      ← Real.exp_add, neg_add_cancel, Real.exp_zero]
+  have hint01 : IntervalIntegrable
+      (fun t : ℝ ↦ Real.exp (-(-2 : ℝ) * t) • temperedIntegral 1 1 0 v t) volume 0 1 := by
+    have hcont : Continuous (fun t : ℝ ↦ Real.exp (2 * t) * (1 - Real.exp (-t))) :=
+      (Real.continuous_exp.comp (continuous_const.mul continuous_id)).mul
+        (continuous_const.sub (Real.continuous_exp.comp continuous_neg))
+    exact (intervalIntegrable_iff_integrableOn_Ioc_of_le zero_le_one).mpr
+      ((hcont.integrableOn_Icc.mono_set Ioc_subset_Icc_self).congr_fun
+        (fun t ht ↦ (hval_le t ht).symm) measurableSet_Ioc)
+  have hint_split : ∀ R : ℝ, 1 ≤ R →
+      (∫ t in (0 : ℝ)..R, Real.exp (-(-2 : ℝ) * t) • temperedIntegral 1 1 0 v t) =
+        (∫ t in (0 : ℝ)..1, Real.exp (-(-2 : ℝ) * t) • temperedIntegral 1 1 0 v t) +
+          c * (Real.exp R - Real.exp 1) := by
+    intro R hR
+    have hcont_exp : Continuous (fun t : ℝ ↦ c * Real.exp t) :=
+      continuous_const.mul Real.continuous_exp
+    have h1R : IntervalIntegrable
+        (fun t : ℝ ↦ Real.exp (-(-2 : ℝ) * t) • temperedIntegral 1 1 0 v t) volume 1 R :=
+      (intervalIntegrable_iff_integrableOn_Ioc_of_le hR).mpr
+        ((hcont_exp.integrableOn_Icc.mono_set Ioc_subset_Icc_self).congr_fun
+          (fun t ht ↦ (hval_gt t ht.1).symm) measurableSet_Ioc)
+    have hint1R : (∫ t in (1 : ℝ)..R,
+        Real.exp (-(-2 : ℝ) * t) • temperedIntegral 1 1 0 v t) =
+        c * (Real.exp R - Real.exp 1) := by
+      rw [intervalIntegral.integral_of_le hR,
+        setIntegral_congr_fun measurableSet_Ioc fun t ht ↦ hval_gt t ht.1,
+        ← intervalIntegral.integral_of_le hR, intervalIntegral.integral_const_mul, integral_exp]
+    rw [← intervalIntegral.integral_add_adjacent_intervals hint01 h1R, hint1R]
+  rw [Filter.tendsto_atTop_atTop]
+  intro M
+  let I01 : ℝ := ∫ t in (0 : ℝ)..1, Real.exp (-(-2 : ℝ) * t) • temperedIntegral 1 1 0 v t
+  obtain ⟨R₁, hR₁⟩ := Filter.tendsto_atTop_atTop.mp Real.tendsto_exp_atTop
+    ((M - I01) / c + Real.exp 1)
+  refine ⟨max 1 R₁, fun R hR ↦ ?_⟩
+  rw [hint_split R ((le_max_left 1 R₁).trans hR)]
+  have hle : (M - I01) / c + Real.exp 1 ≤ Real.exp R := hR₁ R ((le_max_right 1 R₁).trans hR)
+  have hmul : M - I01 ≤ c * (Real.exp R - Real.exp 1) := by
+    calc M - I01 = c * ((M - I01) / c) := (mul_div_cancel₀ _ hc_pos.ne').symm
+      _ ≤ c * (Real.exp R - Real.exp 1) := by gcongr; linarith
   linarith
 
 /-- Counterexample for `\ref{transf:laplace:tempered}` (`L263–273`, part 2) without right-continuity

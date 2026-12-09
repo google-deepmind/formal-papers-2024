@@ -10,7 +10,7 @@ module
    original authors is implied. See README.md.
 -/
 
-public import PaperLib.Logic.Modal.ModalBasis
+public import Papers.arxiv_2408_11651.Prerequisites.Logic.Modal.ModalBasis
 public import Mathlib.Algebra.Polynomial.Eval.Defs
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Order.Filter.AtTopBot.Defs

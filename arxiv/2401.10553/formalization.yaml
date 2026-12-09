@@ -37,6 +37,11 @@ classification:
 related_formalizations:
   - id: "https://github.com/leanprover-community/mathlib4"
     relationship: "builds-on"
+  - id: "https://www.isa-afp.org/entries/CubicalCategories.html"
+    name: "AFP CubicalCategories (Isabelle/HOL formalization by Georg Struth and Tanguy Massacrier)"
+    relationship: "independent"
+    url: "https://www.isa-afp.org/entries/CubicalCategories.html"
+    note: "Authors' original Isabelle/HOL formalization in the Archive of Formal Proofs (January 2024) accompanying arXiv:2401.10553; this Lean 4 package is an independent AI-generated formalization from the paper."
 
 automation:
   methods:

@@ -19,6 +19,8 @@ public import TauCeti.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuo
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.LebesgueDifferentiationThm
 public import Mathlib.MeasureTheory.Integral.Prod
 
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+
 /-!
 # Orlicz and Fractional Calculus Preliminaries
 
@@ -28,28 +30,33 @@ This module formalizes the Orlicz-space and fractional-calculus preliminaries fr
 and derivatives, and Caputo fractional derivatives.
 
 ## Main declarations
-- `Papers.«arxiv-2408.01842».oddNFunctionDeriv`: odd generator `g(t) = t * ϕ |t|` for an
-  $N$-function density `ϕ : ℝ → ℝ`.
-- `Papers.«arxiv-2408.01842».nFunction_le_mul_deriv_le_two_mul`: two-sided secant inequality
+- `Papers.arxiv_2408_01842.IsRightContNFunctionDeriv` and
+  `Papers.arxiv_2408_01842.nFunctionOfRightContDeriv`: exact Section 2.1 right-continuous
+  increasing generator `g : ℝ → ℝ` (`main.tex` lines 100–107), its primitive $N$-function
+  `G(t) = ∫ s in 0..|t|, g s`, `(2.4)`–`(2.6)`, and exact equivalence between the Simonenko index
+  condition `(2.7)` and `MeasureTheory.HasScalingBounds G gMin gMax`.
+- `Papers.arxiv_2408_01842.oddNFunctionDeriv`: odd generator `g(t) = t * ϕ |t|` for a continuous
+  $N$-function density `ϕ : ℝ → ℝ` (`IsNFunctionDensity ϕ`, required in Section 4).
+- `Papers.arxiv_2408_01842.nFunction_le_mul_deriv_le_two_mul`: two-sided secant inequality
   `G s ≤ s * g s ≤ G (2 * s)` for `0 ≤ s` (`(2.6)`).
-- `Papers.«arxiv-2408.01842».nFunction_mul_le_of_le_one`: sub-homogeneity `G (s * r) ≤ r * G s` for
+- `Papers.arxiv_2408_01842.nFunction_mul_le_of_le_one`: sub-homogeneity `G (s * r) ≤ r * G s` for
   `0 ≤ r ≤ 1` and `0 ≤ s` (`(2.5)`).
-- `Papers.«arxiv-2408.01842».nComplement_deriv_le`: conjugate bound `nComplement G (g s) ≤ c * G s`
-  under the global $\Delta_2$-condition (`(2.4)`).
-- `Papers.«arxiv-2408.01842».midpoint_add_sub_le_of_convex_sqrt`: Clarkson-type midpoint
+- `Papers.arxiv_2408_01842.nComplement_deriv_le`: conjugate bound `nComplement G (g s) ≤ c * G s`
+  (`(2.4)`).
+- `Papers.arxiv_2408_01842.midpoint_add_sub_le_of_convex_sqrt`: Clarkson-type midpoint
   inequality when `s ↦ G (Real.sqrt s)` is convex on `[0, ∞)` (`(2.8)`).
-- `Papers.«arxiv-2408.01842».rlIntegralLeft_caputoDerivLeft_of_ac`,
-  `Papers.«arxiv-2408.01842».rlIntegralRight_caputoDerivRight_of_ac`,
-  `Papers.«arxiv-2408.01842».ae_caputoDerivLeft_of_ac`, and
-  `Papers.«arxiv-2408.01842».ae_caputoDerivRight_of_ac`: Theorem 2.1 (`(2.21)`–`(2.22)`) and
+- `Papers.arxiv_2408_01842.rlIntegralLeft_caputoDerivLeft_of_ac`,
+  `Papers.arxiv_2408_01842.rlIntegralRight_caputoDerivRight_of_ac`,
+  `Papers.arxiv_2408_01842.ae_caputoDerivLeft_of_ac`, and
+  `Papers.arxiv_2408_01842.ae_caputoDerivRight_of_ac`: Theorem 2.1 (`(2.21)`–`(2.22)`) and
   Proposition 2.1 (`(2.23)`–`(2.24)`) for `v ∈ AC([a, b])` and `α ∈ (0, 1)`, together with
   `ContDiffOn` corollaries `rlIntegralLeft_caputoDerivLeft` and `rlIntegralRight_caputoDerivRight`.
-- `Papers.«arxiv-2408.01842».not_rpow_lt_self_on_Icc`: counterexample witness for `(3.13)` in
+- `Papers.arxiv_2408_01842.not_rpow_lt_self_on_Icc`: counterexample witness for `(3.13)` in
   `README.md#formalization-notes`.
 
 ## Source correspondence
 - `main.tex` (`sec2`, lines 92–264): Definitions 2.1–2.3,
-  Theorem 2.1 (`th2.1`), Proposition 2.1 (`P21`), and equations `(2.1)`–`(2.24)`.
+  Theorem 2.1, Proposition 2.1, and equations `(2.1)`–`(2.24)`.
 - `main.tex` (`sec3`, lines 409–412): equation `(3.13)`.
 
 ## Formalization notes
@@ -60,11 +67,11 @@ and derivatives, and Caputo fractional derivatives.
 - In `main.tex` line 409, equation `(3.13)` assumes $(x - \tau)^\alpha < x - \tau$ for all
   $x \in [0, T]$ and $\tau \in [0, x]$, which fails for $0 \le x - \tau \le 1$; disproved in
   `not_rpow_lt_self_on_Icc`.
-- `main.tex` lines 100–107 specify only an increasing right-continuous $g$, whereas
-  `IsNFunctionDensity ϕ` enforces `ContinuousOn ϕ (Ioi 0)` (needed for Section 4; see
-  `ModularNormAndErrata.lean` and `README.md#formalization-notes`). For Lemma 3.1 $\ell^1$ product
-  non-uniform-convexity, see `not_uniformConvexSpace_withLp_one_orlicz_prod` in
-  `UniformConvexity.lean`.
+- `main.tex` lines 100–107 specify an increasing right-continuous $g$ (`IsRightContNFunctionDeriv`),
+  which suffices for all of Section 2.1 and Section 3 (via `HasScalingBounds`), whereas Section 4
+  requires continuous $g$ (`IsNFunctionDensity ϕ`; see `ModularNormAndErrata.lean` and
+  `README.md#formalization-notes`). For Lemma 3.1 $\ell^1$ product non-uniform-convexity, see
+  `not_uniformConvexSpace_withLp_one_orlicz_prod` in `UniformConvexity.lean`.
 -/
 
 public section
@@ -272,6 +279,464 @@ theorem midpoint_add_sub_le_of_convex_sqrt {G : ℝ → ℝ} (hG : IsNFunction G
   have hmain := hsuper _ _ hu hv
   rw [hsq] at hmain
   linarith
+
+/-- An increasing, right-continuous $N$-function generator `g : ℝ → ℝ` on `[0, ∞)` matching
+`main.tex` Section 2.1 (lines 100–107): `g 0 = 0`, `g s > 0` for `s > 0`, `g` is monotone on
+`[0, ∞)`, right-continuous on `[0, ∞)`, and `g s → +∞` as `s → +∞`. -/
+def IsRightContNFunctionDeriv (g : ℝ → ℝ) : Prop :=
+  g 0 = 0 ∧ (∀ s > 0, 0 < g s) ∧ MonotoneOn g (Ici 0) ∧
+    (∀ s ≥ 0, ContinuousWithinAt g (Ici s) s) ∧ Tendsto g atTop atTop
+
+theorem isRightContNFunctionDeriv_iff {g : ℝ → ℝ} :
+    IsRightContNFunctionDeriv g ↔
+      g 0 = 0 ∧ (∀ s > 0, 0 < g s) ∧ MonotoneOn g (Ici 0) ∧
+        (∀ s ≥ 0, ContinuousWithinAt g (Ici s) s) ∧ Tendsto g atTop atTop :=
+  Iff.rfl
+
+/-- Primitive $N$-function `G(t) = ∫ s in 0..|t|, g s` generated by a Section 2.1 right-continuous
+increasing density `g` (`main.tex` line 100). -/
+noncomputable def nFunctionOfRightContDeriv (g : ℝ → ℝ) (t : ℝ) : ℝ :=
+  ∫ s in (0 : ℝ)..|t|, g s
+
+lemma nFunctionOfRightContDeriv_def (g : ℝ → ℝ) (t : ℝ) :
+    nFunctionOfRightContDeriv g t = ∫ s in (0 : ℝ)..|t|, g s := by
+  rw [nFunctionOfRightContDeriv]
+
+@[simp] theorem nFunctionOfRightContDeriv_zero (g : ℝ → ℝ) :
+    nFunctionOfRightContDeriv g 0 = 0 := by
+  simp [nFunctionOfRightContDeriv_def]
+
+@[simp] theorem nFunctionOfRightContDeriv_neg (g : ℝ → ℝ) (t : ℝ) :
+    nFunctionOfRightContDeriv g (-t) = nFunctionOfRightContDeriv g t := by
+  simp [nFunctionOfRightContDeriv_def]
+
+@[simp] theorem nFunctionOfRightContDeriv_abs (g : ℝ → ℝ) (t : ℝ) :
+    nFunctionOfRightContDeriv g |t| = nFunctionOfRightContDeriv g t := by
+  simp [nFunctionOfRightContDeriv_def]
+
+theorem nFunctionOfRightContDeriv_of_nonneg (g : ℝ → ℝ) {t : ℝ} (ht : 0 ≤ t) :
+    nFunctionOfRightContDeriv g t = ∫ s in (0 : ℝ)..t, g s := by
+  rw [nFunctionOfRightContDeriv_def, abs_of_nonneg ht]
+
+theorem IsRightContNFunctionDeriv.nonneg {g : ℝ → ℝ} (hg : IsRightContNFunctionDeriv g)
+    {s : ℝ} (hs : 0 ≤ s) : 0 ≤ g s := by
+  rcases eq_or_lt_of_le hs with rfl | hpos
+  · exact hg.1.ge
+  · exact (hg.2.1 s hpos).le
+
+theorem IsRightContNFunctionDeriv.intervalIntegrable {g : ℝ → ℝ}
+    (hg : IsRightContNFunctionDeriv g) {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) :
+    IntervalIntegrable g volume a b :=
+  (hg.2.2.1.mono (show uIcc a b ⊆ Ici 0 from
+    fun _ hx ↦ (le_min ha hb).trans hx.1)).intervalIntegrable
+
+theorem IsRightContNFunctionDeriv.sub_bounds {g : ℝ → ℝ} (hg : IsRightContNFunctionDeriv g)
+    {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b) :
+    g a * (b - a) ≤ nFunctionOfRightContDeriv g b - nFunctionOfRightContDeriv g a ∧
+      nFunctionOfRightContDeriv g b - nFunctionOfRightContDeriv g a ≤ g b * (b - a) := by
+  have hb : 0 ≤ b := ha.trans hab
+  have hsub : nFunctionOfRightContDeriv g b - nFunctionOfRightContDeriv g a =
+      ∫ s in a..b, g s := by
+    rw [nFunctionOfRightContDeriv_of_nonneg g hb, nFunctionOfRightContDeriv_of_nonneg g ha,
+      ← intervalIntegral.integral_add_adjacent_intervals
+        (hg.intervalIntegrable le_rfl ha) (hg.intervalIntegrable ha hb)]
+    ring
+  rw [hsub]
+  have h1 : ∫ _ in a..b, g a ≤ ∫ s in a..b, g s :=
+    intervalIntegral.integral_mono_on hab intervalIntegrable_const
+      (hg.intervalIntegrable ha hb) fun s hs ↦ hg.2.2.1 ha (ha.trans hs.1) hs.1
+  have h2 : ∫ s in a..b, g s ≤ ∫ _ in a..b, g b :=
+    intervalIntegral.integral_mono_on hab (hg.intervalIntegrable ha hb)
+      intervalIntegrable_const fun s hs ↦ hg.2.2.1 (ha.trans hs.1) hb hs.2
+  simp only [intervalIntegral.integral_const, smul_eq_mul] at h1 h2
+  exact ⟨by linarith, by linarith⟩
+
+private lemma rightContOdd_subgradient {g : ℝ → ℝ} (hg : IsRightContNFunctionDeriv g) (x y : ℝ) :
+    (if 0 ≤ y then g y else -g (-y)) * (x - y) ≤
+      nFunctionOfRightContDeriv g x - nFunctionOfRightContDeriv g y := by
+  have hnonneg_case : ∀ u v : ℝ, 0 ≤ u → 0 ≤ v →
+      g v * (u - v) ≤ nFunctionOfRightContDeriv g u - nFunctionOfRightContDeriv g v := by
+    intro u v hu hv
+    rcases le_total v u with hvu | huv
+    · exact (hg.sub_bounds hv hvu).1
+    · have h := (hg.sub_bounds hu huv).2
+      linarith
+  rcases le_total 0 y with hy | hy
+  · simp only [hy, ↓reduceIte]
+    have h1 := hnonneg_case |x| y (abs_nonneg x) hy
+    rw [nFunctionOfRightContDeriv_abs] at h1
+    have h2 : g y * (x - y) ≤ g y * (|x| - y) :=
+      mul_le_mul_of_nonneg_left (sub_le_sub_right (le_abs_self x) y) (hg.nonneg hy)
+    exact h2.trans h1
+  · rcases eq_or_lt_of_le hy with rfl | hy_neg
+    · simp only [le_rfl, ↓reduceIte, hg.1, zero_mul, nFunctionOfRightContDeriv_zero, sub_zero]
+      have h := (hg.sub_bounds le_rfl (abs_nonneg x)).1
+      simp only [nFunctionOfRightContDeriv_abs, nFunctionOfRightContDeriv_zero, sub_zero, hg.1,
+        zero_mul] at h
+      exact h
+    · simp only [not_le.2 hy_neg, ↓reduceIte]
+      have h1 := hnonneg_case |x| (-y) (abs_nonneg x) (neg_nonneg.2 hy)
+      rw [nFunctionOfRightContDeriv_abs, nFunctionOfRightContDeriv_neg] at h1
+      have h2 : -g (-y) * (x - y) ≤ g (-y) * (|x| - -y) := by
+        have hle : -x ≤ |x| := neg_le_abs x
+        have hg_nn : 0 ≤ g (-y) := hg.nonneg (neg_nonneg.2 hy)
+        nlinarith
+      exact h2.trans h1
+
+/-- Every right-continuous increasing generator `g` satisfying `main.tex` Section 2.1 generates an
+$N$-function `nFunctionOfRightContDeriv g`. -/
+theorem IsRightContNFunctionDeriv.isNFunction {g : ℝ → ℝ} (hg : IsRightContNFunctionDeriv g) :
+    IsNFunction (nFunctionOfRightContDeriv g) := by
+  refine isNFunction_iff.2 ⟨fun t ↦ nFunctionOfRightContDeriv_neg g t, ?_, ?_, ?_, ?_⟩
+  · refine ⟨convex_univ, fun x _ y _ a b ha hb hab ↦ ?_⟩
+    set z : ℝ := a * x + b * y
+    set s : ℝ := if 0 ≤ z then g z else -g (-z)
+    have hzx : s * (x - z) ≤ nFunctionOfRightContDeriv g x - nFunctionOfRightContDeriv g z :=
+      rightContOdd_subgradient hg x z
+    have hzy : s * (y - z) ≤ nFunctionOfRightContDeriv g y - nFunctionOfRightContDeriv g z :=
+      rightContOdd_subgradient hg y z
+    have hlin : a * (s * (x - z)) + b * (s * (y - z)) = 0 := by
+      have : a * (x - z) + b * (y - z) = 0 := by
+        dsimp [z]; rw [show a * (x - (a * x + b * y)) + b * (y - (a * x + b * y)) =
+          (1 - (a + b)) * (a * x + b * y) by ring, hab, sub_self, zero_mul]
+      calc a * (s * (x - z)) + b * (s * (y - z)) = s * (a * (x - z) + b * (y - z)) := by ring
+        _ = 0 := by rw [this, mul_zero]
+    have hcomb := add_le_add (mul_le_mul_of_nonneg_left hzx ha) (mul_le_mul_of_nonneg_left hzy hb)
+    have hz_sum : a * nFunctionOfRightContDeriv g z + b * nFunctionOfRightContDeriv g z =
+        nFunctionOfRightContDeriv g (a * x + b * y) := by
+      rw [← add_mul, hab, one_mul]
+    simp only [smul_eq_mul]
+    linarith
+  · intro t
+    constructor
+    · intro ht
+      by_contra hne
+      have habs : 0 < |t| := abs_pos.2 hne
+      have hhalf : 0 < |t| / 2 := half_pos habs
+      have h1 := (hg.sub_bounds le_rfl hhalf.le).1
+      rw [nFunctionOfRightContDeriv_zero, sub_zero, hg.1, zero_mul] at h1
+      have h2 := (hg.sub_bounds hhalf.le (by linarith : |t| / 2 ≤ |t|)).1
+      rw [nFunctionOfRightContDeriv_abs, ht] at h2
+      have hpos : 0 < g (|t| / 2) * (|t| - |t| / 2) :=
+        mul_pos (hg.2.1 _ hhalf) (by linarith)
+      linarith
+    · rintro rfl; exact nFunctionOfRightContDeriv_zero g
+  · have hg0 : Tendsto g (𝓝[>] (0 : ℝ)) (𝓝 0) := by
+      have h0 := (hg.2.2.2.1 0 le_rfl).tendsto.mono_left (nhdsWithin_mono 0 Ioi_subset_Ici_self)
+      rwa [hg.1] at h0
+    refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hg0 ?_ ?_
+    · filter_upwards [self_mem_nhdsWithin] with t (ht : 0 < t)
+      have h := (hg.sub_bounds le_rfl ht.le).1
+      simp only [nFunctionOfRightContDeriv_zero, sub_zero, hg.1, zero_mul] at h
+      exact div_nonneg h ht.le
+    · filter_upwards [self_mem_nhdsWithin] with t (ht : 0 < t)
+      have h := (hg.sub_bounds le_rfl ht.le).2
+      simp only [nFunctionOfRightContDeriv_zero, sub_zero] at h
+      exact (div_le_iff₀ ht).2 h
+  · have hhalf : Tendsto (fun t : ℝ ↦ g (t / 2) / 2) atTop atTop :=
+      (hg.2.2.2.2.comp (tendsto_id.atTop_div_const two_pos)).atTop_div_const two_pos
+    refine tendsto_atTop_mono' atTop ?_ hhalf
+    filter_upwards [eventually_gt_atTop (0 : ℝ)] with t ht
+    have h1 := (hg.sub_bounds le_rfl (half_pos ht).le).1
+    simp only [nFunctionOfRightContDeriv_zero, sub_zero, hg.1, zero_mul] at h1
+    have h2 := (hg.sub_bounds (half_pos ht).le (by linarith : t / 2 ≤ t)).1
+    have hge : g (t / 2) * (t / 2) ≤ nFunctionOfRightContDeriv g t := by linarith
+    rw [le_div_iff₀ ht]
+    linarith
+
+/-- Right-derivative identity for `nFunctionOfRightContDeriv g` on `[0, ∞)`. -/
+theorem IsRightContNFunctionDeriv.hasDerivWithinAt_Ioi {g : ℝ → ℝ}
+    (hg : IsRightContNFunctionDeriv g) {s : ℝ} (hs : 0 ≤ s) :
+    HasDerivWithinAt (nFunctionOfRightContDeriv g) (g s) (Ioi s) s := by
+  rw [hasDerivWithinAt_iff_tendsto_slope,
+    sdiff_singleton_eq_self (show s ∉ Ioi s from lt_irrefl s)]
+  have hgs : Tendsto g (𝓝[>] s) (𝓝 (g s)) :=
+    (hg.2.2.2.1 s hs).tendsto.mono_left (nhdsWithin_mono s Ioi_subset_Ici_self)
+  refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hgs ?_ ?_
+  · filter_upwards [self_mem_nhdsWithin] with t (ht : s < t)
+    rw [slope_def_field]
+    exact (le_div_iff₀ (sub_pos.2 ht)).2 (hg.sub_bounds hs ht.le).1
+  · filter_upwards [self_mem_nhdsWithin] with t (ht : s < t)
+    rw [slope_def_field]
+    exact (div_le_iff₀ (sub_pos.2 ht)).2 (hg.sub_bounds hs ht.le).2
+
+/-- **Equation `(2.6)` of `main.tex`** for any Section 2.1 right-continuous increasing generator
+`g`: `G s ≤ s * g s ≤ G (2 * s)` for all `s ≥ 0`. -/
+theorem IsRightContNFunctionDeriv.nFunction_le_mul_deriv_le_two_mul {g : ℝ → ℝ}
+    (hg : IsRightContNFunctionDeriv g) {s : ℝ} (hs : 0 ≤ s) :
+    nFunctionOfRightContDeriv g s ≤ s * g s ∧
+      s * g s ≤ nFunctionOfRightContDeriv g (2 * s) := by
+  have h1 := (hg.sub_bounds le_rfl hs).2
+  simp only [nFunctionOfRightContDeriv_zero, sub_zero] at h1
+  have h2 := (hg.sub_bounds hs (by linarith : s ≤ 2 * s)).1
+  have hnn : 0 ≤ nFunctionOfRightContDeriv g s := hg.isNFunction.nonneg s
+  exact ⟨by linarith, by linarith⟩
+
+/-- Exact Legendre–Fenchel complement at `g s` for any Section 2.1 right-continuous increasing
+generator `g`: `nComplement G (g s) = s * g s - G s` for all `s ≥ 0`. -/
+theorem IsRightContNFunctionDeriv.nComplement_deriv_eq {g : ℝ → ℝ}
+    (hg : IsRightContNFunctionDeriv g) {s : ℝ} (hs : 0 ≤ s) :
+    nComplement (nFunctionOfRightContDeriv g) (g s) =
+      s * g s - nFunctionOfRightContDeriv g s := by
+  have hG := hg.isNFunction
+  have hgs_nn : 0 ≤ g s := hg.nonneg hs
+  apply le_antisymm
+  · rw [nComplement_def]
+    refine csSup_le ⟨0 * |g s| - nFunctionOfRightContDeriv g 0, ⟨0, le_rfl, rfl⟩⟩ ?_
+    rintro _ ⟨t, ht, rfl⟩
+    rw [abs_of_nonneg hgs_nn]
+    have hsub := rightContOdd_subgradient hg t s
+    simp only [hs, ↓reduceIte] at hsub
+    linarith
+  · have h := hG.sub_le_nComplement hs (g s)
+    rwa [abs_of_nonneg hgs_nn] at h
+
+/-- **Equation `(2.4)` of `main.tex`** directly from the global $\Delta_2$-condition for any
+Section 2.1 right-continuous increasing generator `g`. -/
+theorem IsRightContNFunctionDeriv.nComplement_deriv_le_of_delta2 {g : ℝ → ℝ}
+    (hg : IsRightContNFunctionDeriv g) {k : ℝ}
+    (hΔ2 : ∀ s : ℝ, 0 ≤ s →
+      nFunctionOfRightContDeriv g (2 * s) ≤ k * nFunctionOfRightContDeriv g s)
+    {s : ℝ} (hs : 0 ≤ s) :
+    nComplement (nFunctionOfRightContDeriv g) (g s) ≤
+      (k - 1) * nFunctionOfRightContDeriv g s := by
+  rw [hg.nComplement_deriv_eq hs]
+  have h2 := (hg.nFunction_le_mul_deriv_le_two_mul hs).2
+  have h3 := hΔ2 s hs
+  linarith
+
+/-- **Equation `(2.4)` of `main.tex`** (existential form directly from `SatisfiesDelta2`). -/
+theorem IsRightContNFunctionDeriv.exists_nComplement_deriv_le_of_delta2 {g : ℝ → ℝ}
+    (hg : IsRightContNFunctionDeriv g)
+    (hΔ2 : SatisfiesDelta2 (toYoungFunction (nFunctionOfRightContDeriv g))) :
+    ∃ c > 0, ∀ s ≥ 0,
+      nComplement (nFunctionOfRightContDeriv g) (g s) ≤ c * nFunctionOfRightContDeriv g s := by
+  obtain ⟨K, hK, hK_bound⟩ := (satisfiesDelta2_toYoungFunction_iff hg.isNFunction).1 hΔ2
+  refine ⟨max K 1, lt_of_lt_of_le zero_lt_one (le_max_right _ _), fun s hs ↦ ?_⟩
+  have h1 := hg.nComplement_deriv_le_of_delta2 (fun t _ ↦ hK_bound t) hs
+  have hnn := hg.isNFunction.nonneg s
+  have hK_le : K - 1 ≤ max K 1 := by linarith [le_max_left K (1 : ℝ)]
+  exact h1.trans (mul_le_mul_of_nonneg_right hK_le hnn)
+
+/-- **Equation `(2.4)` of `main.tex`** under upper Simonenko bound `s * g s ≤ gMax * G s` for any
+Section 2.1 right-continuous increasing generator `g`. -/
+theorem IsRightContNFunctionDeriv.nComplement_deriv_le_of_simonenko {g : ℝ → ℝ}
+    (hg : IsRightContNFunctionDeriv g) {gMax : ℝ}
+    (hupper : ∀ s > 0, s * g s ≤ gMax * nFunctionOfRightContDeriv g s)
+    {s : ℝ} (hs : 0 ≤ s) :
+    nComplement (nFunctionOfRightContDeriv g) (g s) ≤
+      (gMax - 1) * nFunctionOfRightContDeriv g s := by
+  rcases eq_or_lt_of_le hs with rfl | hpos
+  · simp [hg.1, hg.isNFunction.nComplement.map_zero]
+  · rw [hg.nComplement_deriv_eq hs]; linarith [hupper s hpos]
+
+private lemma rightCont_mul_rpow_sub_eq_integral {g : ℝ → ℝ} (hg : IsRightContNFunctionDeriv g)
+    (p : ℝ) {a b : ℝ} (ha : 0 < a) (hab : a ≤ b) :
+    nFunctionOfRightContDeriv g b * b ^ (-p) - nFunctionOfRightContDeriv g a * a ^ (-p) =
+      ∫ x in a..b, x ^ (-p - 1) * (x * g x - p * nFunctionOfRightContDeriv g x) := by
+  have hG := hg.isNFunction
+  have hpos_on : ∀ x ∈ Icc a b, 0 < x := fun x hx ↦ ha.trans_le hx.1
+  have hcont : ContinuousOn (fun x ↦ nFunctionOfRightContDeriv g x * x ^ (-p)) (Icc a b) :=
+    hG.continuous.continuousOn.mul
+      (continuousOn_id.rpow_const fun x hx ↦ Or.inl (hpos_on x hx).ne')
+  have hderiv : ∀ x ∈ Ioo a b,
+      HasDerivWithinAt (fun y ↦ nFunctionOfRightContDeriv g y * y ^ (-p))
+        (x ^ (-p - 1) * (x * g x - p * nFunctionOfRightContDeriv g x)) (Ioi x) x := by
+    intro x hx
+    have hx_pos : 0 < x := ha.trans hx.1
+    have h1 := hg.hasDerivWithinAt_Ioi hx_pos.le
+    have h2 : HasDerivWithinAt (fun y : ℝ ↦ y ^ (-p)) ((-p) * x ^ (-p - 1)) (Ioi x) x :=
+      (Real.hasDerivAt_rpow_const (p := -p) (Or.inl hx_pos.ne')).hasDerivWithinAt
+    refine (h1.mul h2).congr_deriv ?_
+    have hx_pow : x ^ (-p) = x ^ (-p - 1) * x := by
+      rw [← Real.rpow_add_one hx_pos.ne']; ring_nf
+    rw [hx_pow]; ring
+  have hint : IntervalIntegrable
+      (fun x ↦ x ^ (-p - 1) * (x * g x - p * nFunctionOfRightContDeriv g x)) volume a b := by
+    have h1 : IntervalIntegrable (fun x ↦ x ^ (-p) * g x) volume a b :=
+      (hg.intervalIntegrable ha.le (ha.le.trans hab)).continuousOn_mul
+        (continuousOn_id.rpow_const fun x hx ↦
+          Or.inl (ha.trans_le (uIcc_of_le hab ▸ hx).1).ne')
+    have h2 : IntervalIntegrable
+        (fun x ↦ p * (x ^ (-p - 1) * nFunctionOfRightContDeriv g x)) volume a b :=
+      ((continuousOn_id.rpow_const fun x hx ↦ Or.inl (hpos_on x hx).ne').mul
+        hG.continuous.continuousOn).const_mul p |>.intervalIntegrable_of_Icc hab
+    refine (h1.sub h2).congr_ae ?_
+    filter_upwards [ae_restrict_mem measurableSet_uIoc] with x hx
+    rw [uIoc_of_le hab] at hx
+    have hx_pos : 0 < x := ha.trans hx.1
+    have hx_pow : x ^ (-p) = x ^ (-p - 1) * x := by
+      rw [← Real.rpow_add_one hx_pos.ne']; ring_nf
+    rw [hx_pow]; ring
+  exact (intervalIntegral.integral_eq_sub_of_hasDeriv_right_of_le hab hcont hderiv hint).symm
+
+/-- **Fukagai–Narukawa scaling bounds for right-continuous Section 2.1 generators**: any
+increasing right-continuous generator `g` (`IsRightContNFunctionDeriv g`) satisfying `(2.7)`
+(`gMin * G s ≤ s * g s ≤ gMax * G s` for `s > 0`, `0 < gMin ≤ gMax`) satisfies
+`MeasureTheory.HasScalingBounds (nFunctionOfRightContDeriv g) gMin gMax`. -/
+theorem IsRightContNFunctionDeriv.hasScalingBounds {g : ℝ → ℝ}
+    (hg : IsRightContNFunctionDeriv g) {gMin gMax : ℝ} (hgMin : 0 < gMin) (hge : gMin ≤ gMax)
+    (hsim : ∀ s > 0, gMin * nFunctionOfRightContDeriv g s ≤ s * g s ∧
+      s * g s ≤ gMax * nFunctionOfRightContDeriv g s) :
+    HasScalingBounds (nFunctionOfRightContDeriv g) gMin gMax := by
+  have hmono_min : ∀ {a b : ℝ}, 0 < a → a ≤ b →
+      nFunctionOfRightContDeriv g a * a ^ (-gMin) ≤
+        nFunctionOfRightContDeriv g b * b ^ (-gMin) := by
+    intro a b ha hab
+    have heq := rightCont_mul_rpow_sub_eq_integral hg gMin ha hab
+    have hnn : 0 ≤ ∫ x in a..b,
+        x ^ (-gMin - 1) * (x * g x - gMin * nFunctionOfRightContDeriv g x) :=
+      intervalIntegral.integral_nonneg hab fun x hx ↦
+        mul_nonneg (Real.rpow_nonneg (ha.le.trans hx.1) _)
+          (sub_nonneg.2 (hsim x (ha.trans_le hx.1)).1)
+    linarith
+  have hanti_max : ∀ {a b : ℝ}, 0 < a → a ≤ b →
+      nFunctionOfRightContDeriv g b * b ^ (-gMax) ≤
+        nFunctionOfRightContDeriv g a * a ^ (-gMax) := by
+    intro a b ha hab
+    have heq := rightCont_mul_rpow_sub_eq_integral hg gMax ha hab
+    have hnn : 0 ≤ ∫ x in a..b,
+        -(x ^ (-gMax - 1) * (x * g x - gMax * nFunctionOfRightContDeriv g x)) :=
+      intervalIntegral.integral_nonneg hab fun x hx ↦ by
+        have hnonpos : x ^ (-gMax - 1) * (x * g x - gMax * nFunctionOfRightContDeriv g x) ≤ 0 :=
+          mul_nonpos_of_nonneg_of_nonpos (Real.rpow_nonneg (ha.le.trans hx.1) _)
+            (sub_nonpos.2 (hsim x (ha.trans_le hx.1)).2)
+        linarith
+    rw [intervalIntegral.integral_neg] at hnn
+    linarith
+  have hcancel : ∀ {ρ t p A B : ℝ}, 0 < ρ → 0 < t →
+      (A * ρ ^ (-p) ≤ B * (ρ * t) ^ (-p) → t ^ p * A ≤ B) ∧
+      (B * (ρ * t) ^ (-p) ≤ A * ρ ^ (-p) → B ≤ t ^ p * A) := by
+    intro ρ t p A B hρ ht
+    have hpow : (ρ * t) ^ (-p) = ρ ^ (-p) * t ^ (-p) := Real.mul_rpow hρ.le ht.le
+    have hρp : 0 < ρ ^ (-p) := Real.rpow_pos_of_pos hρ _
+    have htp : 0 < t ^ p := Real.rpow_pos_of_pos ht _
+    have hinv : t ^ p * t ^ (-p) = 1 := by
+      rw [← Real.rpow_add ht, add_neg_cancel, Real.rpow_zero]
+    constructor
+    · intro h
+      rw [hpow] at h
+      have h1 : A ≤ B * t ^ (-p) := by
+        have := mul_le_mul_of_nonneg_right h (inv_pos.2 hρp).le
+        field_simp [hρp.ne'] at this; linarith
+      have h2 := mul_le_mul_of_nonneg_left h1 htp.le
+      calc t ^ p * A ≤ t ^ p * (B * t ^ (-p)) := h2
+        _ = B * (t ^ p * t ^ (-p)) := by ring
+        _ = B := by rw [hinv, mul_one]
+    · intro h
+      rw [hpow] at h
+      have h1 : B * t ^ (-p) ≤ A := by
+        have := mul_le_mul_of_nonneg_right h (inv_pos.2 hρp).le
+        field_simp [hρp.ne'] at this; linarith
+      have h2 := mul_le_mul_of_nonneg_left h1 htp.le
+      calc B = B * (t ^ p * t ^ (-p)) := by rw [hinv, mul_one]
+        _ = t ^ p * (B * t ^ (-p)) := by ring
+        _ ≤ t ^ p * A := h2
+  rw [hasScalingBounds_iff]
+  intro ρ hρ t ht
+  rcases eq_or_lt_of_le hρ with rfl | hρ_pos
+  · simp [nFunctionOfRightContDeriv_zero]
+  · rcases eq_or_lt_of_le ht with rfl | ht_pos
+    · simp [simonenkoLower_zero hgMin (hgMin.trans_le hge),
+        simonenkoUpper_zero hgMin (hgMin.trans_le hge)]
+    · rcases le_total t 1 with ht1 | ht1
+      · rw [simonenkoLower_of_le_one hgMin hge ht ht1,
+          simonenkoUpper_of_le_one hgMin hge ht ht1]
+        have hle : ρ * t ≤ ρ := mul_le_of_le_one_right hρ_pos.le ht1
+        have hρt : 0 < ρ * t := mul_pos hρ_pos ht_pos
+        exact ⟨(hcancel hρ_pos ht_pos).1 (hanti_max hρt hle),
+          (hcancel hρ_pos ht_pos).2 (hmono_min hρt hle)⟩
+      · rw [simonenkoLower_of_one_le hge ht1, simonenkoUpper_of_one_le hge ht1]
+        have hle : ρ ≤ ρ * t := le_mul_of_one_le_right hρ_pos.le ht1
+        exact ⟨(hcancel hρ_pos ht_pos).1 (hmono_min hρ_pos hle),
+          (hcancel hρ_pos ht_pos).2 (hanti_max hρ_pos hle)⟩
+
+/-- Exact equivalence between `MeasureTheory.HasScalingBounds` and the Section 2.1 Simonenko
+index condition `(2.7)` for any right-continuous increasing generator `g`. -/
+theorem IsRightContNFunctionDeriv.hasScalingBounds_iff_simonenko {g : ℝ → ℝ}
+    (hg : IsRightContNFunctionDeriv g) {gMin gMax : ℝ} (hgMin : 0 < gMin) (hge : gMin ≤ gMax) :
+    HasScalingBounds (nFunctionOfRightContDeriv g) gMin gMax ↔
+      (∀ s > 0, gMin * nFunctionOfRightContDeriv g s ≤ s * g s ∧
+        s * g s ≤ gMax * nFunctionOfRightContDeriv g s) := by
+  refine ⟨fun hsc s hs ↦ ?_, hg.hasScalingBounds hgMin hge⟩
+  have hsc' := hasScalingBounds_iff.1 hsc
+  have hderiv : HasDerivWithinAt (fun t ↦ nFunctionOfRightContDeriv g (s * t)) (s * g s)
+      (Ioi 1) 1 := by
+    have h1 : HasDerivWithinAt (nFunctionOfRightContDeriv g) (g s) (Ioi (s * 1)) (s * 1) := by
+      simpa [mul_one] using hg.hasDerivWithinAt_Ioi hs.le
+    have hmul : HasDerivWithinAt (fun t : ℝ ↦ s * t) s (Ioi 1) 1 :=
+      ((hasDerivAt_id (1 : ℝ)).const_mul s).hasDerivWithinAt.congr_deriv (mul_one s)
+    have hmaps : MapsTo (fun t : ℝ ↦ s * t) (Ioi 1) (Ioi (s * 1)) := fun t ht ↦
+      mul_lt_mul_of_pos_left ht hs
+    exact (h1.comp (1 : ℝ) hmul hmaps).congr_deriv (mul_comm _ _)
+  have hslope : Tendsto (slope (fun t ↦ nFunctionOfRightContDeriv g (s * t)) 1) (𝓝[>] 1)
+      (𝓝 (s * g s)) := by
+    have h := hasDerivWithinAt_iff_tendsto_slope.1 hderiv
+    rwa [sdiff_singleton_eq_self (show (1 : ℝ) ∉ Ioi 1 from lt_irrefl 1)] at h
+  have hrpow_slope : ∀ p : ℝ,
+      Tendsto (fun t : ℝ ↦ slope (fun τ : ℝ ↦ τ ^ p) 1 t * nFunctionOfRightContDeriv g s)
+        (𝓝[>] 1) (𝓝 (p * nFunctionOfRightContDeriv g s)) := by
+    intro p
+    have hd : HasDerivWithinAt (fun t : ℝ ↦ t ^ p) p (Ioi 1) 1 := by
+      simpa using (Real.hasDerivAt_rpow_const (p := p) (x := (1 : ℝ)) (Or.inl one_ne_zero))
+        |>.hasDerivWithinAt
+    have hsp : Tendsto (slope (fun τ : ℝ ↦ τ ^ p) 1) (𝓝[>] 1) (𝓝 p) := by
+      have h := hasDerivWithinAt_iff_tendsto_slope.1 hd
+      rwa [sdiff_singleton_eq_self (show (1 : ℝ) ∉ Ioi 1 from lt_irrefl 1)] at h
+    exact hsp.mul_const _
+  constructor
+  · refine le_of_tendsto_of_tendsto (hrpow_slope gMin) hslope ?_
+    filter_upwards [self_mem_nhdsWithin] with t (ht : 1 < t)
+    have hbd := (hsc' s hs.le t (zero_lt_one.trans ht).le).1
+    rw [simonenkoLower_of_one_le hge ht.le] at hbd
+    simp only [slope_def_field, Real.one_rpow, mul_one, div_mul_eq_mul_div]
+    exact div_le_div_of_nonneg_right (by linarith) (sub_pos.2 ht).le
+  · refine le_of_tendsto_of_tendsto hslope (hrpow_slope gMax) ?_
+    filter_upwards [self_mem_nhdsWithin] with t (ht : 1 < t)
+    have hbd := (hsc' s hs.le t (zero_lt_one.trans ht).le).2
+    rw [simonenkoUpper_of_one_le hge ht.le] at hbd
+    simp only [slope_def_field, Real.one_rpow, mul_one, div_mul_eq_mul_div]
+    exact div_le_div_of_nonneg_right (by linarith) (sub_pos.2 ht).le
+
+/-- Every continuous $N$-function density `IsNFunctionDensity ϕ` induces a Section 2.1
+right-continuous increasing generator `oddNFunctionDeriv ϕ` with identical primitive
+`nFunctionOfRightContDeriv (oddNFunctionDeriv ϕ) = nFunctionOfDensity ϕ`. -/
+theorem IsRightContNFunctionDeriv.of_isNFunctionDensity {ϕ : ℝ → ℝ} (hϕ : IsNFunctionDensity ϕ) :
+    IsRightContNFunctionDeriv (oddNFunctionDeriv ϕ) ∧
+      nFunctionOfRightContDeriv (oddNFunctionDeriv ϕ) = nFunctionOfDensity ϕ := by
+  obtain ⟨hcont, hpos, _, htend0, htendTop⟩ := isNFunctionDensity_iff.1 hϕ
+  have hcont_ici : ContinuousOn (oddNFunctionDeriv ϕ) (Ici 0) := by
+    intro s hs
+    rcases eq_or_lt_of_le hs with rfl | hsp
+    · have hioi : ContinuousWithinAt (oddNFunctionDeriv ϕ) (Ioi 0) 0 := by
+        rw [ContinuousWithinAt, oddNFunctionDeriv_zero]
+        have hev : (fun t ↦ oddNFunctionDeriv ϕ t) =ᶠ[𝓝[>] (0 : ℝ)] fun t ↦ t * ϕ t := by
+          filter_upwards [self_mem_nhdsWithin] with t (ht : 0 < t)
+          exact oddNFunctionDeriv_of_pos ϕ ht
+        exact htend0.congr' hev.symm
+      rw [show (Ici (0 : ℝ)) = insert 0 (Ioi 0) by ext x; simp [le_iff_eq_or_lt, eq_comm],
+        continuousWithinAt_insert_self]
+      exact hioi
+    · have hc_at : ContinuousAt (fun t ↦ t * ϕ t) s :=
+        (continuous_id.continuousAt.mul (hcont.continuousAt (Ioi_mem_nhds hsp)))
+      have hev : oddNFunctionDeriv ϕ =ᶠ[𝓝 s] fun t ↦ t * ϕ t := by
+        filter_upwards [Ioi_mem_nhds hsp] with t ht
+        exact oddNFunctionDeriv_of_pos ϕ ht
+      exact (hc_at.congr hev.symm).continuousWithinAt
+  have htendTop' : Tendsto (oddNFunctionDeriv ϕ) atTop atTop := by
+    refine htendTop.congr' ?_
+    filter_upwards [eventually_gt_atTop (0 : ℝ)] with t ht
+    exact (oddNFunctionDeriv_of_pos ϕ ht).symm
+  refine ⟨⟨oddNFunctionDeriv_zero ϕ, fun s hs ↦ oddNFunctionDeriv_pos hϕ hs,
+    (monotone_oddNFunctionDeriv hϕ).monotoneOn _,
+    fun s hs ↦ (hcont_ici s hs).mono (Ici_subset_Ici.2 hs), htendTop'⟩, ?_⟩
+  ext t
+  rw [nFunctionOfRightContDeriv_def, nFunctionOfDensity_def]
+  refine intervalIntegral.integral_congr_ae ?_
+  filter_upwards with s hs
+  have hs_nn : 0 ≤ s := by
+    have := uIoc_of_le (abs_nonneg t) ▸ hs; exact this.1.le
+  rw [oddNFunctionDeriv_def, abs_of_nonneg hs_nn]
 
 end OrliczPreliminaries
 

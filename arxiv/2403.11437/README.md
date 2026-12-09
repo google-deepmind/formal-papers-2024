@@ -178,3 +178,7 @@ custom axioms.
   `nesterov_second_fix_stepsize_converge` (Theorem 11).
 - **Section 8.5 (`Lasso.lean`)**: `LassoProx`, `lassoProxOfMinimizer`,
   `instProximalGradientMethodOfLassoProx`, `lasso_converge`, `lasso_converge_succ`.
+
+## Related formalizations
+
+- **Companion Lean/Rocq/Coq formalization (Chenyi Li, Ziyu Wang, Wanyi He et al.)** ([https://chenyili0818.github.io/optlib-blueprint/dep_graph_document.html](https://chenyili0818.github.io/optlib-blueprint/dep_graph_document.html)) — Original Lean/Rocq/Coq formalization referenced in arXiv:2403.11437; this Lean 4 package is an independent AI-generated formalization from the paper.

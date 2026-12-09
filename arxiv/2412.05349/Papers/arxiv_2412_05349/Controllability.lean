@@ -362,17 +362,16 @@ theorem integrableOn_temperedControllabilityGramian_integrand {α ρ T : ℝ} (h
   change ‖kerB α ρ A B (T - t) * (kerB α ρ A B (T - t))ᵀ‖ ≤ _; rw [hN]
   refine (pow_le_pow_left₀ (norm_nonneg _) (hC (T - t) ⟨hts, by linarith [ht.1]⟩) 2).trans_eq ?_
   rw [mul_pow, ← Real.rpow_natCast ((T - t) ^ (α - 1)) 2, ← Real.rpow_mul hts.le]; congr 2; ring
-/-- Symmetry of `temperedControllabilityGramian α ρ A B T`. -/
-theorem isSymm_temperedControllabilityGramian (α ρ : ℝ) (A : Matrix n n ℝ) (B : Matrix n m ℝ)
-    (T : ℝ) : (temperedControllabilityGramian α ρ A B T).IsSymm := by
+/-- Symmetry of `temperedControllabilityGramian α ρ A B T` ($\alpha > 1/2$, $T \ge 0$). -/
+theorem isSymm_temperedControllabilityGramian {α ρ T : ℝ} (hα : 1 / 2 < α) (hT : 0 ≤ T)
+    (A : Matrix n n ℝ) (B : Matrix n m ℝ) : (temperedControllabilityGramian α ρ A B T).IsSymm := by
   let f : ℝ → Matrix n n ℝ := fun t ↦ kerB α ρ A B (T - t) * (kerB α ρ A B (T - t))ᵀ
-  by_cases hi : IntegrableOn f (Ioo 0 T)
-  · have hc := (transposeCLM (n := n) (m := n)).integral_comp_comm hi
-    change (∫ t in Ioo 0 T, (f t)ᵀ) = (∫ t in Ioo 0 T, f t)ᵀ at hc
-    rw [Matrix.IsSymm, temperedControllabilityGramian_def, ← hc]
-    exact setIntegral_congr_fun measurableSet_Ioo fun t _ ↦ by
-      dsimp only [f]; rw [Matrix.transpose_mul, Matrix.transpose_transpose]
-  · rw [Matrix.IsSymm, temperedControllabilityGramian_def, integral_undef hi, Matrix.transpose_zero]
+  have hc := (transposeCLM (n := n) (m := n)).integral_comp_comm
+    (integrableOn_temperedControllabilityGramian_integrand (ρ := ρ) hα hT A B)
+  change (∫ t in Ioo 0 T, (f t)ᵀ) = (∫ t in Ioo 0 T, f t)ᵀ at hc
+  rw [Matrix.IsSymm, temperedControllabilityGramian_def, ← hc]
+  exact setIntegral_congr_fun measurableSet_Ioo fun t _ ↦ by
+    dsimp only [f]; rw [Matrix.transpose_mul, Matrix.transpose_transpose]
 /-- Quadratic form identity for `temperedControllabilityGramian` ($\alpha > 1/2$, $T \ge 0$). -/
 theorem dotProduct_temperedControllabilityGramian_mulVec {α ρ T : ℝ} (hα : 1 / 2 < α) (hT : 0 ≤ T)
     (A : Matrix n n ℝ) (B : Matrix n m ℝ) (z : n → ℝ) :
@@ -391,7 +390,7 @@ theorem posSemidef_temperedControllabilityGramian {α ρ T : ℝ} (hα : 1 / 2 <
     (temperedControllabilityGramian α ρ A B T).PosSemidef :=
   Matrix.posSemidef_iff_dotProduct_mulVec.mpr ⟨by
     rw [Matrix.IsHermitian, Matrix.conjTranspose_eq_transpose_of_trivial]
-    exact isSymm_temperedControllabilityGramian _ _ _ _ _, fun z ↦ by
+    exact isSymm_temperedControllabilityGramian hα hT A B, fun z ↦ by
     rw [star_trivial, dotProduct_temperedControllabilityGramian_mulVec hα hT]
     exact integral_nonneg fun _ ↦ Finset.sum_nonneg fun _ _ ↦ mul_self_nonneg _⟩
 private noncomputable def steeringVec (α ρ : ℝ) (A : Matrix n n ℝ) (B : Matrix n m ℝ) (T : ℝ)
@@ -625,7 +624,7 @@ theorem isUnit_temperedControllabilityGramian_iff_posDef {α ρ T : ℝ} (hα : 
       have hq : 0 ≤ (z + s • y) ⬝ᵥ (W *ᵥ (z + s • y)) := by
         simpa only [star_trivial] using hpsd.dotProduct_mulVec_nonneg (z + s • y)
       have hsym : z ⬝ᵥ (W *ᵥ y) = y ⬝ᵥ (W *ᵥ z) := by rw [dotProduct_comm, Matrix.dotProduct_mulVec,
-        ← Matrix.mulVec_transpose, isSymm_temperedControllabilityGramian α ρ A B T]
+        ← Matrix.mulVec_transpose, isSymm_temperedControllabilityGramian hα hT A B]
       simp only [Matrix.mulVec_add, Matrix.mulVec_smul, dotProduct_add, add_dotProduct,
         dotProduct_smul, smul_dotProduct, smul_eq_mul, hsym] at hq; linarith
     have hy0 : ∀ y : n → ℝ, y ⬝ᵥ (W *ᵥ z) = 0 := fun y ↦ by

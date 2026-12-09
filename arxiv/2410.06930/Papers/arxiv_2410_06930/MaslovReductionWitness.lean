@@ -12,7 +12,7 @@ module
    in Lean 4; no endorsement by the original author is implied.
    See README.md. -/
 
-public import PaperLib.Analysis.Spectral.SpectralFlow.FredholmMaslov
+public import Papers.arxiv_2410_06930.Prerequisites.Analysis.Spectral.SpectralFlow.FredholmMaslov
 public import Papers.arxiv_2410_06930.LpModels
 public import Papers.arxiv_2410_06930.MaslovReductionTheorem
 public import Papers.arxiv_2410_06930.SymplecticReduction

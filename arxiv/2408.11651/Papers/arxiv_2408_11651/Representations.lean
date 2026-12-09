@@ -10,7 +10,7 @@ module
    original authors is implied. See README.md.
 -/
 
-public import PaperLib.Logic.Modal.PropBasis
+public import Papers.arxiv_2408_11651.Prerequisites.Logic.Modal.PropBasis
 import Mathlib.Tactic.FinCases
 
 /-!

@@ -37,10 +37,10 @@ All paper-specific declarations live inside `namespace Papers.arxiv_2406_12867` 
 - `PaperLib.RepresentationTheory.NicholsAlgebra.GeneralizedDynkinDiagram`
 - `PaperLib.RepresentationTheory.NicholsAlgebra.ArithmeticRootSystem`
 - `PaperLib.RepresentationTheory.NicholsAlgebra.HeckenbergerClassification`
-- `PaperLib.RepresentationTheory.NicholsAlgebra.ChainExtensions`
-- `PaperLib.RepresentationTheory.NicholsAlgebra.ClassicalSubdiagrams`
-- `PaperLib.RepresentationTheory.NicholsAlgebra.RankThreeGluing`
-- `PaperLib.RepresentationTheory.NicholsAlgebra.SimpleChainOrder`
+- `Papers.arxiv_2406_12867.Prerequisites.RepresentationTheory.NicholsAlgebra.ChainExtensions`
+- `Papers.arxiv_2406_12867.Prerequisites.RepresentationTheory.NicholsAlgebra.ClassicalSubdiagrams`
+- `Papers.arxiv_2406_12867.Prerequisites.RepresentationTheory.NicholsAlgebra.RankThreeGluing`
+- `Papers.arxiv_2406_12867.Prerequisites.RepresentationTheory.NicholsAlgebra.SimpleChainOrder`
 - `PaperLib.Algebra.QuantumGroup.BraidedLieAlgebra`
 
 ## Coverage Matrix

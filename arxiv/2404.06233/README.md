@@ -23,10 +23,10 @@ of `arXiv:2404.06233`, together with the motivating normalization example from S
 the underlying order-theoretic infrastructure (pomonoids, residuated commutative pomonoids,
 duoidal relations, $*$-autonomous partial orders, Day convolution on lower sets, $+$-closed lower
 sets, and the poset Chu construction) proved under standard Lean axioms across the four reusable
-leaf modules [`Basic.lean`](https://github.com/google-deepmind/formal-papers/blob/main/PaperLib/Order/PartialOrder/Pomonoid/Basic.lean),
-[`Day.lean`](https://github.com/google-deepmind/formal-papers/blob/main/PaperLib/Order/PartialOrder/Pomonoid/Day.lean),
-[`ClosedLowerSet.lean`](https://github.com/google-deepmind/formal-papers/blob/main/PaperLib/Order/PartialOrder/Pomonoid/ClosedLowerSet.lean), and
-[`Chu.lean`](https://github.com/google-deepmind/formal-papers/blob/main/PaperLib/Order/PartialOrder/Pomonoid/Chu.lean).
+leaf modules [`Basic.lean`](Papers/arxiv_2404_06233/Prerequisites/Order/PartialOrder/Pomonoid/Basic.lean),
+[`Day.lean`](Papers/arxiv_2404_06233/Prerequisites/Order/PartialOrder/Pomonoid/Day.lean),
+[`ClosedLowerSet.lean`](Papers/arxiv_2404_06233/Prerequisites/Order/PartialOrder/Pomonoid/ClosedLowerSet.lean), and
+[`Chu.lean`](Papers/arxiv_2404_06233/Prerequisites/Order/PartialOrder/Pomonoid/Chu.lean).
 
 Notes on scope:
 - **Section 6 (`mav-extensions.tex`)**: discusses variants of MAV (BV, MAUV, NEL, MAUVE) and
@@ -47,20 +47,20 @@ Notes on scope:
 
 - **Umbrella**: [`Papers/arxiv_2404_06233.lean`](Papers/arxiv_2404_06233/)
 - **Foundational Order Theory**:
-  - [`PaperLib/Order/Pomonoid/Basic.lean`](https://github.com/google-deepmind/formal-papers/blob/main/PaperLib/Order/PartialOrder/Pomonoid/Basic.lean):
+  - [`PaperLib/Order/Pomonoid/Basic.lean`](Papers/arxiv_2404_06233/Prerequisites/Order/PartialOrder/Pomonoid/Basic.lean):
     `Pomonoid`, `CommPomonoid`, `ResiduatedCommPomonoid`, `IsDuoidal`, and `StarAutonomousPoset`
     (`IsMix`, `parr`, `linear_distrib`, `joinOfMeet`, `mul_join_distrib`, `meet_parr_distrib`,
     `seq_duoidal_parr`, `joinOfMeet_duoidal_seq`).
-  - [`PaperLib/Order/Pomonoid/Day.lean`](https://github.com/google-deepmind/formal-papers/blob/main/PaperLib/Order/PartialOrder/Pomonoid/Day.lean):
+  - [`PaperLib/Order/Pomonoid/Day.lean`](Papers/arxiv_2404_06233/Prerequisites/Order/PartialOrder/Pomonoid/Day.lean):
     principal lower-set embedding `LowerSet.iicOrderEmbedding`, Day convolution pomonoids and
     residuals (`Pomonoid.day`, `CommPomonoid.dayResiduated`), and duoidal lifting (`IsDuoidal.day`).
-  - [`PaperLib/Order/Pomonoid/ClosedLowerSet.lean`](https://github.com/google-deepmind/formal-papers/blob/main/PaperLib/Order/PartialOrder/Pomonoid/ClosedLowerSet.lean):
+  - [`PaperLib/Order/Pomonoid/ClosedLowerSet.lean`](Papers/arxiv_2404_06233/Prerequisites/Order/PartialOrder/Pomonoid/ClosedLowerSet.lean):
     $+$-closed lower sets (`LowerSet.IsOpClosed`, `ClosedLowerSet`), inductive binary-tree closure
     (`OpTree`, `ClosedLowerSet.alpha`), complete lattice structure, principal embedding
     (`ClosedLowerSet.eta`), and lifted distributive/duoidal Day pomonoids
     (`ClosedLowerSet.distribDayResiduated`, `ClosedLowerSet.duoidalDay`,
     `ClosedLowerSet.isDuoidal_distribDay_duoidalDay`).
-  - [`PaperLib/Order/Pomonoid/Chu.lean`](https://github.com/google-deepmind/formal-papers/blob/main/PaperLib/Order/PartialOrder/Pomonoid/Chu.lean):
+  - [`PaperLib/Order/Pomonoid/Chu.lean`](Papers/arxiv_2404_06233/Prerequisites/Order/PartialOrder/Pomonoid/Chu.lean):
     poset Chu construction (`ChuPoset`, `ChuPoset.eta`, `ChuPoset.starAutonomousPoset`,
     `ChuPoset.instLattice`), duoidal residual inequality (`IsDuoidal.himp_seq_le`), and self-dual
     duoidal lifting (`ChuPoset.liftPomonoidSelf`, `ChuPoset.isDuoidal_liftPomonoidSelf`).
@@ -170,3 +170,7 @@ $(w \lhd x) \oplus (y \lhd z) \le (w \oplus y) \lhd (x \oplus z)$.
 - **Resolution**: `MavAlgebra.plus_seq_interchange` (`Algebra.lean`) states and proves the
   intended inequality `M.plus (M.seq.mul w x) (M.seq.mul y z) ≤ M.seq.mul (M.plus w y) (M.plus x z)`
   via `StarAutonomousPoset.joinOfMeet_duoidal_interchange`.
+
+## Related formalizations
+
+- **bobatkey/semantic-cut-elimination (Agda formalization by Robert Atkey and Wen Kokke)** ([https://github.com/bobatkey/semantic-cut-elimination](https://github.com/bobatkey/semantic-cut-elimination)) — Authors' original Agda formalization accompanying arXiv:2404.06233 (MFPS XL / ENTICS Vol. 4, 2024; rendered HTML at https://bobatkey.github.io/semantic-cut-elimination/MFPS/2024/); this Lean 4 package is an independent AI-generated formalization from the paper.

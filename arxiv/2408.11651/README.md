@@ -39,9 +39,9 @@ Two small proof-step discrepancies in the proofs of `Proposition 3.11(1)` and `L
 
 ### Shared Upstream Carriers
 
-- `PaperLib.Logic.Modal.BooleanOp`: graded finitary Boolean operations `BooleanOp`, standard bases (`deMorganBasis`, `extDeMorganBasis`), local monotonicity, and $\mathbb{F}_2$-affinity.
-- `PaperLib.Logic.Modal.PropBasis`: propositional syntax `PropBasisFormula`, read-once linearization, truth-table semantics, Boole--Shannon normal form, and completeness equivalence (`isComplete_iff_isFuncComplete`).
-- `PaperLib.Logic.Modal.ModalBasis`: modal syntax `ModalBasisFormula`, pointed Kripke semantics `PointedKripke`, classes `classK`, `classT`, and `classS5`, bounded morphisms, and $\mathrm{S5}$ modal-depth reduction.
+- `Papers.arxiv_2408_11651.Prerequisites.Logic.Modal.BooleanOp`: graded finitary Boolean operations `BooleanOp`, standard bases (`deMorganBasis`, `extDeMorganBasis`), local monotonicity, and $\mathbb{F}_2$-affinity.
+- `Papers.arxiv_2408_11651.Prerequisites.Logic.Modal.PropBasis`: propositional syntax `PropBasisFormula`, read-once linearization, truth-table semantics, Boole--Shannon normal form, and completeness equivalence (`isComplete_iff_isFuncComplete`).
+- `Papers.arxiv_2408_11651.Prerequisites.Logic.Modal.ModalBasis`: modal syntax `ModalBasisFormula`, pointed Kripke semantics `PointedKripke`, classes `classK`, `classT`, and `classS5`, bounded morphisms, and $\mathrm{S5}$ modal-depth reduction.
 
 ## Formalization Notes
 

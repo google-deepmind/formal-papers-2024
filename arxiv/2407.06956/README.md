@@ -166,3 +166,7 @@ and Section 8.2) together with their formalized counterexamples and repairs.
   `SmallBasis.directificationSmallBasis`, `FiniteJoinClosedBasis.idlSupComplete`,
   `dcpoExpSmallBasis`, `scottDInftySmallCompactBasis`, `scottDInftyLocallySmallPredicative`,
   and `scottDInfty_isAlgebraic`.
+
+## Related formalizations
+
+- **TypeTopology DomainTheory.Continuous-and-algebraic-domains (Agda formalization by Tom de Jong and Martin Hoetzel Escardo)** ([https://github.com/martinescardo/TypeTopology/blob/master/source/DomainTheory/Continuous-and-algebraic-domains.lagda](https://github.com/martinescardo/TypeTopology/blob/master/source/DomainTheory/Continuous-and-algebraic-domains.lagda)) — Authors' original Agda formalization in TypeTopology accompanying arXiv:2407.06956 (Journal of Pure and Applied Algebra 229(10), 2025, 108072); this Lean 4 package is an independent AI-generated formalization from the paper.

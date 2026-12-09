@@ -37,6 +37,11 @@ classification:
 related_formalizations:
   - id: "https://github.com/leanprover-community/mathlib4"
     relationship: "builds-on"
+  - id: "https://github.com/ianshil/CK"
+    name: "CK (Rocq mechanization by de Groot, Shillito, and Clouston)"
+    relationship: "independent"
+    url: "https://github.com/ianshil/CK"
+    note: "Authors' original Rocq/Coq mechanization accompanying arXiv:2408.00262 (LICS 2025, DOI 10.1109/LICS65433.2025.00059); this Lean 4 package is an independent AI-generated formalization from the paper."
 
 automation:
   methods:

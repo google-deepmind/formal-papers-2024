@@ -10,6 +10,7 @@ module
    authors is implied. See README.md.
 -/
 
+public import Papers.arxiv_2408_01842.Preliminaries
 public import Papers.arxiv_2408_01842.UniformConvexity
 public import PaperLib.MeasureTheory.Function.OrliczWeight
 public import Mathlib.Analysis.Calculus.Taylor
@@ -50,9 +51,10 @@ errata counterexamples under standard Lean axioms.
   Theorem 2.1 (`th2.1`, `AC^n`), and Proposition 2.1 (`P21`).
 
 ## Formalization notes
-- `main.tex` lines 100–107 assume only right-continuity of $g$, whereas `IsNFunctionDensity ϕ`
-  enforces `ContinuousOn ϕ (Ioi 0)` (needed for Section 4; see `ModularNormAndErrata.lean` and
-  `README.md#formalization-notes`).
+- `main.tex` lines 100–107 assume only right-continuity of $g$; the modular–norm bounds and
+  convergence equivalences `(2.9)`–`(2.12)` below hold directly under `HasScalingBounds G gMin gMax`
+  (equivalent to `(2.7)` for any right-continuous increasing generator `IsRightContNFunctionDeriv g`
+  by `IsRightContNFunctionDeriv.hasScalingBounds_iff_simonenko` in `Preliminaries.lean`).
 - Def. 2.3 (`main.tex` line 217, `(2.18)`): right-sided Taylor subtraction omits `(-1)^k` (supplied
   here; unsigned formula refuted in `not_def23_right_without_altSign`).
 - Thm. 2.1 (`main.tex` lines 233, 243): `n = α` for `α ∈ ℕ` gives a non-integrable kernel
@@ -77,14 +79,12 @@ section OrliczModularBounds
 private lemma integral_intervalMeasure_eq_Ioc {T : ℝ} (f : ℝ → ℝ) :
     ∫ x, f x ∂(intervalMeasure T) = ∫ x in Ioc 0 T, f x := by rw [intervalMeasure_def]
 
-private lemma orlicz_modular_simonenko_bounds {T gMin gMax : ℝ} {ϕ G : ℝ → ℝ}
-    [hG : Fact (IsNFunction G)] (hϕ : IsNFunctionDensity ϕ) (hG_eq : G = nFunctionOfDensity ϕ)
-    (hg_min : 1 < gMin) (hg_le : gMin ≤ gMax) (hsim : HasSimonenkoBounds ϕ G gMin gMax)
+private lemma orlicz_modular_simonenko_bounds {T gMin gMax : ℝ} {G : ℝ → ℝ}
+    [hG : Fact (IsNFunction G)] (hg_min : 1 < gMin) (hg_le : gMin ≤ gMax)
+    (hsc : HasScalingBounds G gMin gMax)
     (φ : OrliczSpace ℝ G (intervalMeasure T)) :
     simonenkoLower gMin gMax ‖φ‖ ≤ ∫ x in Ioc 0 T, G |(φ : ℝ → ℝ) x| ∧
       ∫ x in Ioc 0 T, G |(φ : ℝ → ℝ) x| ≤ simonenkoUpper gMin gMax ‖φ‖ := by
-  have hsc : HasScalingBounds G gMin gMax := by
-    rcases hG_eq with rfl; exact hϕ.hasScalingBounds (by linarith) hg_le hsim
   have hmod : (∫ x in Ioc 0 T, G |(φ : ℝ → ℝ) x|) =
       ∫ x, G ‖(φ : ℝ → ℝ) x‖ ∂(intervalMeasure T) := by
     rw [integral_intervalMeasure_eq_Ioc]
@@ -97,50 +97,50 @@ private lemma orlicz_modular_simonenko_bounds {T gMin gMax : ℝ} {ϕ G : ℝ �
   rw [← hnorm, ← hmod] at hlo hhi
   exact ⟨hlo, hhi⟩
 
-private lemma orlicz_modular_bounds_of_one_le {T gMin gMax : ℝ} {ϕ G : ℝ → ℝ}
-    [Fact (IsNFunction G)] (hϕ : IsNFunctionDensity ϕ) (hG_eq : G = nFunctionOfDensity ϕ)
-    (hg_min : 1 < gMin) (hg_le : gMin ≤ gMax) (hsim : HasSimonenkoBounds ϕ G gMin gMax)
+private lemma orlicz_modular_bounds_of_one_le {T gMin gMax : ℝ} {G : ℝ → ℝ}
+    [Fact (IsNFunction G)] (hg_min : 1 < gMin) (hg_le : gMin ≤ gMax)
+    (hsc : HasScalingBounds G gMin gMax)
     (φ : OrliczSpace ℝ G (intervalMeasure T)) (hφ : 1 ≤ ‖φ‖) :
     ‖φ‖ ^ gMin ≤ ∫ x in Ioc 0 T, G |(φ : ℝ → ℝ) x| ∧
       ∫ x in Ioc 0 T, G |(φ : ℝ → ℝ) x| ≤ ‖φ‖ ^ gMax := by
-  have h := orlicz_modular_simonenko_bounds hϕ hG_eq hg_min hg_le hsim φ
+  have h := orlicz_modular_simonenko_bounds hg_min hg_le hsc φ
   rwa [simonenkoLower_of_one_le hg_le hφ, simonenkoUpper_of_one_le hg_le hφ] at h
 
-private lemma orlicz_modular_bounds_of_le_one {T gMin gMax : ℝ} {ϕ G : ℝ → ℝ}
-    [Fact (IsNFunction G)] (hϕ : IsNFunctionDensity ϕ) (hG_eq : G = nFunctionOfDensity ϕ)
-    (hg_min : 1 < gMin) (hg_le : gMin ≤ gMax) (hsim : HasSimonenkoBounds ϕ G gMin gMax)
+private lemma orlicz_modular_bounds_of_le_one {T gMin gMax : ℝ} {G : ℝ → ℝ}
+    [Fact (IsNFunction G)] (hg_min : 1 < gMin) (hg_le : gMin ≤ gMax)
+    (hsc : HasScalingBounds G gMin gMax)
     (φ : OrliczSpace ℝ G (intervalMeasure T)) (hφ : ‖φ‖ ≤ 1) :
     ‖φ‖ ^ gMax ≤ ∫ x in Ioc 0 T, G |(φ : ℝ → ℝ) x| ∧
       ∫ x in Ioc 0 T, G |(φ : ℝ → ℝ) x| ≤ ‖φ‖ ^ gMin := by
-  have h := orlicz_modular_simonenko_bounds hϕ hG_eq hg_min hg_le hsim φ
+  have h := orlicz_modular_simonenko_bounds hg_min hg_le hsc φ
   rwa [simonenkoLower_of_le_one (by linarith) hg_le (norm_nonneg φ) hφ,
     simonenkoUpper_of_le_one (by linarith) hg_le (norm_nonneg φ) hφ] at h
 
 /-- Lower and upper power-exponent comparison between the Orlicz modular and the Luxemburg norm
-when `1 < ‖φ‖`. -/
-theorem orlicz_modular_bounds_of_one_lt {T gMin gMax : ℝ} {ϕ G : ℝ → ℝ}
-    [Fact (IsNFunction G)] (hϕ : IsNFunctionDensity ϕ) (hG_eq : G = nFunctionOfDensity ϕ)
-    (hg_min : 1 < gMin) (hg_le : gMin ≤ gMax) (hsim : HasSimonenkoBounds ϕ G gMin gMax)
+when `1 < ‖φ‖` (`main.tex` eq. `(2.9)`). -/
+theorem orlicz_modular_bounds_of_one_lt {T gMin gMax : ℝ} {G : ℝ → ℝ}
+    [Fact (IsNFunction G)] (hg_min : 1 < gMin) (hg_le : gMin ≤ gMax)
+    (hsc : HasScalingBounds G gMin gMax)
     (φ : OrliczSpace ℝ G (intervalMeasure T)) (hφ : 1 < ‖φ‖) :
     ‖φ‖ ^ gMin ≤ ∫ x in Ioc 0 T, G |(φ : ℝ → ℝ) x| ∧
       ∫ x in Ioc 0 T, G |(φ : ℝ → ℝ) x| ≤ ‖φ‖ ^ gMax :=
-  orlicz_modular_bounds_of_one_le hϕ hG_eq hg_min hg_le hsim φ hφ.le
+  orlicz_modular_bounds_of_one_le hg_min hg_le hsc φ hφ.le
 
 /-- Lower and upper power-exponent comparison between the Orlicz modular and the Luxemburg norm
-when `‖φ‖ < 1` (including `‖φ‖ = 0`). -/
-theorem orlicz_modular_bounds_of_lt_one {T gMin gMax : ℝ} {ϕ G : ℝ → ℝ}
-    [Fact (IsNFunction G)] (hϕ : IsNFunctionDensity ϕ) (hG_eq : G = nFunctionOfDensity ϕ)
-    (hg_min : 1 < gMin) (hg_le : gMin ≤ gMax) (hsim : HasSimonenkoBounds ϕ G gMin gMax)
+when `‖φ‖ < 1` (including `‖φ‖ = 0`, `main.tex` eq. `(2.10)`). -/
+theorem orlicz_modular_bounds_of_lt_one {T gMin gMax : ℝ} {G : ℝ → ℝ}
+    [Fact (IsNFunction G)] (hg_min : 1 < gMin) (hg_le : gMin ≤ gMax)
+    (hsc : HasScalingBounds G gMin gMax)
     (φ : OrliczSpace ℝ G (intervalMeasure T)) (hφ : ‖φ‖ < 1) :
     ‖φ‖ ^ gMax ≤ ∫ x in Ioc 0 T, G |(φ : ℝ → ℝ) x| ∧
       ∫ x in Ioc 0 T, G |(φ : ℝ → ℝ) x| ≤ ‖φ‖ ^ gMin :=
-  orlicz_modular_bounds_of_le_one hϕ hG_eq hg_min hg_le hsim φ hφ.le
+  orlicz_modular_bounds_of_le_one hg_min hg_le hsc φ hφ.le
 
 /-- Norm convergence in `OrliczSpace ℝ G (intervalMeasure T)` is equivalent to modular
-convergence to `0` under two-sided Simonenko bounds. -/
-theorem tendsto_orlicz_norm_zero_iff_modular_zero {T gMin gMax : ℝ} {ϕ G : ℝ → ℝ}
-    [hG : Fact (IsNFunction G)] (hϕ : IsNFunctionDensity ϕ) (hG_eq : G = nFunctionOfDensity ϕ)
-    (hg_min : 1 < gMin) (hg_le : gMin ≤ gMax) (hsim : HasSimonenkoBounds ϕ G gMin gMax)
+convergence to `0` under two-sided scaling bounds (`main.tex` eq. `(2.11)`). -/
+theorem tendsto_orlicz_norm_zero_iff_modular_zero {T gMin gMax : ℝ} {G : ℝ → ℝ}
+    [hG : Fact (IsNFunction G)] (hg_min : 1 < gMin) (hg_le : gMin ≤ gMax)
+    (hsc : HasScalingBounds G gMin gMax)
     (φ : ℕ → OrliczSpace ℝ G (intervalMeasure T))
     (φ₀ : OrliczSpace ℝ G (intervalMeasure T)) :
     Tendsto (fun n ↦ ‖φ n - φ₀‖) atTop (𝓝 0) ↔
@@ -163,7 +163,7 @@ theorem tendsto_orlicz_norm_zero_iff_modular_zero {T gMin gMax : ℝ} {ϕ G : �
     refine squeeze_zero' (Eventually.of_forall fun _ ↦ integral_nonneg fun _ ↦ hG.out.nonneg _)
       ?_ (hcont.comp hnorm)
     filter_upwards [hnorm.eventually (Iio_mem_nhds zero_lt_one)] with n hn
-    exact (orlicz_modular_bounds_of_lt_one hϕ hG_eq hg_min hg_le hsim (φ n - φ₀) hn).2
+    exact (orlicz_modular_bounds_of_lt_one hg_min hg_le hsc (φ n - φ₀) hn).2
   · intro hmod
     have hinv_pos : 0 < 1 / gMax := one_div_pos.mpr hg_max_pos
     have hcont : Tendsto (fun r : ℝ ↦ r ^ (1 / gMax)) (𝓝 0) (𝓝 0) := by
@@ -175,18 +175,18 @@ theorem tendsto_orlicz_norm_zero_iff_modular_zero {T gMin gMax : ℝ} {ϕ G : �
     have hlt1 : ‖φ n - φ₀‖ < 1 := by
       by_contra! hge
       have h1 : (1 : ℝ) ≤ ‖φ n - φ₀‖ ^ gMin := Real.one_le_rpow hge hg_min_pos.le
-      have h2 := (orlicz_modular_bounds_of_one_le hϕ hG_eq hg_min hg_le hsim (φ n - φ₀) hge).1
+      have h2 := (orlicz_modular_bounds_of_one_le hg_min hg_le hsc (φ n - φ₀) hge).1
       linarith
-    have hle := (orlicz_modular_bounds_of_lt_one hϕ hG_eq hg_min hg_le hsim (φ n - φ₀) hlt1).1
+    have hle := (orlicz_modular_bounds_of_lt_one hg_min hg_le hsc (φ n - φ₀) hlt1).1
     have hrpow := Real.rpow_le_rpow (Real.rpow_nonneg (norm_nonneg _) _) hle hinv_pos.le
     rwa [← Real.rpow_mul (norm_nonneg _), mul_one_div_cancel hg_max_pos.ne',
       Real.rpow_one] at hrpow
 
 /-- Divergence of Luxemburg norms to `+∞` is equivalent to divergence of Orlicz modulars to
-`+∞` under two-sided Simonenko bounds. -/
-theorem tendsto_orlicz_norm_atTop_iff_modular_atTop {T gMin gMax : ℝ} {ϕ G : ℝ → ℝ}
-    [hG : Fact (IsNFunction G)] (hϕ : IsNFunctionDensity ϕ) (hG_eq : G = nFunctionOfDensity ϕ)
-    (hg_min : 1 < gMin) (hg_le : gMin ≤ gMax) (hsim : HasSimonenkoBounds ϕ G gMin gMax)
+`+∞` under two-sided scaling bounds (`main.tex` eq. `(2.12)`). -/
+theorem tendsto_orlicz_norm_atTop_iff_modular_atTop {T gMin gMax : ℝ} {G : ℝ → ℝ}
+    [hG : Fact (IsNFunction G)] (hg_min : 1 < gMin) (hg_le : gMin ≤ gMax)
+    (hsc : HasScalingBounds G gMin gMax)
     (φ : ℕ → OrliczSpace ℝ G (intervalMeasure T)) :
     Tendsto (fun n ↦ ‖φ n‖) atTop atTop ↔
       Tendsto (fun n ↦ ∫ x in Ioc 0 T, G |(φ n : ℝ → ℝ) x|) atTop atTop := by
@@ -196,7 +196,7 @@ theorem tendsto_orlicz_norm_atTop_iff_modular_atTop {T gMin gMax : ℝ} {ϕ G : 
   · intro hnorm
     refine tendsto_atTop_mono' atTop ?_ ((tendsto_rpow_atTop hg_min_pos).comp hnorm)
     filter_upwards [hnorm.eventually (eventually_gt_atTop 1)] with n hn
-    exact (orlicz_modular_bounds_of_one_lt hϕ hG_eq hg_min hg_le hsim (φ n) hn).1
+    exact (orlicz_modular_bounds_of_one_lt hg_min hg_le hsc (φ n) hn).1
   · intro hmod
     have hinv_pos : 0 < 1 / gMax := one_div_pos.mpr hg_max_pos
     refine tendsto_atTop_mono' atTop ?_ ((tendsto_rpow_atTop hinv_pos).comp hmod)
@@ -204,9 +204,9 @@ theorem tendsto_orlicz_norm_atTop_iff_modular_atTop {T gMin gMax : ℝ} {ϕ G : 
     have hgt1 : 1 < ‖φ n‖ := by
       by_contra! hle
       have h1 : ‖φ n‖ ^ gMin ≤ 1 := Real.rpow_le_one (norm_nonneg _) hle hg_min_pos.le
-      have h2 := (orlicz_modular_bounds_of_le_one hϕ hG_eq hg_min hg_le hsim (φ n) hle).2
+      have h2 := (orlicz_modular_bounds_of_le_one hg_min hg_le hsc (φ n) hle).2
       linarith
-    have hle := (orlicz_modular_bounds_of_one_lt hϕ hG_eq hg_min hg_le hsim (φ n) hgt1).2
+    have hle := (orlicz_modular_bounds_of_one_lt hg_min hg_le hsc (φ n) hgt1).2
     have hrpow := Real.rpow_le_rpow (integral_nonneg fun _ ↦ hG.out.nonneg _) hle hinv_pos.le
     rwa [← Real.rpow_mul (norm_nonneg _), mul_one_div_cancel hg_max_pos.ne',
       Real.rpow_one] at hrpow

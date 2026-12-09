@@ -27,18 +27,17 @@ Lean 4 (`module` system) formalization of *Controllability and observability of 
 
 | Module | Coverage |
 | --- | --- |
-| `Papers/arxiv-2412.05349.lean` | Root entry module re-exporting all paper modules |
-| `Papers/arxiv-2412.05349/TemperedIntegral.lean` | Section 2 (Definition 2.1, Eq. (1)): tempered Riemann--Liouville integral, semigroup law, Beta power rule |
-| `Papers/arxiv-2412.05349/TemperedDerivative.lean` | Section 2 (Definition 2.2, Eq. (2)): first & Caputo tempered derivatives and Caputo–Volterra right-inverse identities |
-| `Papers/arxiv-2412.05349/TemperedLaplace.lean` | Section 2 (Lemma 2.2): real-frequency Bochner & real Laplace transforms |
-| `Papers/arxiv-2412.05349/TemperedComplexLaplace.lean` | Section 2 (Lemma 2.2): complex-frequency (`s : ℂ`) Bochner & `LaplaceTransform` identities |
-| `Papers/arxiv-2412.05349/DuhamelKernel.lean` | Section 3 (Lemma 3.1, Eqs. (15)–(16)): resolvent, Duhamel kernel, variation of constants |
-| `Papers/arxiv-2412.05349/SystemSolution.lean` | Section 3 (Eq. (5), Theorem 3.1): Volterra equation, Picard uniqueness, classical $C^1$ existence |
-| `Papers/arxiv-2412.05349/Controllability.lean` | Section 3.1 (Definitions 3.1–3.2, Theorems 3.2–3.3): $L^2$ map, Gramian $W_c$, steering, Kalman & Gramian criteria |
-| `Papers/arxiv-2412.05349/Observability.lean` | Section 3.2 (Theorems 3.4–3.5): output map, Gramian $W_o$, reconstruction, Kalman criterion |
-| `Papers/arxiv-2412.05349/ChuaCircuit.lean` | Section 4.1: Chua's circuit linearization, $\det Q_c = -\delta$, steering & matrix checks |
-| `Papers/arxiv-2412.05349/ChuaHartleyOscillator.lean` | Section 4.2: Chua--Hartley oscillator, exact observability matrix, Section 3.2 bridges |
-| `Papers/arxiv-2412.05349/GramianCounterexamples.lean` | Compiling counterexamples for `t = 0` ODE, $s + \rho \le 0$ / jump-at-$0$ Laplace, $\alpha = 1/2$, $E_\alpha(T^\alpha A) = 0$, $\rho = 0$, and $t_f = 0$ |
+| `Papers/arxiv_2412_05349/TemperedIntegral.lean` | Section 2 (Definition 2.1, Eq. (1)): tempered Riemann--Liouville integral, semigroup law, Beta power rule |
+| `Papers/arxiv_2412_05349/TemperedDerivative.lean` | Section 2 (Definition 2.2, Eq. (2)): first & Caputo tempered derivatives and Caputo–Volterra right-inverse identities |
+| `Papers/arxiv_2412_05349/TemperedLaplace.lean` | Section 2 (Lemma 2.2): real-frequency Bochner & real Laplace transforms |
+| `Papers/arxiv_2412_05349/TemperedComplexLaplace.lean` | Section 2 (Lemma 2.2): complex-frequency (`s : ℂ`) Bochner & `LaplaceTransform` identities |
+| `Papers/arxiv_2412_05349/DuhamelKernel.lean` | Section 3 (Lemma 3.1, Eqs. (15)–(16)): resolvent, Duhamel kernel, variation of constants |
+| `Papers/arxiv_2412_05349/SystemSolution.lean` | Section 3 (Eq. (5), Theorem 3.1): Volterra equation, Picard uniqueness, classical $C^1$ existence |
+| `Papers/arxiv_2412_05349/Controllability.lean` | Section 3.1 (Definitions 3.1–3.2, Theorems 3.2–3.3): $L^2$ map, Gramian $W_c$, steering, Kalman & Gramian criteria |
+| `Papers/arxiv_2412_05349/Observability.lean` | Section 3.2 (Theorems 3.4–3.5): output map, Gramian $W_o$, reconstruction, Kalman criterion |
+| `Papers/arxiv_2412_05349/ChuaCircuit.lean` | Section 4.1: Chua's circuit linearization, $\det Q_c = -\delta$, steering & matrix checks |
+| `Papers/arxiv_2412_05349/ChuaHartleyOscillator.lean` | Section 4.2: Chua--Hartley oscillator, exact observability matrix, Section 3.2 bridges |
+| `Papers/arxiv_2412_05349/GramianCounterexamples.lean` | Compiling counterexamples for `t = 0` ODE, $s + \rho \le 0$ / jump-at-$0$ Laplace, $\alpha = 1/2$, $E_\alpha(T^\alpha A) = 0$, $\rho = 0$, and $t_f = 0$ |
 
 *Library prerequisite*: [`PaperLib.Analysis.SpecialFunctions.MatrixMittagLeffler`](https://github.com/google-deepmind/formal-papers/blob/main/PaperLib/Analysis/SpecialFunctions/MatrixMittagLeffler.lean) provides Banach-algebra and matrix Mittag-Leffler series, fractional power-kernel derivatives, Bochner Laplace transforms, matrix peeling, and existence of $2 \times 2$ real matrix zeros of $E_\alpha$ for $\alpha \in (1/2, 1)$.
 
@@ -53,7 +52,7 @@ Lean 4 (`module` system) formalization of *Controllability and observability of 
 | `Lamrani-Zitane-Torres-rv.tex` | L252–261 (Lemma 2.1) | Lemma | `bochnerLaplaceTransformℂ`, `bochnerLaplaceTransformℂ_ofReal_eq`, `bochnerLaplaceTransform`, `bochnerLaplaceTransform_real_eq`, `bochnerLaplaceTransform_ofReal_eq` | Proved | Exact | Complex `s : ℂ` (`TemperedComplexLaplace`) and real `s : ℝ` (`TemperedLaplace`), bridged to `LaplaceTransform` |
 | `Lamrani-Zitane-Torres-rv.tex` | L263–273 (Lemma 2.2) | Lemma | `laplaceTransform_temperedIntegral`, `laplaceTransform_caputoTemperedDeriv`, `bochnerLaplaceTransformℂ_*`, `bochnerLaplaceTransform_*` | Proved | Repaired | Complex `s : ℂ` and real `s : ℝ` versions; supplies $\alpha > 0 / \alpha < 1$, $\mathrm{Re}(s) + \rho > 0$, $C^1$ / $v(0^+) = v(0)$, and integrability; see [Formalization Notes](#formalization-notes) |
 | `Lamrani-Zitane-Torres-rv.tex` | L279–302 (Eq. (5)) | Definition | `IsTemperedLinearSolution`, `isTemperedLinearSolution_iff` | Proved | Repaired | Caputo tempered ODE repaired from closed $[0, T]$ to $(0, T]$ with $y(0) = y_0$; see [Formalization Notes](#formalization-notes) |
-| `Lamrani-Zitane-Torres-rv.tex` | L303–312 (Lemma 3.1) | Lemma | `bochnerLaplaceTransform_exp_neg_mul_mittagLefflerOne_of_le`, `bochnerLaplaceTransform_exp_neg_mul_rpow_mul_mittagLeffler_of_le` | Proved | Repaired | Requires $0 < s + \rho$ (or $\rho > 0$); see [Formalization Notes](#formalization-notes) |
+| `Lamrani-Zitane-Torres-rv.tex` | L303–312 (Lemma 3.1) | Lemma | `bochnerLaplaceTransformℂ_exp_neg_mul_mittagLefflerOne`, `bochnerLaplaceTransformℂ_exp_neg_mul_rpow_mul_mittagLeffler`, `laplaceTransform_exp_neg_mul_mittagLefflerOne`, `laplaceTransform_exp_neg_mul_rpow_mul_mittagLeffler`, `bochnerLaplaceTransform_exp_neg_mul_mittagLefflerOne_of_le`, `bochnerLaplaceTransform_exp_neg_mul_rpow_mul_mittagLeffler_of_le` | Proved | Repaired | Complex `s : ℂ` ($\mathrm{Re}(s) + \rho > 0$ and $\|A\|_2 < (\mathrm{Re}(s) + \rho)^\alpha$, or $\rho > 0$ and $\|A\|_2^{1/\alpha} \le \mathrm{Re}(s)$) and real `s : ℝ` versions; see [Formalization Notes](#formalization-notes) |
 | `Lamrani-Zitane-Torres-rv.tex` | L401–490 (Theorem 3.1, Eqs. (15)–(16)) | Theorem | `temperedVariationOfConstants`, `eqOn_temperedVariationOfConstants_of_isTemperedLinearSolution`, `isTemperedLinearSolution_temperedVariationOfConstants` | Proved | Repaired | Explicit $u \in C^1([0, T])$ for Caputo ODE; $C^0$ for Volterra uniqueness; drops redundant $\det \neq 0$ hypothesis |
 | `Lamrani-Zitane-Torres-rv.tex` | L507–513 (Definition 3.1) | Definition | `IsNullControllableOn`, `IsClassicalNullControllableOn` | Proved | Exact | $L^2$ Duhamel & classical $C^1$ variants |
 | `Lamrani-Zitane-Torres-rv.tex` | L520–536 (Definition 3.2, Remark 3.1) | Definition | `controllabilityMap`, `controllabilityMapLp`, `IsCompleteControllableOn`, `surjective_controllabilityMapLp_iff_isCompleteControllableOn` | Proved | Repaired | Supplies $\alpha > 1/2$ for $L^2$ map well-definedness |
@@ -72,27 +71,27 @@ Verified on the frozen repository `HEAD` using scoped Lean 4 tools:
 ```bash
 lake build
 lake exe runLinter --no-build
-lake exe module-system 'Papers.arxiv_2412_05349'
-lake exe axioms --module 'Papers.arxiv_2412_05349'
+lake exe module-system Papers.arxiv_2412_05349.Controllability Papers.arxiv_2412_05349.Observability Papers.arxiv_2412_05349.ChuaCircuit Papers.arxiv_2412_05349.ChuaHartleyOscillator Papers.arxiv_2412_05349.GramianCounterexamples
+lake exe axioms --module Papers.arxiv_2412_05349.DuhamelKernel
 ```
 
 ## Formalization Notes
 
-Mathematical omissions, formula typos, proof gaps, and numerical discrepancies identified in `Lamrani-Zitane-Torres-rv.tex` (`arXiv:2412.05349v1`, `1,455` compiled lines up to `\end{document}`) during formalization in `Papers/arxiv-2412.05349/`.
+Mathematical omissions, formula typos, proof gaps, and numerical discrepancies identified in `Lamrani-Zitane-Torres-rv.tex` (`arXiv:2412.05349v1`, `1,455` compiled lines up to `\end{document}`) during formalization in `Papers/arxiv_2412_05349/`.
 
 ### 1. Section 2 — Mittag-Leffler Parameters & Tempered Laplace Transforms
 
 1. **Omitted hypotheses in Lemma 2.2 (L263–273) & parameter scope in Definition 2.3 (L234–250)**:
-   - Lemma 2.2 states $\mathcal{L}[{}^T I_0^{\alpha, \rho} v](s) = (s + \rho)^{-\alpha} \mathcal{L}[v](s)$ and $\mathcal{L}[{}^T D_0^{\alpha, \rho} v](s) = (s + \rho)^\alpha \mathcal{L}[v](s) - (s + \rho)^{\alpha - 1} v(0)$ for $s \in \mathbb{C}$ with no hypotheses on $\alpha, \rho, s, v$. Validity requires $\alpha > 0$ (and $\alpha < 1$ for the Caputo derivative), $\mathrm{Re}(s) + \rho > 0$ (respectively $s + \rho > 0$ for real $s$), differentiability of $v$ on $(0, \infty)$, right-continuity $\lim_{t \to 0^+} v(t) = v(0)$, and exponential integrability of $e^{-s t} v(t)$ and $e^{-s t} v'(t)$ on $(0, \infty)$.
-   - Counterexamples in `GramianCounterexamples.lean`: without $s + \rho > 0$, taking $\alpha = 1, \rho = 1, s = -2$, $v = \mathbf{1}_{[0, 1]}$ gives an exponentially integrable $v$ whose tempered integral is non-integrable at $s = -2$ and violates the integral transform (`not_temperedIntegral_laplace_of_le_neg_rho`); without right-continuity at $0^+$, taking $v = \mathbf{1}_{\{0\}}$ satisfies differentiability and integrability on $(0, \infty)$ yet violates the Caputo transform formula (`not_caputoTemperedDeriv_laplace_of_jump_zero`).
+   - Lemma 2.2 states $\mathcal{L}\{{}^T I_0^{\alpha, \rho} v\}(s) = (s + \rho)^{-\alpha} \mathcal{L}\{v\}(s)$ and $\mathcal{L}\{{}^T D_0^{\alpha, \rho} v\}(s) = (s + \rho)^\alpha \mathcal{L}\{v\}(s) - (s + \rho)^{\alpha - 1} v(0)$ for $s \in \mathbb{C}$ with no hypotheses on $\alpha, \rho, s, v$. Validity requires $\alpha > 0$ (and $\alpha < 1$ for the Caputo derivative), $\mathrm{Re}(s) + \rho > 0$ (respectively $s + \rho > 0$ for real $s$), differentiability of $v$ on $(0, \infty)$, right-continuity $\lim_{t \to 0^+} v(t) = v(0)$, and exponential integrability of $e^{-s t} v(t)$ and $e^{-s t} v'(t)$ on $(0, \infty)$.
+   - Counterexamples in `GramianCounterexamples.lean`: without $s + \rho > 0$, taking $\alpha = 1, \rho = 1, s = -2$, $v = \mathbf{1}_{[0, 1]}$ gives an exponentially integrable $v$ whose tempered integral is non-integrable at $s = -2$ with partial integrals $\int_0^R e^{2t} ({}^T I_0^{1, 1} v)(t)\,\mathrm{d}t \to +\infty$ (`not_temperedIntegral_laplace_of_le_neg_rho`); without right-continuity at $0^+$, taking $v = \mathbf{1}_{\{0\}}$ satisfies differentiability and integrability on $(0, \infty)$ yet violates the Caputo transform formula (`not_caputoTemperedDeriv_laplace_of_jump_zero`).
    - Both the complex-frequency identities (`TemperedComplexLaplace.lean`, $s \in \mathbb{C}$ with $\mathrm{Re}(s) + \rho > 0$) and real-frequency Banach-space identities (`TemperedLaplace.lean`, $s \in \mathbb{R}$ with $s + \rho > 0$) supply these exact hypotheses. In addition, `NormedAlgebra.mittagLeffler` (`MatrixMittagLeffler.lean`) specializes the order/shift parameters in Definition 2.3 (`L234–250`) from $\mathrm{Re}(\alpha) > 0, \alpha' > 0$ to real parameters $\alpha > 0, \beta \in \mathbb{R}$.
 
 ### 2. Section 3 — Resolvent, Domain & Well-Posedness
 
 2. **Closed `[0, T]` vs. half-open `(0, T]` ODE domain in Eq. (5) (L288) and Eq. (21) (L727)**:
    Both displays state ${}^T D_0^{\alpha, \rho} y(t) = A y(t) + B u(t)$ on the closed interval $t \in [0, T]$. Because `caputoTemperedDeriv α ρ 0 y 0 = 0` identically (`caputoTemperedDeriv_same`), the equation fails at $t = 0$ whenever $A y_0 + B u(0) \neq 0$ (`not_caputoTemperedDeriv_ode_at_zero` in `GramianCounterexamples.lean`). `IsTemperedLinearSolution` (`SystemSolution.lean`) repairs the ODE domain to $t \in (0, T]$ (`Ioc 0 T`) together with the initial condition $y(0) = y_0$.
-3. **Missing $\rho > 0$ (or $0 < s + \rho$) hypothesis in Lemma 3.1 (L303–312)**:
-   Lemma 3.1 assumes only $\alpha \in (0, 1)$ and $s \ge \|A\|^{1/\alpha}$. When $\rho = 0$, $A = 0$, and $s = 0$, the bound $s \ge \|A\|^{1/\alpha}$ holds while $(s + \rho)^\alpha I - A = 0$ is singular (`det_resolvent_zero_at_rho_zero` in `GramianCounterexamples.lean`). The formalization supplies $0 < s + \rho$ and $\|A\|_2 < (s + \rho)^\alpha$ in general (`isUnit_rpow_add_smul_one_sub`), and $\rho > 0$ in the $s \ge \|A\|_2^{1/\alpha}$ corollaries (`det_rpow_add_smul_one_sub_ne_zero_of_le` in `DuhamelKernel.lean`).
+3. **Missing $\rho > 0$ (or $\mathrm{Re}(s) + \rho > 0$) hypothesis in Lemma 3.1 (L303–312)**:
+   Lemma 3.1 assumes only $\alpha \in (0, 1)$ and $s \ge \|A\|^{1/\alpha}$. When $\rho = 0$, $A = 0$, and $s = 0$, the bound $s \ge \|A\|^{1/\alpha}$ holds while $(s + \rho)^\alpha I - A = 0$ is singular (`det_resolvent_zero_at_rho_zero` in `GramianCounterexamples.lean`). The formalization supplies both complex-frequency (`s : ℂ`, `bochnerLaplaceTransformℂ_exp_neg_mul_*` and entrywise `laplaceTransform_exp_neg_mul_*`) and real-frequency (`s : ℝ`, `bochnerLaplaceTransform_exp_neg_mul_*`) identities under $0 < \mathrm{Re}(s) + \rho$ and $\|A\|_2 < (\mathrm{Re}(s) + \rho)^\alpha$ (`isUnit_cpow_add_smul_one_sub`, `isUnit_rpow_add_smul_one_sub`), together with $\rho > 0$ in the $\mathrm{Re}(s) \ge \|A\|_2^{1/\alpha}$ corollaries (`det_cpow_add_smul_one_sub_ne_zero_of_le`, `bochnerLaplaceTransformℂ_exp_neg_mul_*_of_le`, `det_rpow_add_smul_one_sub_ne_zero_of_le` in `DuhamelKernel.lean`).
 4. **Implicit input regularity & redundant resolvent hypothesis in Theorem 3.1 (L401–490)**:
    Theorem 3.1 does not state regularity hypotheses on the control $u$, and explicitly assumes $\det[(s + \rho)^\alpha I - A] \neq 0$ for $s \ge \|A\|^{1/\alpha}$ (`L405–406`) even though this invertibility holds unconditionally whenever $\rho > 0$ (`det_rpow_add_smul_one_sub_ne_zero_of_le`). Continuous inputs $u \in C^0([0, T], \mathbb{R}^m)$ yield unique continuous solutions to the Volterra integral equation (`temperedVariationOfConstants_integralEq`, `eqOn_temperedVariationOfConstants_of_integralEq`), whereas classical Caputo tempered ODE solutions on $(0, T]$ are constructed under $u \in C^1([0, T], \mathbb{R}^m)$ without the redundant $\det \neq 0$ assumption (`isTemperedLinearSolution_temperedVariationOfConstants` in `SystemSolution.lean`).
 

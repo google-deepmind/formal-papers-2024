@@ -2,12 +2,12 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: K. Mahesh Krishna, "Nonlinear
-   Heisenberg-Robertson-Schrodinger Uncertainty Principle", arXiv:2403.17946,
-   https://arxiv.org/abs/2403.17946. Original paper copyright (c) 2026 the author(s), licensed
-   under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
-   (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
-   statements and proofs translated and formalized in Lean 4; no endorsement by the original
-   authors is implied. See README.md.
+   Heisenberg-Robertson-Schrodinger Uncertainty Principle", arXiv:2403.17946v3,
+   https://arxiv.org/abs/2403.17946v3. Original paper copyright (c) 2024–2026 the author(s),
+   licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
+   warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
+   mathematical statements and proofs translated and formalized in Lean 4; no endorsement by the
+   original authors is implied. See README.md.
 -/
 
 public import Mathlib.Analysis.Complex.Basic
@@ -21,7 +21,7 @@ public import PaperLib.Topology.MetricSpace.LipschitzSeminorm
 
 This module formalizes the pointed Lipschitz Banach space foundations and the primal and dual
 nonlinear uncertainty functionals from Section 2 of K. Mahesh Krishna, *Nonlinear
-Heisenberg-Robertson-Schrodinger Uncertainty Principle* (`arXiv:2403.17946`), in Lean with standard
+Heisenberg-Robertson-Schrodinger Uncertainty Principle* (`arXiv:2403.17946v3`), under standard Lean
 axioms.
 
 Given a pointed metric space $(M, o)$ and a normed additive commutative group $E$, we construct
@@ -72,19 +72,19 @@ $\nabla(f, A, x)$ (`dualUncertainty`), together with their global-domain counter
 
 ## Source correspondence
 
-* Section 2, lines 124–127 (`\cite{WEAVER}`, Banach space $\mathcal{X}^\#$ and norm
+* `HEISENBERG.tex`, Section 2, lines 125–128 (Weaver's Banach space $\mathcal{X}^\#$ and norm
   $\|f\|_{\mathrm{Lip}_0}$) — `PointedLipschitz`, `LipZeroDual`,
   `PointedLipschitz.instNormedAddCommGroup`, `PointedLipschitz.instNormedSpace`,
   `PointedLipschitz.instCompleteSpace`, `PointedLipschitz.norm_eq_sSup_norm_sub_div`,
   `ofContinuousLinearMap`, `dualToLipZero`.
-* Section 2, lines 128–133 (primal and dual uncertainties $\Delta(A, x, f)$ and
+* `HEISENBERG.tex`, Section 2, lines 129–134 (primal and dual uncertainties $\Delta(A, x, f)$ and
   $\nabla(f, A, x)$) — `primalUncertainty`, `dualDeviation`, `dualUncertainty`,
   `norm_dualDeviation_apply_le`, `globalPrimalUncertainty`, `globalDualUncertainty`,
   `primalUncertainty_univ_eq`, `dualUncertainty_univ_eq`.
 
 ## Formalization Notes
 
-None for the pointed Lipschitz space and uncertainty definitions in Section 2 (lines 124–133).
+None for the pointed Lipschitz space and uncertainty definitions in Section 2 (lines 125–134).
 -/
 
 @[expose] public section

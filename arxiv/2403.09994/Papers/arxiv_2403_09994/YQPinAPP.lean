@@ -18,7 +18,7 @@ import CslibFrontier.Computability.Machines.Turing.MultiTape.Complexity.PolyTime
 import CslibFrontier.Computability.Machines.Turing.MultiTape.Complexity.PolyTime.List
 import CslibFrontier.Computability.Machines.Turing.MultiTape.Complexity.PolyTime.Nat
 import CslibFrontier.Tactic.PolyTime
-import PaperLib.Computability.Quantum.MarriottWatrous
+import Papers.arxiv_2403_09994.Prerequisites.Computability.Quantum.MarriottWatrous
 import Mathlib.LinearAlgebra.Dimension.Finrank
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith

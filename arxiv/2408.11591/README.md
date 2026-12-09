@@ -18,7 +18,7 @@ products* (`arXiv:2408.11591v1`, dated `2024-08-21`), verified under standard Le
 
 ## Conditional Hypotheses
 
-- **Explicit open-question binder (not a kernel axiom):** `Combinatorics.SumSetProdTowerConjecture` (`PaperLib.Combinatorics.Ramsey.SumSetProduct`) — used solely as an explicit hypothesis in `Papers.arxiv_2408_11591.sumSetProdRamsey_iterExpTwo_bound_of_conjecture` and characterized in `sumSetProdTowerConjecture_iff_iterExpTwo` and `sumSetProdTowerConjecture_iff_iterPow_ge_two`. All main theorems are unconditional.
+- **Explicit open-question binder (not a kernel axiom):** `Combinatorics.SumSetProdTowerConjecture` (`Papers.arxiv_2408_11591.Prerequisites.Combinatorics.Ramsey.SumSetProduct`) — used solely as an explicit hypothesis in `Papers.arxiv_2408_11591.sumSetProdRamsey_iterExpTwo_bound_of_conjecture` and characterized in `sumSetProdTowerConjecture_iff_iterExpTwo` and `sumSetProdTowerConjecture_iff_iterPow_ge_two`. All main theorems are unconditional.
 
 ## Scope
 
@@ -46,7 +46,7 @@ Every compiled definition, lemma, theorem, and proof in `main.tex` is formalized
   `mulSchurNumber_sub_one_le_of_isSumEqProdUnrestrictedRamsey`).
 - **Sumset-product finiteness & open tower problem (`main.tex:121–125`)**: The finiteness of
   $B(r)$ (Beiglböck–Bergelson–Hindman–Strauss Theorem 3.7) is proved unconditionally under standard
-  Lean axioms in `PaperLib.Combinatorics.Ramsey.SumSetProduct`
+  Lean axioms in `Papers.arxiv_2408_11591.Prerequisites.Combinatorics.Ramsey.SumSetProduct`
   (`Combinatorics.exists_mono_sumSetProd_pnat`, `Combinatorics.exists_isSumSetProdRamsey`),
   establishing $H(r) \le B(r)$ (`sumEqProdRamsey_le_sumSetProdRamsey`) and $2^{2^r} < B(r)$ for
   $r \ge 2$ (`two_pow_two_pow_lt_sumSetProdRamsey`). The open question asking whether $B(r)$ admits
@@ -94,7 +94,7 @@ Four minor statement discrepancies in `main.tex` (`arXiv:2408.11591v1`) are reso
 - [Main.lean](Papers/arxiv_2408_11591/Main.lean) — main two-sided bounds, infinitary Bergelson–Hindman theorems on `ℕ+`
   and `ℕ` (including pairwise-distinct 4-element witnesses on `ℕ+`), comparison with $B(r)$ and
   fixed-height tower question equivalence, boundary edge cases, and non-vacuity checks.
-- [PaperLib/Combinatorics/Ramsey/SumSetProduct.lean](https://github.com/google-deepmind/formal-papers/blob/main/PaperLib/Combinatorics/Ramsey/SumSetProduct.lean)
+- [Papers/arxiv_2408_11591/Prerequisites/Combinatorics/Ramsey/SumSetProduct.lean](Papers/arxiv_2408_11591/Prerequisites/Combinatorics/Ramsey/SumSetProduct.lean)
   — reusable sumset-product Ramsey library module: configurations, ultrafilter/compactness proof
   of the Beiglböck–Bergelson–Hindman–Strauss finiteness theorem, small-color bounds, and
   `Combinatorics.SumSetProdTowerConjecture` with Kalmár elementary equivalence.

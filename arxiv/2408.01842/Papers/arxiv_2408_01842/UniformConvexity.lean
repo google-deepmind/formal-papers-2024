@@ -10,9 +10,12 @@ module
    authors is implied. See README.md.
 -/
 
-public import Papers.arxiv_2408_01842.Preliminaries
+public import PaperLib.Analysis.OrliczSobolev.Duality
+public import Mathlib.Analysis.Convex.Uniform
 public import Mathlib.Analysis.Convex.Integral
 public import Mathlib.Analysis.Normed.Lp.ProdLp
+
+import Papers.arxiv_2408_01842.Preliminaries
 
 /-!
 # Interval Measure and Uniform Convexity of Orlicz Spaces

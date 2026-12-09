@@ -35,7 +35,7 @@ The paper establishes a one-to-one correspondence between extended divergence-me
 
 ## Formalization Notes
 
-During formalization of `arXiv:2410.09214v1`, several minor statement discrepancies and technical hypotheses were identified (including interior vs. exterior normal sign conventions in explicit examples, countable-exhaustion / non-critical-level / endpoint-exclusion hypotheses, the exterior-complement collar inequality in Lemma 7.4, Euclidean vs. $\ell^\infty$ parallel-set cube coverings, ambient vs. interior open localization sets for extended Cauchy fluxes on $\overline{\mathcal{O}}_\mu$, the $n \ge 1$ (`[NeZero n]`) dimension hypothesis in Theorem 11.1, $\widetilde{\mu}$-null boundary excision in Fuglede's open-set measure extension, and space-time sign conventions for Cauchy entropy fluxes). Each item below documents the adjustment alongside its repaired Lean statement and, where applicable, a compiling counterexample theorem proved under standard Lean axioms.
+During formalization of `arXiv:2410.09214v1`, several minor statement discrepancies and technical hypotheses were identified (including interior vs. exterior normal sign conventions in explicit examples, countable-exhaustion / non-critical-level / endpoint-exclusion hypotheses, the exterior-complement collar inequality in Lemma 7.4, Euclidean vs. $\ell^\infty$ parallel-set cube coverings, ambient vs. interior open localization sets for extended Cauchy fluxes on $\overline{\mathcal{O}}_\mu$, $\widetilde{\mu}$-null boundary excision in Fuglede's open-set measure extension, and space-time sign conventions for Cauchy entropy fluxes). Each item below documents the adjustment alongside its repaired Lean statement and, where applicable, a compiling counterexample theorem proved under standard Lean axioms.
 
 ---
 
@@ -143,17 +143,7 @@ During formalization of `arXiv:2410.09214v1`, several minor statement discrepanc
 
 ---
 
-### 11. Theorem 11.1 (Section 11): Positive Dimension $n \ge 1$ for $-\mathrm{div}\,\mathbf{F} = \sigma$
-
-- **Source statement**: Theorem 11.1 states that for any finite signed Radon measure $\sigma$ in a bounded open set $\Omega \subset \mathbb{R}^n$, there exists $\mathbf{F} = (F_1, \dots, F_n) \in \mathcal{M}(\Omega; \mathbb{R}^n)$ satisfying $-\mathrm{div}\,\mathbf{F} = \sigma$ in $\mathcal{D}'(\Omega)$.
-- **Formalization note**: Writing $\mathbf{F} = (F_1, \dots, F_n)$ implicitly assumes $n \ge 1$. In dimension $n = 0$ ($\mathbb{R}^0 = \{0\}$), the only vector-valued measure is $\mathbf{F} = 0$, whose distributional divergence vanishes, whereas $\Omega = \mathbb{R}^0$ is bounded and open and supports $\sigma = \delta_0 \neq 0$. The formalization makes this implicit assumption explicit via `[NeZero n]`.
-- **Counterexample & theorem**:
-  - Sharpness witness (`n = 0`): `Papers.arxiv_2410_09214.not_exists_neg_divMeasure_eq_dirac_fin_zero` (`GlobalExistence.lean`).
-  - Theorem 11.1 (`n ≥ 1`): `Papers.arxiv_2410_09214.exists_isExtendedDivMeasure_neg_divMeasure_eq` and `Papers.arxiv_2410_09214.exists_isExtendedDivMeasure_integral_gradient_eq` (`GlobalExistence.lean`).
-
----
-
-### 12. Section 12.1 Fuglede Open-Set Measure Extension (Eqs. 12.1–12.3): Boundary-Null Excision
+### 11. Section 12.1 Fuglede Open-Set Measure Extension (Eqs. 12.1–12.3): Boundary-Null Excision
 
 - **Source statement**: Section 12.1 states that an open-set production functional $\mathcal{P}$ satisfying finite disjoint open additivity (12.1) and $|\mathcal{P}(U)| \le \widetilde{\mu}(U)$ (12.2) for open $U \Subset \Omega$ extends uniquely to a Radon measure $\sigma \in \mathcal{M}(\Omega; \mathbb{R}^N)$ with $\mathcal{P}(U) = \sigma(U)$ (citing Fuglede 2005).
 - **Formalization note**: Disjoint open sets cannot separate two points inside a connected open set without leaving a boundary set inside $U$: on $\Omega = (0, 1)^2 \subset \mathbb{R}^2$ with $\widetilde{\mu} = \delta_{(1/3, 1/2)} + \delta_{(2/3, 1/2)}$, setting $\mathcal{P}(U) = 1$ when both points lie in the same connected component of $U$ (and $0$ otherwise) satisfies (12.1)–(12.2) yet admits no representing measure. Including $\widetilde{\mu}$-null boundary excision ($\mathcal{P}(U) = \mathcal{P}(U \setminus K)$ when $K \subset U$ is compact in $\Omega$ with $\widetilde{\mu}(K) = 0$, which holds automatically for every Radon measure and every Cauchy-flux balance functional) yields existence, uniqueness, and $\sigma \ll \widetilde{\mu}$.
@@ -163,7 +153,7 @@ During formalization of `arXiv:2410.09214v1`, several minor statement discrepanc
 
 ---
 
-### 13. Section 12.3 Definition 12.3, Equation (12.16), & Theorem 12.4: Cauchy Entropy Flux Sign and Space-Time Subset Sign
+### 12. Section 12.3 Definition 12.3, Equation (12.16), & Theorem 12.4: Cauchy Entropy Flux Sign and Space-Time Subset Sign
 
 - **Source statement**: In Definition 12.3, Equation (12.16) defines $\mathcal{F}_U^\eta(S) := -((\eta(\mathbf{u}), \mathbf{q}(\mathbf{u})) \cdot \nu)_{\partial U}(S)$, and Theorem 12.4 states both $\mathcal{F}_U^\eta(S) \ge 0$ for Borel $S \subseteq \partial U$ and $\mathcal{F}_U^\eta(\partial U) = \sigma_\eta(U) \ge 0$.
 - **Formalization note**:

@@ -20,7 +20,7 @@ None.
 
 ## Overview & Module Map
 
-This formalization covers all definitions, lemmas, theorems, and corollaries of `arXiv:2404.17740` under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), building on the ternary left Leibniz $3$-ring and $3$-algebra theory in `PaperLib.Algebra.NonAssociative.Leibniz.Ternary` and the Filippov $3$-Lie algebra library in `PaperLib.Algebra.NambuPoisson.Lie3`:
+This formalization covers all definitions, lemmas, theorems, and corollaries of `arXiv:2404.17740` under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), building on the ternary left Leibniz $3$-ring and $3$-algebra theory in `Papers.arxiv_2404_17740.Prerequisites.Algebra.NonAssociative.Leibniz.Ternary` and the Filippov $3$-Lie algebra library in `PaperLib.Algebra.NambuPoisson.Lie3`:
 
 - `Papers/arxiv_2404_17740.lean`: Root entry module re-exporting the formalization.
 - `Papers/arxiv_2404_17740/CentersAndAnnihilators.lean`: Section 2 (*Preliminary results*) — bracket subspaces $[A, B, C]$, subalgebras and one-/three-sided ideals, left/middle/right/two-sided annihilators $\mathrm{Ann}_H^l(M)$, $\mathrm{Ann}_H^m(M)$, $\mathrm{Ann}_H^r(M)$, $\mathrm{Ann}_H(M)$, Lemma 2.1 (`lemma_2_1`), left/middle/right/$lm$-/two-sided centers $\zeta^l(L)$, $\zeta^m(L)$, $\zeta^r(L)$, $\zeta^{lm}(L)$, $\zeta(L)$, Lemma 2.2 (`lemma_2_2`), a $2$-dimensional counterexample showing $\zeta^r(L)$ is not in general an ideal (`rightCenter_not_ideal_counterexample`), and inner left multiplication derivations $l_{a,b}(x) = [a, b, x]$ (`innerLeftMul_isDerivation`).

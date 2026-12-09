@@ -120,10 +120,10 @@ Reusable paper-independent background required by the paper is proved under stan
 `PaperLib.Logic.Intuitionistic`:
 - `PaperLib.Logic.Intuitionistic.G4ip`: Dyckhoff's contraction-free sequent calculus `G4ip` and
   its equivalence with `IntProvable`.
-- `PaperLib.Logic.Intuitionistic.UniformInterpolation`: Pitts's uniform post-interpolation
+- `Papers.arxiv_2403_19525.Prerequisites.Logic.Intuitionistic.UniformInterpolation`: Pitts's uniform post-interpolation
   theorem for intuitionistic propositional logic (`IntFormula.intUniformPostInterpolant`) and
   classical uniform post-interpolation (`IntFormula.classicUniformPostInterpolant`).
-- `PaperLib.Logic.Intuitionistic.BoundedBisimulation`: finite rooted Kripke posets
+- `Papers.arxiv_2403_19525.Prerequisites.Logic.Intuitionistic.BoundedBisimulation`: finite rooted Kripke posets
   (`IntFormula.RootedKripkePoset`), Aczel cone sums, variants, finite Kripke completeness,
   Ghilardi's depth-bounded bisimulations and sub-bisimulations, finite depth-bounded formula
   representatives, and the characterization of $\leq_n$-downward-closed model classes.
@@ -142,3 +142,7 @@ implication depth $1$) and internal proof-level notes, see `## Formalization Not
 | `Unification.lean` | Sec. 5 (Definition 2, Lemmas 8–10, Corollary 3) | `IsParEquiv`, `IsClassBExtendable`, `IsClassGammaExtendable`, `IsClassExtendable`, `kripkeSubstImageValid`, `valid_of_boundedSubBisim_of_impDepth_le`, `isClassBExtendable_downwardClosure`, `isClassGammaExtendable_downwardClosure`, `exists_impDepth_le_and_mod_eq_iff_par`, `exists_impDepth_zero_and_mod_eq_iff_par` |
 | `Admissibility.lean` | Sec. 6 (Lemmas 11–12, Corollary 4) | `AdmissibleSet`, `Admissible`, `AdmissibleSetE`, `AdmissibleE`, `admissibleE_iff_admissible_imp`, `GammaAdmissibleSet`, `GammaAdmissible`, `Preserves`, `projSet`, `GammaAdmissible.anti`, `Preserves.anti`, `preserves_projSet_of_gammaAdmissible`, `IsParSubst`, `IsClosedUnderParSubst`, `tfae_gammaAdmissible_of_isClosedUnderParSubst`, `tfae_univAdmissible` |
 | `ProjectiveApproximation.lean` | Sec. 2, 5, 6 (Theorems 5–6, Question 3 & Footnote 6) | `isParProjective_ipc_iff_isProjective_biimp_upwardApproxPar`, `isParProjective_cpc_iff_isProjective_biimp_upwardApproxParCPC`, `isClassBExtendable_modelClass_iff_isBExtendable`, `not_exists_impDepth_zero_and_mod_eq_univ_fin1`, `exists_finset_gammaProjective_approx`, `hasFinitaryUnification_ipcExt`, `hasFinitaryUnification_ipc`, `hasFinitaryUnification_and_not_unitary_ipcExt_witness`, `IsWeaklyExtendable`, `IsPrimeFormula`, `IsBExtendable.isPrimeFormula`, `isPrimeFormula_neg_imp_or`, `not_isBExtendable_top_neg_imp_or` |
+
+## Related formalizations
+
+- **rocq-pil (Coq/Rocq formalization of Pitts's uniform interpolation theorem by Férée and van Gool, CPP 2023)** ([https://github.com/hferee/rocq-pil](https://github.com/hferee/rocq-pil)) — Prior Coq/Rocq mechanization of Dyckhoff's G4ip calculus and Pitts's uniform interpolation theorem for intuitionistic propositional logic (Férée and van Gool, CPP 2023, DOI 10.1145/3573105.3575668).

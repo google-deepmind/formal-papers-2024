@@ -102,3 +102,7 @@ Section 4.1.
 | Section 2.3 (Spec 5, Theorem 2.4 part 1, fields & $\mathbb{Z}$) & Section 3 (Specs 6–7) | `Papers/arxiv_2404_14920/EuclideanRings.lean` | `IsEuclideanPair`, `IsEuclideanRing`, `IsEuclideanDomain`, principal ideals & identity, `IsEuclideanFPhi`, `IsRingGcd`, `euclideanGcdAlgorithm`, `euclid_theorem`, `euclidean_gcd_alg_correctness` |
 | Section 2.3 (Theorem 2.4 part 2) & Section 3 (Specs 8–9) | `Papers/arxiv_2404_14920/EuclideanExamples.lean` | Euclidean domain $\implies$ UFD, `(phiZ, fPhiZ)` on $\mathbb{Z}$, `divRemAppx`, `ziSubring` & `GaussianInt`, `(phiZi, fPhiZi)` on $\mathbb{Z}[i] \subseteq \mathbb{C}$, concrete evaluations |
 | Umbrella export | `Papers/arxiv_2404_14920.lean` | Public re-export of all modules |
+
+## Related formalizations
+
+- **Companion Isabelle/AFP/PVS formalization (Thaynara Arielly de Lima, Andréia Borges Avelar, André Luiz Galdino et al.)** ([https://www.isa-afp.org/entries/Quaternions.html](https://www.isa-afp.org/entries/Quaternions.html)) — Original Isabelle/AFP/PVS formalization referenced in arXiv:2404.14920; this Lean 4 package is an independent AI-generated formalization from the paper.

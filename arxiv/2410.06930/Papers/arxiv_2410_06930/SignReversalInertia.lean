@@ -12,7 +12,7 @@ module
    in Lean 4; no endorsement by the original author is implied.
    See README.md. -/
 
-public import PaperLib.Analysis.Spectral.SpectralFlow.SpectralFlowHomotopy
+public import Papers.arxiv_2410_06930.Prerequisites.Analysis.Spectral.SpectralFlow.SpectralFlowHomotopy
 
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Instances
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Unital

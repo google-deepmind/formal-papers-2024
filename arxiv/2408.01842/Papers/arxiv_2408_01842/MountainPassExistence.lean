@@ -252,15 +252,18 @@ theorem integral_potentialOfRHS_smul_ge {α T : ℝ} (hα0 : 0 < α) (hα1 : α 
     (v : CaputoOrliczZeroSpace α T (hα0 := hα0) (hα1 := hα1) hT G) :
     rhsSphereInf a T * |ξ| ^ μ *
         (∫ t in Ioc 0 T,
-          |caputoZeroContRep hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg v
-            (projIcc 0 T hT.le t)| ^ μ) -
+          |caputoZeroContRep hα0 hα1 hT G
+            (hasScalingBounds_nFunction hϕ hG_eq hsim (by linarith) hgMinMax)
+            hgMin1 hgMinMax hαg v (projIcc 0 T hT.le t)| ^ μ) -
       T * rhsSphereInf a T ≤
     ∫ t in Ioc 0 T,
       potentialOfRHS a t
-        (ξ * caputoZeroContRep hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg v
-          (projIcc 0 T hT.le t)) := by
+        (ξ * caputoZeroContRep hα0 hα1 hT G
+          (hasScalingBounds_nFunction hϕ hG_eq hsim (by linarith) hgMinMax)
+          hgMin1 hgMinMax hαg v (projIcc 0 T hT.le t)) := by
   have har0 : 0 < μ := by rw [hasAmbrosettiRabinowitzRHS_def] at har; exact har.1
-  let repV := caputoZeroContRep hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg v
+  have hsc := hasScalingBounds_nFunction hϕ hG_eq hsim (by linarith) hgMinMax
+  let repV := caputoZeroContRep hα0 hα1 hT G hsc hgMin1 hgMinMax hαg v
   have hcont_rep : Continuous (fun t : ℝ ↦ repV (projIcc 0 T hT.le t)) :=
     repV.continuous.comp continuous_projIcc
   have hint_lhs : IntegrableOn
@@ -358,9 +361,10 @@ theorem exists_nontrivial_weakSolution {α T : ℝ} (hα0 : 0 < α) (hα1 : α <
       0 < energyFunctional hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg a v ∧
       IsWeakSolution hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg a v := by
   subst hG_eq
+  have hsc := hasScalingBounds_nFunction hϕ rfl hsim (by linarith) hgMinMax
   let J :=
     energyFunctional hα0 hα1 hT (nFunctionOfDensity ϕ) hϕ rfl hsim hgMin1 hgMinMax hαg a
-  let rep := caputoZeroContRep hα0 hα1 hT (nFunctionOfDensity ϕ) hϕ rfl hsim hgMin1 hgMinMax hαg
+  let rep := caputoZeroContRep hα0 hα1 hT (nFunctionOfDensity ϕ) hsc hgMin1 hgMinMax hαg
   have hC1 : ContDiff ℝ 1 J :=
     contDiff_one_energyFunctional hα0 hα1 hT (nFunctionOfDensity ϕ) hϕ rfl hsim hgMin1 hgMinMax
       hαg ha
@@ -375,15 +379,18 @@ theorem exists_nontrivial_weakSolution {α T : ℝ} (hα0 : 0 < α) (hα1 : α <
       (nFunctionOfDensity ϕ)).isClosed_topologicalClosure.completeSpace_coe
   obtain ⟨hgMin_eff, hsim_eff⟩ := hasSimonenkoBounds_min_delta2 hϕ rfl hsim hΔ2_k
   let gEff : ℝ := min gMax k
+  have hsc_eff := hasScalingBounds_nFunction hϕ rfl hsim_eff (by linarith) hgMin_eff
   have hgEff_pos : 0 < gEff := lt_trans (by linarith) (hgMin1.trans_le hgMin_eff)
   have hgEff_lt_μ : gEff < μ := (min_le_right gMax k).trans_lt hμ_gt_k
   have hμ_pos : 0 < μ := lt_trans hgEff_pos hgEff_lt_μ
   have hμ_sub_pos : 0 < μ - gEff := sub_pos.2 hgEff_lt_μ
   let C_eq : ℝ := Real.sqrt ((T ^ α / Real.Gamma (α + 1)) ^ 2 + 1)
   have hC_eq_pos : 0 < C_eq := Real.sqrt_pos.2 (by positivity)
-  let M_inf : ℝ := max 1 (supBoundConst α T ϕ gMin * T ^ (α - 1 / gMin))
+  let M_inf : ℝ := max 1 (supBoundConst α T (nFunctionOfDensity ϕ) gMin * T ^ (α - 1 / gMin))
   have hM_inf_pos : 0 < M_inf := lt_of_lt_of_le zero_lt_one (le_max_left _ _)
-  have hM_inf_ge : supBoundConst α T ϕ gMin * T ^ (α - 1 / gMin) ≤ M_inf := le_max_right _ _
+  have hM_inf_ge :
+      supBoundConst α T (nFunctionOfDensity ϕ) gMin * T ^ (α - 1 / gMin) ≤ M_inf :=
+    le_max_right _ _
   obtain ⟨M_A_raw, hM_A_raw⟩ :=
     (isCompact_Icc.prod isCompact_Icc).exists_bound_of_continuousOn
       (s := Icc (0 : ℝ) T ×ˢ Icc (-1 : ℝ) 1)
@@ -420,10 +427,9 @@ theorem exists_nontrivial_weakSolution {α T : ℝ} (hα0 : 0 < α) (hα1 : α <
     have hsemi_ge : ρ / C_eq ≤ caputoSemiNorm v.1 := by
       have h1 : ρ ≤ C_eq * caputoSemiNorm v.1 := hv ▸ heq_norm.2.1
       exact (div_le_iff₀' hC_eq_pos).2 h1
-    have hsemi_pos : 0 < caputoSemiNorm v.1 := (div_pos hρ_pos hC_eq_pos).trans_le hsemi_ge
     have hmod_ge : c₁ * ρ ^ gEff ≤ caputoZeroModular v.1 := by
-      have hlo := (caputoZeroModular_bounds_of_lt_one hϕ hgMin1 hgMin_eff hsim_eff v.1
-        hsemi_pos hsemi_lt1).1
+      have hlo := (caputoZeroModular_bounds_of_lt_one hgMin1 hgMin_eff hsc_eff v.1
+        hsemi_lt1).1
       have hpow : (ρ / C_eq) ^ gEff ≤ (caputoSemiNorm v.1) ^ gEff :=
         Real.rpow_le_rpow (div_pos hρ_pos hC_eq_pos).le hsemi_ge hgEff_pos.le
       have hsplit : (ρ / C_eq) ^ gEff = c₁ * ρ ^ gEff := by
@@ -433,7 +439,7 @@ theorem exists_nontrivial_weakSolution {α T : ℝ} (hα0 : 0 < α) (hα1 : α <
     have hrep_le : ∀ t : ℝ, |rep v (projIcc 0 T hT.le t)| ≤ M_inf * ρ := fun t ↦ by
       have h1 : |rep v (projIcc 0 T hT.le t)| ≤ ‖rep v‖ := by
         simpa [Real.norm_eq_abs] using ContinuousMap.norm_coe_le_norm (rep v) (projIcc 0 T hT.le t)
-      have h2 := (norm_caputoZeroContRep_le hα0 hα1 hT (nFunctionOfDensity ϕ) hϕ rfl hsim
+      have h2 := (norm_caputoZeroContRep_le hα0 hα1 hT (nFunctionOfDensity ϕ) hsc
         hgMin1 hgMinMax hαg v).trans
         (mul_le_mul_of_nonneg_right hM_inf_ge (caputoSemiNorm_nonneg v.1))
       exact h1.trans (h2.trans (mul_le_mul_of_nonneg_left hsemi_le hM_inf_pos.le))
@@ -486,7 +492,7 @@ theorem exists_nontrivial_weakSolution {α T : ℝ} (hα0 : 0 < α) (hα1 : α <
     calc β = c₁ * ρ ^ gEff - (c₁ / 2) * ρ ^ gEff := by dsimp only [β]; ring
       _ ≤ caputoZeroModular v.1 -
           ∫ t in Ioc 0 T, potentialOfRHS a t (caputoZeroContRep hα0 hα1 hT
-            (nFunctionOfDensity ϕ) hϕ rfl hsim hgMin1 hgMinMax hαg v (projIcc 0 T hT.le t)) :=
+            (nFunctionOfDensity ϕ) hsc hgMin1 hgMinMax hαg v (projIcc 0 T hT.le t)) :=
         sub_le_sub hmod_ge (hint_le.trans hc₂_le)
   have : Nontrivial (CaputoOrliczZeroSpace α T (hα0 := hα0) (hα1 := hα1) hT
       (nFunctionOfDensity ϕ)) :=
@@ -496,7 +502,7 @@ theorem exists_nontrivial_weakSolution {α T : ℝ} (hα0 : 0 < α) (hα1 : α <
   have hrep0 : rep v₀ ≠ 0 := by
     intro h0
     have hval0 : (CaputoOrliczSpace.val v₀.1 : ℝ → ℝ) =ᵐ[intervalMeasure T] 0 := by
-      filter_upwards [caputoZeroContRep_ae_eq hα0 hα1 hT (nFunctionOfDensity ϕ) hϕ rfl hsim
+      filter_upwards [caputoZeroContRep_ae_eq hα0 hα1 hT (nFunctionOfDensity ϕ) hsc
         hgMin1 hgMinMax hαg v₀] with x ⟨hx, hval⟩
       rw [hval]; change (rep v₀) ⟨x, hx⟩ = 0; simp [h0]
     have hv_val0 : CaputoOrliczSpace.val v₀.1 = 0 :=
@@ -573,7 +579,7 @@ theorem exists_nontrivial_weakSolution {α T : ℝ} (hα0 : 0 < α) (hα1 : α <
       _ = (c₄ / 2) * ξ ^ μ := by rw [hpow_ξ]; ring
   have hmod_le : caputoZeroModular (ξ • v₀).1 ≤ c₃ * ξ ^ gEff := by
     have hup :=
-      (caputoZeroModular_bounds_of_one_lt hϕ hgMin1 hgMin_eff hsim_eff (ξ • v₀).1 hξ_semi).2
+      (caputoZeroModular_bounds_of_one_lt hgMin1 hgMin_eff hsc_eff (ξ • v₀).1 hξ_semi).2
     rw [Submodule.coe_smul, caputoSemiNorm_smul, abs_of_pos hξ_pos,
       Real.mul_rpow hξ_pos.le hs₀_pos.le, mul_comm (ξ ^ gEff)] at hup
     exact hup
@@ -789,14 +795,18 @@ theorem not_monotone_gap_ge_caputoSemiNorm :
       ¬ (∀ u v : CaputoOrliczZeroSpace α T (hα0 := hα0) (hα1 := hα1) hT G,
         caputoSemiNorm (u - v).1 -
           ∫ t in Ioc 0 T,
-            (a t (caputoZeroContRep hα0 hα1 hT G hϕ rfl hsim hgMin1 hgMinMax hαg u
-                (projIcc 0 T hT.le t)) -
-              a t (caputoZeroContRep hα0 hα1 hT G hϕ rfl hsim hgMin1 hgMinMax hαg v
-                (projIcc 0 T hT.le t))) *
-              (caputoZeroContRep hα0 hα1 hT G hϕ rfl hsim hgMin1 hgMinMax hαg u
-                  (projIcc 0 T hT.le t) -
-                caputoZeroContRep hα0 hα1 hT G hϕ rfl hsim hgMin1 hgMinMax hαg v
-                  (projIcc 0 T hT.le t)) ≤
+            (a t (caputoZeroContRep hα0 hα1 hT G
+                (hasScalingBounds_nFunction hϕ rfl hsim (zero_lt_one.trans hgMin1) hgMinMax)
+                hgMin1 hgMinMax hαg u (projIcc 0 T hT.le t)) -
+              a t (caputoZeroContRep hα0 hα1 hT G
+                (hasScalingBounds_nFunction hϕ rfl hsim (zero_lt_one.trans hgMin1) hgMinMax)
+                hgMin1 hgMinMax hαg v (projIcc 0 T hT.le t))) *
+              (caputoZeroContRep hα0 hα1 hT G
+                  (hasScalingBounds_nFunction hϕ rfl hsim (zero_lt_one.trans hgMin1) hgMinMax)
+                  hgMin1 hgMinMax hαg u (projIcc 0 T hT.le t) -
+                caputoZeroContRep hα0 hα1 hT G
+                  (hasScalingBounds_nFunction hϕ rfl hsim (zero_lt_one.trans hgMin1) hgMinMax)
+                  hgMin1 hgMinMax hαg v (projIcc 0 T hT.le t)) ≤
         fderiv ℝ (energyFunctional hα0 hα1 hT G hϕ rfl hsim hgMin1 hgMinMax hαg a) u (u - v) -
         fderiv ℝ (energyFunctional hα0 hα1 hT G hϕ rfl hsim hgMin1 hgMinMax hαg a) v (u - v))) := by
   have hϕ := witness_isNFunctionDensity
@@ -811,14 +821,16 @@ theorem not_monotone_gap_ge_caputoSemiNorm :
   have hα0 : (0 : ℝ) < 3 / 4 := by norm_num
   have hα1 : (3 / 4 : ℝ) < 1 := by norm_num
   have hT : (0 : ℝ) < 1 := by norm_num
+  have hsc :=
+    hasScalingBounds_nFunction hϕ rfl witness_hasSimonenkoBounds (by norm_num) (by norm_num)
   obtain ⟨w, hw_norm⟩ := exists_witness_unit_caputoZeroSpace hα0 hα1 hT hG
   let u := ((1 : ℝ) / 4) • w
   have hu_semi : caputoSemiNorm u.1 = 1 / 4 := by
     dsimp only [u]
     rw [Submodule.coe_smul, caputoSemiNorm_smul, abs_of_pos (by norm_num), hw_norm, mul_one]
   have hmod_le : caputoZeroModular u.1 ≤ 1 / 64 := by
-    have hup := (caputoZeroModular_bounds_of_lt_one hϕ (by norm_num : (1 : ℝ) < 3) (by norm_num)
-      witness_hasSimonenkoBounds u.1 (by linarith) (by linarith)).2
+    have hup := (caputoZeroModular_bounds_of_lt_one (by norm_num : (1 : ℝ) < 3) (by norm_num)
+      hsc u.1 (by linarith)).2
     rw [hu_semi] at hup
     linarith [show ((1 : ℝ) / 4) ^ (3 : ℝ) = 1 / 64 by norm_num]
   have hΔ2 : SatisfiesDelta2 (toYoungFunction (nFunctionOfDensity (fun s : ℝ ↦ s + s ^ 2))) := by
@@ -856,8 +868,8 @@ theorem not_monotone_gap_ge_caputoSemiNorm :
       linarith [pow_nonneg (abs_nonneg t) 3]
     rw [caputoZeroModular_def, ← integral_const_mul]
     exact setIntegral_mono_on h_int_lhs h_int_rhs measurableSet_Ioc fun t _ ↦ hpt _
-  let rep := caputoZeroContRep hα0 hα1 hT (nFunctionOfDensity (fun s : ℝ ↦ s + s ^ 2)) hϕ rfl
-    witness_hasSimonenkoBounds (by norm_num) (by norm_num) (by norm_num)
+  let rep := caputoZeroContRep hα0 hα1 hT (nFunctionOfDensity (fun s : ℝ ↦ s + s ^ 2)) hsc
+    (by norm_num) (by norm_num) (by norm_num)
   let J := energyFunctional hα0 hα1 hT (nFunctionOfDensity (fun s : ℝ ↦ s + s ^ 2)) hϕ rfl
     witness_hasSimonenkoBounds (by norm_num) (by norm_num) (by norm_num) (fun (_ x : ℝ) ↦ x ^ 17)
   have hrep_zero : ∀ t : ℝ, rep 0 (projIcc 0 1 hT.le t) = 0 := fun t ↦ by
@@ -931,14 +943,16 @@ theorem not_energyFunctional_smul_linear_bound :
             ξ * (caputoSemiNorm v.1) ^ 3 -
               ∫ t in Ioc 0 T,
                 potentialOfRHS a t
-                  (ξ * caputoZeroContRep hα0 hα1 hT G hϕ rfl hsim hgMin1 hgMinMax hαg v
-                    (projIcc 0 T hT.le t)) ∨
+                  (ξ * caputoZeroContRep hα0 hα1 hT G
+                    (hasScalingBounds_nFunction hϕ rfl hsim (zero_lt_one.trans hgMin1) hgMinMax)
+                    hgMin1 hgMinMax hαg v (projIcc 0 T hT.le t)) ∨
           energyFunctional hα0 hα1 hT G hϕ rfl hsim hgMin1 hgMinMax hαg a (ξ • v) ≤
             ξ * (caputoSemiNorm v.1) ^ 4 -
               ∫ t in Ioc 0 T,
                 potentialOfRHS a t
-                  (ξ * caputoZeroContRep hα0 hα1 hT G hϕ rfl hsim hgMin1 hgMinMax hαg v
-                    (projIcc 0 T hT.le t)))) ∧
+                  (ξ * caputoZeroContRep hα0 hα1 hT G
+                    (hasScalingBounds_nFunction hϕ rfl hsim (zero_lt_one.trans hgMin1) hgMinMax)
+                    hgMin1 hgMinMax hαg v (projIcc 0 T hT.le t)))) ∧
       ConvexOn ℝ (Ici 0) (fun s : ℝ ↦ G (Real.sqrt s)) ∧
       (∀ s : ℝ, 0 ≤ s → G (2 * s) ≤ 16 * G s) ∧
       Continuous (Function.uncurry a) ∧ HasAmbrosettiRabinowitzRHS a T 18 ∧
@@ -952,6 +966,8 @@ theorem not_energyFunctional_smul_linear_bound :
   have hα0 : (0 : ℝ) < 3 / 4 := by norm_num
   have hα1 : (3 / 4 : ℝ) < 1 := by norm_num
   have hT : (0 : ℝ) < 1 := by norm_num
+  have hsc := hasScalingBounds_nFunction witness_isNFunctionDensity rfl witness_hasSimonenkoBounds
+    (by norm_num) (by norm_num)
   obtain ⟨w, hw_norm⟩ := exists_witness_unit_caputoZeroSpace hα0 hα1 hT
     ⟨witness_isNFunctionDensity.isNFunction⟩
   let v := (2 : ℝ) • w
@@ -961,8 +977,8 @@ theorem not_energyFunctional_smul_linear_bound :
   have h2v_semi : caputoSemiNorm ((2 : ℝ) • v).1 = 4 := by
     rw [Submodule.coe_smul, caputoSemiNorm_smul, abs_of_pos zero_lt_two, hv_semi]; norm_num
   have hmod_ge : 64 ≤ caputoZeroModular ((2 : ℝ) • v).1 := by
-    have hlo := (caputoZeroModular_bounds_of_one_lt witness_isNFunctionDensity
-      (by norm_num : (1 : ℝ) < 3) (by norm_num) witness_hasSimonenkoBounds ((2 : ℝ) • v).1
+    have hlo := (caputoZeroModular_bounds_of_one_lt
+      (by norm_num : (1 : ℝ) < 3) (by norm_num) hsc ((2 : ℝ) • v).1
       (by rw [h2v_semi]; norm_num)).1
     rw [h2v_semi] at hlo
     linarith [show (4 : ℝ) ^ (3 : ℝ) = 64 by norm_num]
@@ -970,11 +986,9 @@ theorem not_energyFunctional_smul_linear_bound :
   rw [energyFunctional_def] at hspec
   have hrep_smul : ∀ t : ℝ,
       caputoZeroContRep hα0 hα1 hT (nFunctionOfDensity (fun s : ℝ ↦ s + s ^ 2))
-        witness_isNFunctionDensity rfl witness_hasSimonenkoBounds (by norm_num) (by norm_num)
-        (by norm_num) ((2 : ℝ) • v) (projIcc 0 1 hT.le t) =
+        hsc (by norm_num) (by norm_num) (by norm_num) ((2 : ℝ) • v) (projIcc 0 1 hT.le t) =
       2 * caputoZeroContRep hα0 hα1 hT (nFunctionOfDensity (fun s : ℝ ↦ s + s ^ 2))
-        witness_isNFunctionDensity rfl witness_hasSimonenkoBounds (by norm_num) (by norm_num)
-        (by norm_num) v (projIcc 0 1 hT.le t) := fun t ↦ by
+        hsc (by norm_num) (by norm_num) (by norm_num) v (projIcc 0 1 hT.le t) := fun t ↦ by
     rw [← caputoZeroToContinuous_apply, map_smul, caputoZeroToContinuous_apply,
       ContinuousMap.smul_apply, smul_eq_mul]
   simp_rw [hrep_smul] at hspec

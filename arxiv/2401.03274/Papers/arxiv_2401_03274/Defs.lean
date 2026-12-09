@@ -13,8 +13,8 @@ module
 
 public import PaperLib.Logic.MatrixLogic.Consequence
 public import PaperLib.Logic.MatrixLogic.Calculi
-public import PaperLib.Logic.MatrixLogic.Monadic
-public import PaperLib.Logic.MatrixLogic.Labelled3
+public import Papers.arxiv_2401_03274.Prerequisites.Logic.MatrixLogic.Monadic
+public import Papers.arxiv_2401_03274.Prerequisites.Logic.MatrixLogic.Labelled3
 
 /-!
 # Preliminaries, Truth Tables, and Canonical Three-Valued Logical Matrices

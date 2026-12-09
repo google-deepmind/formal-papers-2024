@@ -9,7 +9,7 @@ module
    endorsement by the original authors is implied. See README.md.
 -/
 
-public import PaperLib.RepresentationTheory.NicholsAlgebra.SimpleChainOrder
+public import Papers.arxiv_2406_12867.Prerequisites.RepresentationTheory.NicholsAlgebra.SimpleChainOrder
 public import Papers.arxiv_2406_12867.Prelims
 
 import Mathlib.Tactic.Group

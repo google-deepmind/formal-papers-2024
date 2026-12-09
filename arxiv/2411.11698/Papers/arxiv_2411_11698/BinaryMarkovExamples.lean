@@ -19,7 +19,7 @@ import TauCeti.Probability.ProbabilityMassFunction.Finite
 /-!
 # Section IV Binary Symmetric Markov Source Examples
 
-Formalization of the Hamming distortion, Table 1 binary belief matrices, uniform $N$-level
+Formalization of the Hamming distortion, Table I binary belief matrices, uniform $N$-level
 quantized belief grids, time-varying and time-invariant binary symmetric Markov source models
 (Examples 1 and 2), stationary symmetric fixed-point verification, and symmetry preservation from
 Section IV of `arXiv:2411.11698v1`, proved under standard Lean axioms.
@@ -29,7 +29,7 @@ Section IV of `arXiv:2411.11698v1`, proved under standard Lean axioms.
 - `Papers.arxiv_2411_11698.binaryHammingDistortionFamily`,
   `Papers.arxiv_2411_11698.binaryBeliefMatrix`,
   `Papers.arxiv_2411_11698.uniformBinaryBeliefGrid`,
-  `uniformBinaryBeliefMatrices`: Hamming distortion, Table 1 belief matrix, and
+  `uniformBinaryBeliefMatrices`: Hamming distortion, Table I belief matrix, and
   $N^2$-element quantization grid.
 - `Papers.arxiv_2411_11698.timeVaryingBSMS`,
   `Papers.arxiv_2411_11698.timeVaryingBSMS_marginalPMF_eq_uniform`,
@@ -54,7 +54,7 @@ In `main.tex` (`arXiv:2411.11698v1`):
 
 ## Formalization notes
 
-Wall-clock timing benchmarks (Table II) and floating-point trajectory plots (Figs. 2–3) are
+Wall-clock timing benchmarks (Table III) and floating-point trajectory plots (Figs. 2–3) are
 empirical runtime illustrations of Algorithms 1–2; this module formalizes the mathematical
 models, quantization grids, symmetry preservation, and stationary fixed-point theorem.
 -/

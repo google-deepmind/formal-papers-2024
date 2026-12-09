@@ -45,3 +45,7 @@ Every definition, proposition, lemma, theorem, and corollary in `arXiv:2404.1491
 | Umbrella export | `Papers/arxiv_2404_14919.lean` | Re-exports all four modules |
 
 Statement notes on typographical discrepancies in §2.3 are recorded in `## Formalization Notes`.
+
+## Related formalizations
+
+- **Original Isabelle/AFP formalization (Laura P. Gamboa Guzman, Kristin Y. Rozier)** — Original Isabelle/AFP formalization described in arXiv:2404.14919; this Lean 4 package is an independent AI-generated formalization from the paper.

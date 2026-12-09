@@ -10,6 +10,7 @@ module
    authors is implied. See README.md.
 -/
 
+public import Papers.arxiv_2408_01842.Preliminaries
 public import Papers.arxiv_2408_01842.UniformConvexity
 public import PaperLib.Analysis.OrliczSobolev.WeakGradient
 public import Mathlib.MeasureTheory.Integral.Prod
@@ -17,26 +18,25 @@ public import Mathlib.MeasureTheory.Integral.Prod
 /-!
 # Boundedness of the Riemann–Liouville Fractional Integral in Orlicz Spaces
 
-This module formalizes Proposition 3.2 (`\label{P33}`) of Kasmi, Azroul, and Shimi
-(`arXiv:2408.01842v1`):
+This module formalizes Proposition 3.2 of Kasmi, Azroul, and Shimi (`arXiv:2408.01842v1`):
 the left-sided Riemann–Liouville fractional integral $\mathbf{I}_{0^+}^\alpha$ maps
 `OrliczSpace ℝ G (intervalMeasure T)` continuously into itself with sharp operator norm bound
 `T ^ α / Real.Gamma (α + 1)`.
 
 ## Main declarations
-- `Papers.«arxiv-2408.01842».memOrlicz_rlIntegralLeft`: `MemOrlicz` membership and sharp Luxemburg
+- `Papers.arxiv_2408_01842.memOrlicz_rlIntegralLeft`: `MemOrlicz` membership and sharp Luxemburg
   norm bound for `rlIntegralLeft α 0 w`.
-- `Papers.«arxiv-2408.01842».ae_riemannLiouvilleIntegrable`: almost-everywhere integrability of the
+- `Papers.arxiv_2408_01842.ae_riemannLiouvilleIntegrable`: almost-everywhere integrability of the
   Riemann–Liouville kernel against `w ∈ OrliczSpace ℝ G (intervalMeasure T)`.
-- `Papers.«arxiv-2408.01842».rlIntegralLeftOrlicz`: continuous linear operator
+- `Papers.arxiv_2408_01842.rlIntegralLeftOrlicz`: continuous linear operator
   $\mathbf{I}_{0^+}^\alpha : L^G(\Lambda) \to L^G(\Lambda)$ with operator norm at most
-  `T ^ α / Real.Gamma (α + 1)` (Proposition 3.2, `\label{P33}`).
+  `T ^ α / Real.Gamma (α + 1)` (Proposition 3.2).
 
 ## Source correspondence
-- `main.tex` (`sec3`, lines 414–437): Proposition 3.2 (`\label{P33}`).
+- `main.tex` (`sec3`, lines 414–437): Proposition 3.2.
 
 ## Formalization notes
-- In `main.tex` lines 415–437 (Proposition 3.2, `\label{P33}`), the modular inequality
+- In `main.tex` lines 415–437 (Proposition 3.2), the modular inequality
   $\rho_G^0(\mathbf{I}_{0^+}^\alpha v) \le \frac{T^\alpha}{\Gamma(\alpha+1)} \rho_G^0(v)$ holds
   under $T^\alpha \le \Gamma(\alpha+1)$; we prove the unconditional sharp linear Luxemburg norm
   estimate `‖rlIntegralLeftOrlicz α T G w‖ ≤ (T ^ α / Real.Gamma (α + 1)) * ‖w‖` for all
@@ -209,7 +209,7 @@ private lemma ae_rlIntegrable_helper {α T : ℝ} (hα0 : 0 < α) (_hT : 0 < T)
     exact hzero
   exact ae_iff.2 hgoal_eq
 
-/-- **Proposition 3.2 (`\label{P33}`) of `main.tex` — unconditional sharp Luxemburg norm estimate**:
+/-- **Proposition 3.2 of `main.tex` — unconditional sharp Luxemburg norm estimate**:
 for `0 < α`, `0 < T`, and any $N$-function `G`, the left-sided Riemann–Liouville integral maps
 `OrliczSpace ℝ G (intervalMeasure T)` into itself with operator norm at most
 `T ^ α / Real.Gamma (α + 1)`. -/
@@ -617,7 +617,7 @@ private lemma ae_rlIntegrable_Ioc {α T : ℝ} (hα0 : 0 < α) (hT : 0 < T)
   exact congrArg ae (intervalMeasure_def T).symm
 
 /-- The left-sided Riemann–Liouville fractional integral as a continuous linear operator on
-`OrliczSpace ℝ G (intervalMeasure T)` (`main.tex` Proposition 3.2, `\label{P33}`). -/
+`OrliczSpace ℝ G (intervalMeasure T)` (`main.tex` Proposition 3.2). -/
 noncomputable def rlIntegralLeftOrlicz {α T : ℝ} (hα0 : 0 < α) (hT : 0 < T)
     (G : ℝ → ℝ) [hG : Fact (IsNFunction G)] :
     OrliczSpace ℝ G (intervalMeasure T) →L[ℝ] OrliczSpace ℝ G (intervalMeasure T) :=
@@ -712,7 +712,7 @@ theorem opNorm_rlIntegralLeftOrlicz_le {α T : ℝ} (hα0 : 0 < α) (hT : 0 < T)
   rw [rlIntegralLeftOrlicz_apply, OrliczSpace.norm_toOrliczSpace]
   exact (memOrlicz_rlIntegralLeft hα0 hT u).2
 
-/-- **Proposition 3.2 (`\label{P33}`) — sharp linear Luxemburg norm estimate**:
+/-- **Proposition 3.2 — sharp linear Luxemburg norm estimate**:
 `‖rlIntegralLeftOrlicz α T G w‖ ≤ (T ^ α / Real.Gamma (α + 1)) * ‖w‖`. -/
 theorem norm_rlIntegralLeftOrlicz_le {α T : ℝ} (hα0 : 0 < α) (hT : 0 < T)
     (G : ℝ → ℝ) [hG : Fact (IsNFunction G)] (w : OrliczSpace ℝ G (intervalMeasure T)) :

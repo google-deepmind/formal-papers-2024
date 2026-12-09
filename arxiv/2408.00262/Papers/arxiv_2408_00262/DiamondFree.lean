@@ -10,7 +10,7 @@ module
    endorsement by the original authors is implied. See README.md.
 -/
 
-public import PaperLib.Logic.Intuitionistic.Modal.DiamondFree
+public import Papers.arxiv_2408_00262.Prerequisites.Logic.Intuitionistic.Modal.DiamondFree
 public import Papers.arxiv_2408_00262.CanonicalCK
 public import Papers.arxiv_2408_00262.Correspondence
 

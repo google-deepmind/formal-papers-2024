@@ -2,12 +2,12 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: K. Mahesh Krishna, "Nonlinear
-   Heisenberg-Robertson-Schrodinger Uncertainty Principle", arXiv:2403.17946,
-   https://arxiv.org/abs/2403.17946. Original paper copyright (c) 2026 the author(s), licensed
-   under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
-   (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
-   statements and proofs translated and formalized in Lean 4; no endorsement by the original
-   authors is implied. See README.md.
+   Heisenberg-Robertson-Schrodinger Uncertainty Principle", arXiv:2403.17946v3,
+   https://arxiv.org/abs/2403.17946v3. Original paper copyright (c) 2024–2026 the author(s),
+   licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
+   warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
+   mathematical statements and proofs translated and formalized in Lean 4; no endorsement by the
+   original authors is implied. See README.md.
 -/
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
@@ -21,7 +21,7 @@ import TauCeti.Topology.MetricSpace.Lipschitz.Basic
 This module formalizes the nonlinear uncertainty principles, commutator and anticommutator bounds,
 submodule-domain linear specializations, and counterexamples corresponding to Section 2 (Theorem
 2.1, Corollary 2.2, and Corollary 2.3) of K. Mahesh Krishna, *Nonlinear
-Heisenberg-Robertson-Schrodinger Uncertainty Principle* (`arXiv:2403.17946`), in Lean with standard
+Heisenberg-Robertson-Schrodinger Uncertainty Principle* (`arXiv:2403.17946v3`), under standard Lean
 axioms.
 
 Given a complex normed space $X$, pointed subsets $M, N \subseteq X$ containing $0$, pointed
@@ -39,23 +39,29 @@ establish:
      \ge \bigl|f(A u_B) - f(A x) f(u_B)\bigr|,$$
    together with nonlinear commutator-deviation and anticommutator-deviation bounds when
    $A x \mp f(A x) x \in N$, and unconditional global versions on $X$.
-2. **Submodule-domain linear covariance, commutator, and anticommutator forms**: When $M, N$ are
-   $\mathbb{C}$-submodules of $X$, $A \in \mathcal{L}(M, X)$ and $B \in \mathcal{L}(N, X)$ are
-   continuous $\mathbb{C}$-linear maps embedded into `PointedLipschitz` via `ofSubmoduleCLM`, and
-   $f = \mathrm{dualToLipZero}(\varphi)$ comes from $\varphi \in X^*$ satisfying the normalization
-   $\varphi(x) = 1$ (with $B x \in M$, and $A x \in N$ for the bracket bounds), the nonlinear
-   deviation bounds simplify to the exact covariance $|f(A B x) - f(A x) f(B x)|$, commutator
-   $|f([A, B] x)|$, and anticommutator $|f(\{A, B\} x)|$ inequalities.
-3. **Counterexamples on the complex Banach space $\mathbb{C}$**: Concrete witnesses demonstrating
-   that the unexpanded covariance, commutator, and anticommutator lower bounds fail when $A$ is
-   nonlinear (even with $B$ and $f$ bounded $\mathbb{C}$-linear and $f(x) = 1$), that the
-   covariance bound fails when $f \in \mathbb{C}^\#$ is nonlinear (even with $A, B$ bounded
-   $\mathbb{C}$-linear and $f(x) = 1$), and that both $B x$ and $B x - f(B x) x$ can escape a
-   proper subset $M \subsetneq \mathbb{C}$ without explicit domain invariance.
-4. **Non-degenerate intended-domain witness on $\mathbb{C}^2$**: Genuinely nonlinear pointed
-   Lipschitz maps $A, B$ and a genuinely nonlinear functional $f$ on `EuclideanSpace ℂ (Fin 2)` with
-   $f(x) = 1$ achieving a strictly positive lower bound in the repaired nonlinear deviation
-   uncertainty inequality.
+2. **Submodule-domain linear covariance, commutator, and anticommutator forms**:
+   - For the exact covariance inequality $|f(A B x) - f(A x) f(B x)| \le \nabla(f, A, x)
+     \Delta(B, x, f)$ (`submodule_linear_hrs_uncertainty`), linearity of $A \in \mathcal{L}(M, X)$
+     on a submodule $M \le X$ and of $f = \mathrm{dualToLipZero}(\varphi)$ ($\varphi \in X^*$ with
+     $\varphi(x) = 1$) suffices: $B : N \to X$ may be an arbitrary nonlinear pointed Lipschitz map
+     on any pointed subset $N \subseteq X$ satisfying $x \in M \cap N$ and $B x \in M$.
+   - For the exact commutator $|f([A, B] x)|$ and anticommutator $|f(\{A, B\} x)|$ inequalities
+     (`submodule_linear_commutator_uncertainty`, `submodule_linear_anticommutator_uncertainty`),
+     additivity and $\mathbb{C}$-homogeneity of $B \in \mathcal{L}(N, X)$ on a submodule $N \le X$
+     (with $A x \in N$) are additionally required.
+3. **Counterexamples on $\mathbb{C}$ and $\mathbb{C}^2$**: Concrete witnesses demonstrating that
+   the unexpanded covariance, commutator, and anticommutator lower bounds fail when $A$ is nonlinear
+   (even with $B$ and $f$ bounded $\mathbb{C}$-linear and $f(x) = 1$), that the covariance bound
+   fails when $f \in \mathbb{C}^\#$ is nonlinear (even with $A, B$ bounded $\mathbb{C}$-linear and
+   $f(x) = 1$), that both the commutator and anticommutator bounds fail when $B$ is nonlinear (even
+   with $A$ and $f$ bounded $\mathbb{C}$-linear and $f(x) = 1$), and that both $B x$ and
+   $B x - f(B x) x$ can escape a proper subset $M \subsetneq \mathbb{C}$ without explicit domain
+   invariance.
+4. **Non-degenerate intended-domain witnesses on $\mathbb{C}^2$**: Witnesses on
+   `EuclideanSpace ℂ (Fin 2)` with $f(x) = 1$ achieving strictly positive lower bounds both in the
+   all-nonlinear deviation inequality (`exists_strict_pos_nonlinear_hrs_witness`) and in the
+   linear-$A$/nonlinear-$B$ covariance inequality
+   (`exists_strict_pos_linear_left_nonlinear_right_hrs_witness`).
 
 ## Main declarations
 
@@ -71,50 +77,52 @@ establish:
   `Papers.arxiv_2403_17946.submodule_linear_hrs_uncertainty`,
   `Papers.arxiv_2403_17946.submodule_linear_commutator_uncertainty`,
   `Papers.arxiv_2403_17946.submodule_linear_anticommutator_uncertainty`: isometric embedding of
-  continuous submodule-domain linear operators and the recovered covariance, commutator, and
-  anticommutator uncertainty bounds under $\varphi(x) = 1$.
+  continuous submodule-domain linear operators, the sharp covariance bound for continuous linear
+  $A$ and arbitrary nonlinear pointed Lipschitz $B$, and the recovered commutator and
+  anticommutator bounds under $\varphi(x) = 1$.
 * `Papers.arxiv_2403_17946.counterexample_nonlinear_map_hrs_commutator_anticommutator`,
   `Papers.arxiv_2403_17946.counterexample_nonlinear_functional_hrs`,
-  `Papers.arxiv_2403_17946.counterexample_subset_domain_escape`: counterexamples on $\mathbb{C}$.
-* `Papers.arxiv_2403_17946.exists_strict_pos_nonlinear_hrs_witness`: non-degenerate witness on
-  `EuclideanSpace ℂ (Fin 2)` with strictly positive nonlinear deviation lower bound.
+  `Papers.arxiv_2403_17946.counterexample_subset_domain_escape`,
+  `Papers.arxiv_2403_17946.counterexample_nonlinear_right_commutator_anticommutator`:
+  counterexamples on $\mathbb{C}$ and `EuclideanSpace ℂ (Fin 2)`.
+* `Papers.arxiv_2403_17946.exists_strict_pos_nonlinear_hrs_witness`,
+  `Papers.arxiv_2403_17946.exists_strict_pos_linear_left_nonlinear_right_hrs_witness`:
+  non-degenerate witnesses on `EuclideanSpace ℂ (Fin 2)` with strictly positive lower bounds.
 
 ## Source correspondence
 
-* `HEISENBERG.tex`, Section 2, Theorem 2.1 (`\label{NHRS}`,
-  lines 134–149): `nonlinear_hrs_uncertainty_deviation`,
+* `HEISENBERG.tex`, Section 2, Theorem 2.1 (lines 135–151): `nonlinear_hrs_uncertainty_deviation`,
   `global_nonlinear_hrs_uncertainty_deviation`, `submodule_linear_hrs_uncertainty`,
   `counterexample_nonlinear_map_hrs_commutator_anticommutator`,
   `counterexample_nonlinear_functional_hrs`, `counterexample_subset_domain_escape`.
-* `HEISENBERG.tex`, Section 2, Corollary 2.2 (lines 150–166):
+* `HEISENBERG.tex`, Section 2, Corollary 2.2 (lines 152–168):
   `nonlinear_commutator_deviation_uncertainty`, `nonlinear_commutator_deviation_uncertainty_add`,
   `global_nonlinear_commutator_deviation_uncertainty`,
   `global_nonlinear_commutator_deviation_uncertainty_add`,
   `submodule_linear_commutator_uncertainty`,
-  `counterexample_nonlinear_map_hrs_commutator_anticommutator`.
-* `HEISENBERG.tex`, Section 2, Corollary 2.3 (lines 167–183):
+  `counterexample_nonlinear_map_hrs_commutator_anticommutator`,
+  `counterexample_nonlinear_right_commutator_anticommutator`.
+* `HEISENBERG.tex`, Section 2, Corollary 2.3 (lines 169–185):
   `nonlinear_anticommutator_deviation_uncertainty`,
   `nonlinear_anticommutator_deviation_uncertainty_sub`,
   `global_nonlinear_anticommutator_deviation_uncertainty`,
   `global_nonlinear_anticommutator_deviation_uncertainty_sub`,
   `submodule_linear_anticommutator_uncertainty`,
-  `counterexample_nonlinear_map_hrs_commutator_anticommutator`.
+  `counterexample_nonlinear_map_hrs_commutator_anticommutator`,
+  `counterexample_nonlinear_right_commutator_anticommutator`.
 
 ## Formalization Notes
 
-In `arXiv:2403.17946` (`HEISENBERG.tex`, Section 2, lines 144–145, 160–161, and 177–178), the
+In `arXiv:2403.17946v3` (`HEISENBERG.tex`, Section 2, lines 146–147, 162–163, and 179–180), the
 displayed derivations of Theorem 2.1, Corollary 2.2, and Corollary 2.3 expand
 $[f A - f(A x) f][B x - f(B x) x]$ as $f(A B x) - f(B x) f(A x) - f(A x) f(B x) +
 f(A x) f(B x) f(x)$ and rewrite $f(A B x \mp B A x) \pm (f B)[A x \mp f(A x) x]$ as
-$f(A B x) - f(A x) f(B x)$. Those algebraic steps rely on additivity and $\mathbb{C}$-homogeneity
-of $f \circ A$, $f \circ B$, and $f$, as well as domain membership of $B x$, $A x$, and the
-corresponding deviation vectors in $\mathcal{M}$ and $\mathcal{N}$. For general pointed Lipschitz
-maps on $\mathcal{X} = \mathbb{C}$, both the nonlinear-operator case ($A(z) = \max(|z| - 1, 0)$,
-$B(z) = 3 z$, $f(z) = z$, $x = 1$) and the nonlinear-functional case ($A(z) = 2 z$,
-$B(z) = 10 z$, $f(z) = \min(|z|, 10)$, $x = 1$) show that the unexpanded lower bounds do not hold
-without linearity, whereas the deviation inequalities formalized in Section 1 hold unconditionally
-for all pointed Lipschitz maps and specialize to the displayed covariance, commutator, and
-anticommutator bounds under $\mathbb{C}$-linearity and $f(x) = 1$. See
+$f(A B x) - f(A x) f(B x)$. For Theorem 2.1, that expansion requires additivity and
+$\mathbb{C}$-homogeneity of $f \circ A$ and $f$ together with $B x \in \mathcal{M}$, while $B$ may
+remain an arbitrary nonlinear pointed Lipschitz map (`submodule_linear_hrs_uncertainty`); for
+Corollaries 2.2 and 2.3, linearity of $f \circ B$ and $A x \in \mathcal{N}$ are also required
+(`counterexample_nonlinear_right_commutator_anticommutator`). Meanwhile, the deviation inequalities
+formalized in Section 1 hold unconditionally for all pointed Lipschitz maps and functionals. See
 `README.md#formalization-notes` for details.
 -/
 
@@ -421,21 +429,19 @@ theorem mem_range_ofSubmoduleCLM_iff {X : Type*} [NormedAddCommGroup X] [NormedS
     rfl
 
 private lemma submodule_linear_deviation_eq {X : Type*} [NormedAddCommGroup X] [NormedSpace ℂ X]
-    {M N : Submodule ℂ X} (A : M →L[ℂ] X) (B : N →L[ℂ] X)
+    {M : Submodule ℂ X} {N : Set X} {h0N : (0 : X) ∈ N}
+    (A : M →L[ℂ] X) (B : PointedLipschitz N ⟨0, h0N⟩ X)
     {x : X} (hxM : x ∈ M) (hxN : x ∈ N) (hBxM : B ⟨x, hxN⟩ ∈ M)
     (φ : StrongDual ℂ X) (hφx : φ x = 1) :
     (dualToLipZero X φ)
         (ofSubmoduleCLM M A
-          ⟨ofSubmoduleCLM N B ⟨x, hxN⟩ -
-              (dualToLipZero X φ) (ofSubmoduleCLM N B ⟨x, hxN⟩) • x,
+          ⟨B ⟨x, hxN⟩ - (dualToLipZero X φ) (B ⟨x, hxN⟩) • x,
             M.sub_mem hBxM (M.smul_mem _ hxM)⟩) -
       (dualToLipZero X φ) (ofSubmoduleCLM M A ⟨x, hxM⟩) *
-        (dualToLipZero X φ)
-          (ofSubmoduleCLM N B ⟨x, hxN⟩ -
-            (dualToLipZero X φ) (ofSubmoduleCLM N B ⟨x, hxN⟩) • x) =
-      (dualToLipZero X φ) (ofSubmoduleCLM M A ⟨ofSubmoduleCLM N B ⟨x, hxN⟩, hBxM⟩) -
+        (dualToLipZero X φ) (B ⟨x, hxN⟩ - (dualToLipZero X φ) (B ⟨x, hxN⟩) • x) =
+      (dualToLipZero X φ) (ofSubmoduleCLM M A ⟨B ⟨x, hxN⟩, hBxM⟩) -
         (dualToLipZero X φ) (ofSubmoduleCLM M A ⟨x, hxM⟩) *
-          (dualToLipZero X φ) (ofSubmoduleCLM N B ⟨x, hxN⟩) := by
+          (dualToLipZero X φ) (B ⟨x, hxN⟩) := by
   have hsub :
       (⟨B ⟨x, hxN⟩ - φ (B ⟨x, hxN⟩) • x, M.sub_mem hBxM (M.smul_mem _ hxM)⟩ : M) =
         ⟨B ⟨x, hxN⟩, hBxM⟩ - φ (B ⟨x, hxN⟩) • ⟨x, hxM⟩ :=
@@ -444,32 +450,32 @@ private lemma submodule_linear_deviation_eq {X : Type*} [NormedAddCommGroup X] [
   rw [hsub, map_sub, map_smul, map_sub, map_smul, map_sub, map_smul, hφx]
   ring
 
-/-- Repaired covariance uncertainty principle on submodules: for continuous $\mathbb{C}$-linear
-maps `A : M →L[ℂ] X` and `B : N →L[ℂ] X` on submodules `M, N : Submodule ℂ X`, a continuous linear
-functional `φ : StrongDual ℂ X` normalized by `φ x = 1`, and `x ∈ M ∩ N` with `B ⟨x, hxN⟩ ∈ M`,
-the three-step nonlinear uncertainty chain recovers the covariance lower bound
+/-- Repaired covariance uncertainty principle with linear left operator and arbitrary nonlinear
+right operator: for a continuous $\mathbb{C}$-linear map `A : M →L[ℂ] X` on a submodule
+`M : Submodule ℂ X`, an arbitrary (possibly nonlinear) pointed Lipschitz map
+`B : PointedLipschitz N ⟨0, h0N⟩ X` on a pointed subset `N ⊆ X`, a continuous linear functional
+`φ : StrongDual ℂ X` normalized by `φ x = 1`, and `x ∈ M ∩ N` with `B ⟨x, hxN⟩ ∈ M`, the
+three-step nonlinear uncertainty chain recovers the exact covariance lower bound
 `‖f (A (B x)) - f (A x) * f (B x)‖` for `f = dualToLipZero X φ`. -/
 theorem submodule_linear_hrs_uncertainty {X : Type*} [NormedAddCommGroup X] [NormedSpace ℂ X]
-    (M N : Submodule ℂ X) (A : M →L[ℂ] X) (B : N →L[ℂ] X)
+    (M : Submodule ℂ X) {N : Set X} {h0N : (0 : X) ∈ N}
+    (A : M →L[ℂ] X) (B : PointedLipschitz N ⟨0, h0N⟩ X)
     {x : X} (hxM : x ∈ M) (hxN : x ∈ N) (hBxM : B ⟨x, hxN⟩ ∈ M)
     (φ : StrongDual ℂ X) (hφx : φ x = 1) :
     let A' := ofSubmoduleCLM M A
-    let B' := ofSubmoduleCLM N B
     let f := dualToLipZero X φ
-    (1 / 4 : ℝ) * (dualUncertainty f A' hxM + primalUncertainty B' hxN f) ^ 2 ≤
-        (1 / 2 : ℝ) * (dualUncertainty f A' hxM ^ 2 + primalUncertainty B' hxN f ^ 2) ∧
-      dualUncertainty f A' hxM * primalUncertainty B' hxN f ≤
-        (1 / 4 : ℝ) * (dualUncertainty f A' hxM + primalUncertainty B' hxN f) ^ 2 ∧
-      ‖f (A' ⟨B' ⟨x, hxN⟩, hBxM⟩) - f (A' ⟨x, hxM⟩) * f (B' ⟨x, hxN⟩)‖ ≤
-        dualUncertainty f A' hxM * primalUncertainty B' hxN f := by
+    (1 / 4 : ℝ) * (dualUncertainty f A' hxM + primalUncertainty B hxN f) ^ 2 ≤
+        (1 / 2 : ℝ) * (dualUncertainty f A' hxM ^ 2 + primalUncertainty B hxN f ^ 2) ∧
+      dualUncertainty f A' hxM * primalUncertainty B hxN f ≤
+        (1 / 4 : ℝ) * (dualUncertainty f A' hxM + primalUncertainty B hxN f) ^ 2 ∧
+      ‖f (A' ⟨B ⟨x, hxN⟩, hBxM⟩) - f (A' ⟨x, hxM⟩) * f (B ⟨x, hxN⟩)‖ ≤
+        dualUncertainty f A' hxM * primalUncertainty B hxN f := by
   dsimp only
   have hdev :
-      ofSubmoduleCLM N B ⟨x, hxN⟩ -
-          (dualToLipZero X φ) (ofSubmoduleCLM N B ⟨x, hxN⟩) • x ∈ (M : Set X) :=
+      B ⟨x, hxN⟩ - (dualToLipZero X φ) (B ⟨x, hxN⟩) • x ∈ (M : Set X) :=
     M.sub_mem hBxM (M.smul_mem _ hxM)
   obtain ⟨h1, h2, h3⟩ :=
-    nonlinear_hrs_uncertainty_deviation (ofSubmoduleCLM M A) (ofSubmoduleCLM N B)
-      hxM hxN (dualToLipZero X φ) hdev
+    nonlinear_hrs_uncertainty_deviation (ofSubmoduleCLM M A) B hxM hxN (dualToLipZero X φ) hdev
   rw [submodule_linear_deviation_eq A B hxM hxN hBxM φ hφx] at h3
   exact ⟨h1, h2, h3⟩
 
@@ -500,7 +506,7 @@ theorem submodule_linear_commutator_uncertainty {X : Type*} [NormedAddCommGroup 
   have hbound :=
     nonlinear_commutator_deviation_uncertainty (ofSubmoduleCLM M A) (ofSubmoduleCLM N B)
       hxM hxN (dualToLipZero X φ) hdevB hdevA
-  rw [submodule_linear_deviation_eq A B hxM hxN hBxM φ hφx] at hbound
+  rw [submodule_linear_deviation_eq A (ofSubmoduleCLM N B) hxM hxN hBxM φ hφx] at hbound
   have hsubA :
       (⟨A ⟨x, hxM⟩ - φ (A ⟨x, hxM⟩) • x, N.sub_mem hAxN (N.smul_mem _ hxN)⟩ : N) =
         ⟨A ⟨x, hxM⟩, hAxN⟩ - φ (A ⟨x, hxM⟩) • ⟨x, hxN⟩ :=
@@ -549,7 +555,7 @@ theorem submodule_linear_anticommutator_uncertainty {X : Type*} [NormedAddCommGr
   have hbound :=
     nonlinear_anticommutator_deviation_uncertainty (ofSubmoduleCLM M A) (ofSubmoduleCLM N B)
       hxM hxN (dualToLipZero X φ) hdevB hdevA_pos
-  rw [submodule_linear_deviation_eq A B hxM hxN hBxM φ hφx] at hbound
+  rw [submodule_linear_deviation_eq A (ofSubmoduleCLM N B) hxM hxN hBxM φ hφx] at hbound
   have haddA :
       (⟨A ⟨x, hxM⟩ + φ (A ⟨x, hxM⟩) • x, N.add_mem hAxN (N.smul_mem _ hxN)⟩ : N) =
         ⟨A ⟨x, hxM⟩, hAxN⟩ + φ (A ⟨x, hxM⟩) • ⟨x, hxN⟩ :=
@@ -1199,6 +1205,221 @@ theorem exists_strict_pos_nonlinear_hrs_witness :
     hfe₀, ?_, norm_global_nonlinear_deviation_le nonlinearHrsWitnessA nonlinearHrsWitnessB e₀ f⟩
   rw [hBe₀, hfe₁, hAdev, hfe₀, hAe₀, f.apply_basepoint, zero_mul, sub_zero, norm_one]
   exact zero_lt_one
+
+/-- Non-degenerate intended-domain witness for `submodule_linear_hrs_uncertainty` on
+`EuclideanSpace ℂ (Fin 2)`: with `M = ⊤`, continuous $\mathbb{C}$-linear `A`, genuinely nonlinear
+pointed Lipschitz `B` (`nonlinearHrsWitnessB`), and continuous linear functional `φ` satisfying
+`φ x = 1`, the exact covariance lower bound is strictly positive (`= 1 > 0`). -/
+theorem exists_strict_pos_linear_left_nonlinear_right_hrs_witness :
+    ∃ (M : Submodule ℂ (EuclideanSpace ℂ (Fin 2)))
+      (N : Set (EuclideanSpace ℂ (Fin 2)))
+      (h0N : (0 : EuclideanSpace ℂ (Fin 2)) ∈ N)
+      (A : M →L[ℂ] EuclideanSpace ℂ (Fin 2))
+      (B : PointedLipschitz N ⟨0, h0N⟩ (EuclideanSpace ℂ (Fin 2)))
+      (x : EuclideanSpace ℂ (Fin 2)) (hxM : x ∈ M) (hxN : x ∈ N)
+      (hBxM : B ⟨x, hxN⟩ ∈ M)
+      (φ : StrongDual ℂ (EuclideanSpace ℂ (Fin 2))),
+      (∀ S : EuclideanSpace ℂ (Fin 2) →L[ℂ] EuclideanSpace ℂ (Fin 2),
+          ∃ u : N, B u ≠ S u.1) ∧
+        φ x = 1 ∧
+        0 < ‖dualToLipZero _ φ (ofSubmoduleCLM M A ⟨B ⟨x, hxN⟩, hBxM⟩) -
+            dualToLipZero _ φ (ofSubmoduleCLM M A ⟨x, hxM⟩) *
+              dualToLipZero _ φ (B ⟨x, hxN⟩)‖ ∧
+        ‖dualToLipZero _ φ (ofSubmoduleCLM M A ⟨B ⟨x, hxN⟩, hBxM⟩) -
+            dualToLipZero _ φ (ofSubmoduleCLM M A ⟨x, hxM⟩) *
+              dualToLipZero _ φ (B ⟨x, hxN⟩)‖ ≤
+          dualUncertainty (dualToLipZero _ φ) (ofSubmoduleCLM M A) hxM *
+            primalUncertainty B hxN (dualToLipZero _ φ) := by
+  let E₂ := EuclideanSpace ℂ (Fin 2)
+  let e₀ : E₂ := EuclideanSpace.single 0 (1 : ℂ)
+  let e₁ : E₂ := EuclideanSpace.single 1 (1 : ℂ)
+  let M : Submodule ℂ E₂ := ⊤
+  let N : Set E₂ := Set.univ
+  have h0N : (0 : E₂) ∈ N := Set.mem_univ 0
+  let A_global : E₂ →L[ℂ] E₂ := (EuclideanSpace.proj (1 : Fin 2) : E₂ →L[ℂ] ℂ).smulRight e₀
+  let A : M →L[ℂ] E₂ := A_global.comp M.subtypeL
+  let B : PointedLipschitz N ⟨0, h0N⟩ E₂ := nonlinearHrsWitnessB.restrictSubset h0N
+  let φ : StrongDual ℂ E₂ := EuclideanSpace.proj (0 : Fin 2)
+  have hxM : e₀ ∈ M := Submodule.mem_top
+  have hxN : e₀ ∈ N := Set.mem_univ e₀
+  have hBxM : B ⟨e₀, hxN⟩ ∈ M := Submodule.mem_top
+  have hnorm_e₀ : ‖e₀‖ = 1 := by
+    simpa only [norm_one] using PiLp.norm_single 2 (fun _ : Fin 2 ↦ ℂ) (0 : Fin 2) (1 : ℂ)
+  have hproj : ∀ (i : Fin 2) (v : E₂), EuclideanSpace.proj i v = v.ofLp i := fun _ _ ↦ rfl
+  have hφe₀ : φ e₀ = 1 := by
+    simp [φ, e₀, hproj]
+  have hB_nonlin : ∀ S : E₂ →L[ℂ] E₂, ∃ u : N, B u ≠ S u.1 := by
+    intro S
+    by_contra h
+    push Not at h
+    apply nonlinearHrsWitnessB_not_mem_range_ofContinuousLinearMap
+    refine ⟨S, PointedLipschitz.ext_apply fun v ↦ ?_⟩
+    exact (h ⟨v, Set.mem_univ v⟩).symm
+  have hBe₀ : B ⟨e₀, hxN⟩ = e₁ := by
+    rw [PointedLipschitz.restrictSubset_apply, nonlinearHrsWitnessB_apply, hnorm_e₀,
+      Complex.ofReal_one, one_smul]
+  have hcov :
+      dualToLipZero E₂ φ (ofSubmoduleCLM M A ⟨B ⟨e₀, hxN⟩, hBxM⟩) -
+        dualToLipZero E₂ φ (ofSubmoduleCLM M A ⟨e₀, hxM⟩) *
+          dualToLipZero E₂ φ (B ⟨e₀, hxN⟩) = 1 := by
+    simp only [dualToLipZero_apply, ofSubmoduleCLM_apply, hBe₀]
+    simp [A, A_global, φ, e₀, e₁, hproj]
+  refine ⟨M, N, h0N, A, B, e₀, hxM, hxN, hBxM, φ, hB_nonlin, hφe₀, ?_,
+    (submodule_linear_hrs_uncertainty M A B hxM hxN hBxM φ hφe₀).2.2⟩
+  rw [hcov, norm_one]
+  exact zero_lt_one
+
+/-- Counterexample showing that Corollaries 2.2 and 2.3 (commutator and anticommutator bounds)
+both require linearity of `B` even when `A` and `f` are bounded $\mathbb{C}$-linear with `f x = 1`
+(a regime where Theorem 2.1's exact covariance bound holds by `submodule_linear_hrs_uncertainty`):
+1. On `ℂ` (`x = 1`, `A = witnessTripleMap`, `B = witnessShiftedNormMap`, `f = witnessIdDual`),
+   the commutator bound fails strictly (`0 < 2`).
+2. On `EuclideanSpace ℂ (Fin 2)` (`x = e₀ + 10 • e₁`, `A(v₀, v₁) = (v₀, -v₁)`,
+   `B = nonlinearHrsWitnessA`, `f(v₀, v₁) = v₀`), the anticommutator bound fails strictly
+   (`≤ 2 < 20`). -/
+theorem counterexample_nonlinear_right_commutator_anticommutator :
+    (witnessTripleMap ∈ Set.range (ofContinuousLinearMap (𝕜 := ℂ)) ∧
+      witnessShiftedNormMap ∉ Set.range (ofContinuousLinearMap (𝕜 := ℂ)) ∧
+      witnessIdDual ∈ Set.range (dualToLipZero ℂ) ∧
+      witnessIdDual 1 = 1 ∧
+      globalDualUncertainty witnessIdDual witnessTripleMap 1 *
+          globalPrimalUncertainty witnessShiftedNormMap 1 witnessIdDual +
+        ‖witnessIdDual.comp witnessShiftedNormMap‖ *
+          globalPrimalUncertainty witnessTripleMap 1 witnessIdDual <
+        ‖witnessIdDual
+          (witnessTripleMap (witnessShiftedNormMap 1) -
+            witnessShiftedNormMap (witnessTripleMap 1))‖) ∧
+    (∃ (A B : PointedLipschitz (EuclideanSpace ℂ (Fin 2)) 0 (EuclideanSpace ℂ (Fin 2)))
+      (f : LipZeroDual (EuclideanSpace ℂ (Fin 2)))
+      (x : EuclideanSpace ℂ (Fin 2)),
+      A ∈ Set.range (ofContinuousLinearMap (𝕜 := ℂ)) ∧
+        B ∉ Set.range (ofContinuousLinearMap (𝕜 := ℂ)) ∧
+        f ∈ Set.range (dualToLipZero (EuclideanSpace ℂ (Fin 2))) ∧
+        f x = 1 ∧
+        globalDualUncertainty f A x * globalPrimalUncertainty B x f +
+          ‖f.comp B‖ * globalPrimalUncertainty A x (-f) <
+          ‖f (A (B x) + B (A x))‖) := by
+  refine ⟨?_, ?_⟩
+  · have hcomm_dual : globalDualUncertainty witnessIdDual witnessTripleMap 1 = 0 := by
+      have hzero :
+          witnessIdDual.comp witnessTripleMap -
+            witnessIdDual (witnessTripleMap 1) • witnessIdDual = 0 := by
+        ext z
+        simp
+      rw [globalDualUncertainty_def, hzero, norm_zero]
+    refine ⟨⟨(3 : ℂ) • ContinuousLinearMap.id ℂ ℂ, rfl⟩,
+      witnessShiftedNormMap_not_mem_range_ofContinuousLinearMap,
+      ⟨ContinuousLinearMap.id ℂ ℂ, rfl⟩, witnessIdDual_one, ?_⟩
+    rw [hcomm_dual, globalPrimalUncertainty_witnessTripleMap_one]
+    simp only [zero_mul, mul_zero, add_zero, witnessIdDual_apply, witnessTripleMap_apply,
+      witnessShiftedNormMap_apply, norm_one, sub_self, max_self, Complex.ofReal_zero, mul_zero,
+      mul_one, zero_sub, norm_neg]
+    norm_num
+  · let E₂ := EuclideanSpace ℂ (Fin 2)
+    let e₀ : E₂ := EuclideanSpace.single 0 (1 : ℂ)
+    let e₁ : E₂ := EuclideanSpace.single 1 (1 : ℂ)
+    let A_clm : E₂ →L[ℂ] E₂ :=
+      (EuclideanSpace.proj (0 : Fin 2) : E₂ →L[ℂ] ℂ).smulRight e₀ -
+        (EuclideanSpace.proj (1 : Fin 2) : E₂ →L[ℂ] ℂ).smulRight e₁
+    let A : PointedLipschitz E₂ 0 E₂ := ofContinuousLinearMap A_clm
+    let φ : StrongDual ℂ E₂ := EuclideanSpace.proj (0 : Fin 2)
+    let f : LipZeroDual E₂ := dualToLipZero E₂ φ
+    let x : E₂ := e₀ + (10 : ℂ) • e₁
+    have hproj : ∀ (i : Fin 2) (v : E₂), EuclideanSpace.proj i v = v.ofLp i := fun _ _ ↦ rfl
+    have hnorm_e₀ : ‖e₀‖ = 1 := by
+      simpa only [norm_one] using PiLp.norm_single 2 (fun _ : Fin 2 ↦ ℂ) (0 : Fin 2) (1 : ℂ)
+    have he₀₀ : e₀.ofLp 0 = 1 := by simp [e₀]
+    have he₀₁ : e₀.ofLp 1 = 0 := by simp [e₀]
+    have he₁₀ : e₁.ofLp 0 = 0 := by simp [e₁]
+    have he₁₁ : e₁.ofLp 1 = 1 := by simp [e₁]
+    have hx₀ : x.ofLp 0 = 1 := by
+      change e₀.ofLp 0 + (10 : ℂ) * e₁.ofLp 0 = 1
+      rw [he₀₀, he₁₀]
+      ring
+    have hx₁ : x.ofLp 1 = 10 := by
+      change e₀.ofLp 1 + (10 : ℂ) * e₁.ofLp 1 = 10
+      rw [he₀₁, he₁₁]
+      ring
+    have hfx : f x = 1 := by
+      simpa [f, φ, hproj] using hx₀
+    have hA_apply : ∀ v : E₂, A v = v.ofLp 0 • e₀ - v.ofLp 1 • e₁ := by
+      intro v
+      simp [A, A_clm, ofContinuousLinearMap_apply, hproj]
+    have hAx : A x = e₀ - (10 : ℂ) • e₁ := by
+      rw [hA_apply, hx₀, hx₁, one_smul]
+    have hAx₁ : (A x).ofLp 1 = -10 := by
+      rw [hAx]
+      change e₀.ofLp 1 - (10 : ℂ) * e₁.ofLp 1 = -10
+      rw [he₀₁, he₁₁]
+      ring
+    have hfAx : f (A x) = 1 := by
+      rw [hAx]
+      change e₀.ofLp 0 - (10 : ℂ) * e₁.ofLp 0 = 1
+      rw [he₀₀, he₁₀]
+      ring
+    have hdual_zero : globalDualUncertainty f A x = 0 := by
+      have hzero : f.comp A - f (A x) • f = 0 := by
+        ext v
+        simp only [PointedLipschitz.sub_apply, PointedLipschitz.comp_apply,
+          PointedLipschitz.zero_apply, hfAx, one_smul]
+        rw [hA_apply]
+        change (v.ofLp 0 * e₀.ofLp 0 - v.ofLp 1 * e₁.ofLp 0) - v.ofLp 0 = 0
+        rw [he₀₀, he₁₀]
+        ring
+      rw [globalDualUncertainty_def, hzero, norm_zero]
+    have hprimalA : globalPrimalUncertainty A x (-f) = 2 := by
+      rw [globalPrimalUncertainty_neg_functional, hfAx, hAx, one_smul]
+      have hsum : (e₀ - (10 : ℂ) • e₁) + (e₀ + (10 : ℂ) • e₁) = (2 : ℂ) • e₀ := by
+        rw [two_smul]
+        abel
+      rw [hsum, norm_smul, hnorm_e₀, mul_one]
+      norm_num
+    have hcompB_le : ‖f.comp nonlinearHrsWitnessA‖ ≤ 1 := by
+      refine (PointedLipschitz.norm_le_iff zero_le_one).mpr fun u v ↦ ?_
+      rw [one_mul, PointedLipschitz.comp_apply, PointedLipschitz.comp_apply,
+        nonlinearHrsWitnessA_apply, nonlinearHrsWitnessA_apply]
+      have hval : ∀ w : E₂, f ((‖w.ofLp 1‖ : ℂ) • e₀) = (‖w.ofLp 1‖ : ℂ) := by
+        intro w
+        change (‖w.ofLp 1‖ : ℂ) * e₀.ofLp 0 = (‖w.ofLp 1‖ : ℂ)
+        rw [he₀₀, mul_one]
+      rw [hval u, hval v, ← Complex.ofReal_sub, Complex.norm_real, Real.norm_eq_abs]
+      calc |‖u.ofLp 1‖ - ‖v.ofLp 1‖|
+        _ ≤ ‖u.ofLp 1 - v.ofLp 1‖ := abs_norm_sub_norm_le (u.ofLp 1) (v.ofLp 1)
+        _ = ‖(u - v).ofLp 1‖ := rfl
+        _ ≤ ‖u - v‖ := PiLp.norm_apply_le (u - v) 1
+        _ = dist u v := (dist_eq_norm u v).symm
+    have hBx : nonlinearHrsWitnessA x = (10 : ℂ) • e₀ := by
+      rw [nonlinearHrsWitnessA_apply, hx₁]
+      change ((‖(10 : ℂ)‖ : ℝ) : ℂ) • e₀ = (10 : ℂ) • e₀
+      norm_num
+    have hBAx : nonlinearHrsWitnessA (A x) = (10 : ℂ) • e₀ := by
+      rw [nonlinearHrsWitnessA_apply, hAx₁]
+      change ((‖(-10 : ℂ)‖ : ℝ) : ℂ) • e₀ = (10 : ℂ) • e₀
+      norm_num
+    have hABx : A (nonlinearHrsWitnessA x) = (10 : ℂ) • e₀ := by
+      rw [hBx, hA_apply]
+      have hc0 : ((10 : ℂ) • e₀).ofLp 0 = 10 := by
+        change (10 : ℂ) * e₀.ofLp 0 = 10
+        rw [he₀₀, mul_one]
+      have hc1 : ((10 : ℂ) • e₀).ofLp 1 = 0 := by
+        change (10 : ℂ) * e₀.ofLp 1 = 0
+        rw [he₀₁, mul_zero]
+      rw [hc0, hc1, zero_smul, sub_zero]
+    have hfsum : ‖f (A (nonlinearHrsWitnessA x) + nonlinearHrsWitnessA (A x))‖ = 20 := by
+      rw [hABx, hBAx]
+      have hval : f ((10 : ℂ) • e₀ + (10 : ℂ) • e₀) = 20 := by
+        change (10 : ℂ) * e₀.ofLp 0 + (10 : ℂ) * e₀.ofLp 0 = 20
+        rw [he₀₀]
+        ring
+      rw [hval]
+      norm_num
+    refine ⟨A, nonlinearHrsWitnessA, f, x,
+      ⟨A_clm, rfl⟩,
+      nonlinearHrsWitnessA_not_mem_range_ofContinuousLinearMap,
+      ⟨φ, rfl⟩,
+      hfx, ?_⟩
+    rw [hdual_zero, hprimalA, hfsum, zero_mul, zero_add]
+    linarith
 
 end StrictPositiveWitness
 

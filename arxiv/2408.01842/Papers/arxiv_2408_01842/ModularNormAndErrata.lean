@@ -359,7 +359,8 @@ theorem caputoZeroModular_bounds_of_lt_one' {α T gMin gMax : ℝ}
       (ae_Ioc_of_ae_intervalMeasure OrliczSpace.coeFn_zero).mono fun x hx ↦ by
         dsimp only; rw [hx, Pi.zero_apply, abs_zero, nFunctionOfDensity_zero]
     rw [caputoZeroModular_def, integral_congr_ae hae, integral_zero]; exact ⟨le_rfl, le_rfl⟩
-  · exact caputoZeroModular_bounds_of_lt_one hϕ hg_min hg_le hsim v hv0 hv1
+  · exact caputoZeroModular_bounds_of_lt_one hg_min hg_le
+      (hϕ.hasScalingBounds (by linarith) hg_le hsim) v hv1
 
 end Remark31AndProp32Errata
 
@@ -703,19 +704,18 @@ theorem exists_memOrlicz_rlIntegralLeft_unbounded_of_mul_lt_one :
 norm-bounded sequence in `CaputoOrliczZeroSpace α T hT G` admits a subsequence whose continuous
 representative under `caputoZeroToContinuous` converges uniformly in `C(Icc 0 T, ℝ)`. -/
 theorem exists_subseq_tendsto_continuous_of_bdd {α T : ℝ} (hα0 : 0 < α) (hα1 : α < 1)
-    (hT : 0 < T) {ϕ : ℝ → ℝ} (G : ℝ → ℝ) [Fact (IsNFunction G)]
-    (hϕ : IsNFunctionDensity ϕ) (hG_eq : G = nFunctionOfDensity ϕ) {gMin gMax : ℝ}
-    (hsim : HasSimonenkoBounds ϕ G gMin gMax) (hgMin1 : 1 < gMin) (hgMinMax : gMin ≤ gMax)
+    (hT : 0 < T) (G : ℝ → ℝ) [Fact (IsNFunction G)] {gMin gMax : ℝ}
+    (hsc : HasScalingBounds G gMin gMax) (hgMin1 : 1 < gMin) (hgMinMax : gMin ≤ gMax)
     (hαg : 1 < α * gMin)
     (u : ℕ → CaputoOrliczZeroSpace α T (hα0 := hα0) (hα1 := hα1) hT G)
     (hu : ∃ R : ℝ, ∀ n : ℕ, ‖u n‖ ≤ R) :
     ∃ (f : C(Icc (0 : ℝ) T, ℝ)) (σ : ℕ → ℕ), StrictMono σ ∧ Tendsto (fun n ↦
-      caputoZeroToContinuous hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg (u (σ n)))
+      caputoZeroToContinuous hα0 hα1 hT G hsc hgMin1 hgMinMax hαg (u (σ n)))
       atTop (𝓝 f) := by
   obtain ⟨R, hR⟩ := hu
   obtain ⟨f, _, σ, hσ, hlim⟩ :=
-    (isCompact_closure_image_ball_caputoZeroToContinuous hα0 hα1 hT G hϕ hG_eq
-      hsim hgMin1 hgMinMax hαg R).tendsto_subseq fun n ↦ subset_closure
+    (isCompact_closure_image_ball_caputoZeroToContinuous hα0 hα1 hT G
+      hsc hgMin1 hgMinMax hαg R).tendsto_subseq fun n ↦ subset_closure
         ⟨u n, by rw [Metric.mem_closedBall, dist_zero_right]; exact hR n, rfl⟩
   exact ⟨f, σ, hσ, hlim⟩
 

@@ -37,6 +37,11 @@ related_formalizations:
     relationship: "builds-on"
   - id: "https://github.com/leanprover-community/mathlib4"
     relationship: "builds-on"
+  - id: "https://github.com/hferee/rocq-pil"
+    name: "rocq-pil (Coq/Rocq formalization of Pitts's uniform interpolation theorem by Férée and van Gool, CPP 2023)"
+    relationship: "independent"
+    url: "https://github.com/hferee/rocq-pil"
+    note: "Prior Coq/Rocq mechanization of Dyckhoff's G4ip calculus and Pitts's uniform interpolation theorem for intuitionistic propositional logic (Férée and van Gool, CPP 2023, DOI 10.1145/3573105.3575668)."
 
 automation:
   methods:
@@ -46,9 +51,9 @@ automation:
 
 status:
   axioms:
-    - propext
-    - Classical.choice
-    - Quot.sound
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
   sorry_count: 0
   sorry_in_definitions: 0
 

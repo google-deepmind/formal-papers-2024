@@ -16,10 +16,10 @@ public import Papers.arxiv_2411_11698.AlternatingMinimization
 import TauCeti.Probability.ProbabilityMassFunction.Finite
 
 /-!
-# Stagewise Dual Multipliers and Finite-Step Stopping Bounds (Theorem 4)
+# Stagewise Dual Multipliers and Finite-Step Stopping Bounds (Theorem 6)
 
 Formalization of the primal stagewise rate-distortion cost-to-go problem, dual multiplier lower
-bounds, the marginal multiplier $c_t[y_{t-1}](y_t)$, upper and lower stopping bounds (Theorem 4,
+bounds, the marginal multiplier $c_t[y_{t-1}](y_t)$, upper and lower stopping bounds (Theorem 6,
 `\eqref{CostToGo-upper-bound}`,
 `\eqref{CostToGo-lower-bound}`, `\eqref{distortion-point-s}`), sign repair of the bound gap
 $T_{L_t} - T_{U_t} \ge 0$, and finite-step tolerance termination of the stagewise alternating
@@ -47,7 +47,7 @@ proved under standard Lean axioms.
   `Papers.arxiv_2411_11698.stoppingGap_eq_zero_iff`,
   `Papers.arxiv_2411_11698.tendsto_stoppingGap_zero`,
   `Papers.arxiv_2411_11698.exists_stoppingGap_le`,
-  `Papers.arxiv_2411_11698.stageRateDistortion_eq_dpCostToGo_at_fixedPoint`: Theorem 4 upper and
+  `Papers.arxiv_2411_11698.stageRateDistortion_eq_dpCostToGo_at_fixedPoint`: Theorem 6 upper and
   lower bounds on $R_t(D_{s_t}[y_{t-1}, P_t^o])$, gap nonnegativity, convergence $T_{L_t} -
   T_{U_t} \to 0$, and finite-step tolerance termination.
 
@@ -463,7 +463,7 @@ variable {n : ℕ} {X Y : Fin (n + 1) → Type*}
 
 /-- Marginal normalization multiplier
 $c_t[y_{t-1}](y_t) = \sum_{x_t} P_t^{\mathrm{M}o}(x_t \mid y_{t-1})
-A_t(x_t, y_t, s_t) / Z_t(q, x_t)$ in Theorem 4. -/
+A_t(x_t, y_t, s_t) / Z_t(q, x_t)$ in Theorem 6. -/
 def amMarginalMultiplier (src : MarkovSource n X) (ρ : DistortionFamily n X Y)
     (t : Fin n) [Fintype (X t.succ)] [Fintype (Y t.succ)]
     (belief : PMF (X t.castSucc)) (s : ℝ)
@@ -810,11 +810,11 @@ theorem stoppingLowerBound_le_stageRateDistortion (src : MarkovSource n X)
   rintro _ ⟨W, hfeas, rfl⟩
   exact stoppingLowerBound_le_stageAMRate_of_feasible src ρ t belief hs costToGoNext q hfeas
 
-/-- **Theorem 4 (`\label{theorem:stopping-criterion}`, `\eqref{CostToGo-upper-bound}`,
+/-- **Theorem 6 (`\label{theorem:stopping-criterion}`, `\eqref{CostToGo-upper-bound}`,
 `\eqref{CostToGo-lower-bound}`, `\eqref{distortion-point-s}`)**: for any $s \le 0$ and output
 marginal $q$, at $W_q = \mathrm{optimalTestChannel}\;\rho\;t\;s\;\mathrm{costToGoNext}\;q$ and
 $D_q = \mathrm{beliefCondDistortion}\;\mathrm{src}\;\rho\;t\;\mathrm{belief}\;W_q$,
-$R_t(D_q) = \mathrm{stageRateDistortion}\;\dots\;D_q$ satisfies both Eq. (20) and Eq. (21). -/
+$R_t(D_q) = \mathrm{stageRateDistortion}\;\dots\;D_q$ satisfies both Eq. (24) and Eq. (25). -/
 theorem stoppingBounds_at_optimalDistortion (src : MarkovSource n X)
     (ρ : DistortionFamily n X Y) (t : Fin n)
     [Fintype (X t.succ)] [Fintype (Y t.succ)] [Nonempty (Y t.succ)]

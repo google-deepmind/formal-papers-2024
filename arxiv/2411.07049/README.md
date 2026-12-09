@@ -96,3 +96,8 @@ deployment and benchmark evaluations and contains no formal mathematical theorem
     `[Fintype Key]`, `[Nonempty Key]` (matching the finite nonempty set of servers/partitions in
     Section 4.1), and `[LinearOrder ClientID]` (matching the totally ordered client identifiers
     used in unique commit timestamps `(cts, cl)` in Section 4.1).
+
+## Related formalizations
+
+- **EPplus (Isabelle/HOL formalization by Shabnam Ghasemirad, Christoph Sprenger, Si Liu, Luca Multazzu, and David Basin)** ([https://github.com/ShabnamRad/EPplus](https://github.com/ShabnamRad/EPplus)) — Authors' original Isabelle/HOL formalization of the Eiger-PORT+ protocol and its reduction/refinement proof of TCCv accompanying arXiv:2411.07049 (TACAS 2025, doi:10.1007/978-3-031-90660-2_3); this Lean 4 package is an independent AI-generated formalization from the paper.
+- **Pushing the Limit: Verified Performance-Optimal Causally-Consistent Database Transactions — TACAS 2025 Artifact (Isabelle/HOL formalization by Ghasemirad et al.)** ([https://zenodo.org/records/14622074](https://zenodo.org/records/14622074)) — Authors' archived TACAS 2025 Isabelle/HOL artifact (doi:10.5281/zenodo.14622074, concept doi:10.5281/zenodo.14622073) accompanying arXiv:2411.07049; this Lean 4 package is an independent AI-generated formalization from the paper.

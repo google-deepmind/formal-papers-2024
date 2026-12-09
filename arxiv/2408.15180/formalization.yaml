@@ -38,6 +38,11 @@ related_formalizations:
     relationship: "builds-on"
   - id: "https://github.com/TauCetiProject/TauCeti"
     relationship: "builds-on"
+  - id: "https://github.com/seewoo5/lean-poly-abc"
+    name: "Companion Lean/Rocq/Coq formalization (Jineon Baek, Seewoo Lee)"
+    relationship: "independent"
+    url: "https://github.com/seewoo5/lean-poly-abc"
+    note: "Original Lean/Rocq/Coq formalization referenced in arXiv:2408.15180; this Lean 4 package is an independent AI-generated formalization from the paper."
 
 automation:
   methods:

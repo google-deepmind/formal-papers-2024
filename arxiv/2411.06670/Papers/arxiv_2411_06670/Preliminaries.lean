@@ -10,7 +10,7 @@ module
    authors is implied. See README.md.
 -/
 
-public import PaperLib.RingTheory.Ideal.GolombMaciasTopology.CoprimeCosetBasis
+public import Papers.arxiv_2411_06670.Prerequisites.RingTheory.Ideal.GolombMaciasTopology.CoprimeCosetBasis
 public import PaperLib.Topology.Connected.Ultraconnected
 public import Mathlib.RingTheory.PrincipalIdealDomain
 public import Mathlib.Topology.Bases

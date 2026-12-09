@@ -30,7 +30,7 @@ and global existence of extended divergence-measure solutions to $-\mathrm{div}\
 2. **Global existence for $-\mathrm{div}\,\mathbf{F} = \sigma$** (Theorem 11.1): on any bounded
    open $\Omega \subseteq \mathbb{R}^n$ ($n \ge 1$), every finite signed Radon measure $\sigma$
    concentrated on $\Omega$ admits $\mathbf{F} \in \mathcal{DM}^{\mathrm{ext}}(\Omega)$ with
-   $-\mathrm{div}\,\mathbf{F} = \sigma$, plus a dimension-$0$ sharpness witness.
+   $-\mathrm{div}\,\mathbf{F} = \sigma$.
 
 ## Main declarations
 
@@ -39,8 +39,7 @@ and global existence of extended divergence-measure solutions to $-\mathrm{div}\
   `hasNormalTraceMeasure_closure_unitSquare`, `concentrationJumpMeasure_ne_zero`,
   `not_hasNormalTraceMeasure_closure_unitSquare_exteriorSign`.
 * `exists_isExtendedDivMeasure_neg_divMeasure_eq`,
-  `exists_isExtendedDivMeasure_integral_gradient_eq`,
-  `not_exists_neg_divMeasure_eq_dirac_fin_zero`.
+  `exists_isExtendedDivMeasure_integral_gradient_eq`.
 
 ## Source correspondence
 
@@ -575,15 +574,6 @@ theorem exists_isExtendedDivMeasure_integral_gradient_eq [NeZero n]
   refine ⟨F, hF, hdiv, fun φ hφ hc hsupp ↦ ?_⟩
   rw [← hdiv, VectorMeasure.integral_neg_vectorMeasure,
     integral_divMeasure_eq_neg_integral_gradient_smooth hΩ hF hφ hc hsupp, neg_neg]
-
-/-- Dimension-$0$ sharpness witness for `[NeZero n]` in Theorem 11.1. -/
-theorem not_exists_neg_divMeasure_eq_dirac_fin_zero :
-    ¬ ∃ F : VecM 0, -divMeasure univ F = (Measure.dirac 0).toSignedMeasure := by
-  rintro ⟨F, hF⟩
-  have hF0 : F = 0 := VectorMeasure.ext fun _ _ ↦ Subsingleton.elim _ _
-  rw [hF0, divMeasure_zero, neg_zero] at hF
-  have heval := congrArg (fun ν : SignM 0 ↦ ν univ) hF
-  simp [Measure.toSignedMeasure_apply_measurable MeasurableSet.univ, Measure.real] at heval
 
 end GlobalExistence
 

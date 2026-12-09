@@ -16,33 +16,31 @@ public import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
 /-!
 # Hölder Continuity, Pointwise Bounds, and Arzelà–Ascoli Compactness of $\mathbf{I}_{0^+}^\alpha$
 
-This module formalizes Propositions 3.3 (`\label{P34}`), 3.4 (`\label{P35}`), and 3.5 of Kasmi,
-Azroul, and Shimi
+This module formalizes Propositions 3.3, 3.4, and 3.5 of Kasmi, Azroul, and Shimi
 (`arXiv:2408.01842v1`), establishing Hölder continuity on $[0, T]$, the pointwise / $L^\infty$
 estimate, bounded linear continuity into $C([0, T], \mathbb{R})$, and relative compactness of
 bounded images via the Arzelà–Ascoli theorem for the left-sided Riemann–Liouville fractional
-integral $\mathbf{I}_{0^+}^\alpha : L^G(0, T) \to C([0, T], \mathbb{R})$.
+integral $\mathbf{I}_{0^+}^\alpha : L^G(0, T) \to C([0, T], \mathbb{R})$, directly under
+`HasScalingBounds G gMin gMax` (requiring no continuity of the $N$-function density $g$).
 
 ## Main declarations
-- `Papers.«arxiv-2408.01842».nComplement_le_max_rpow`: conjugate power growth bound
+- `Papers.arxiv_2408_01842.nComplement_le_max_rpow`: conjugate power growth bound
   `nComplement G s ≤ max s (s ^ (gMin / (gMin - 1))) * nComplement G 1`.
-- `Papers.«arxiv-2408.01842».holderContinuityConst` and
-  `Papers.«arxiv-2408.01842».abs_rlIntegralLeft_sub_le`: Hölder continuity of
-  `rlIntegralLeft α 0 w` on `[0, T]` with sharp exponent `α - 1 / gMin` (Proposition 3.3,
-  `\label{P34}`).
-- `Papers.«arxiv-2408.01842».rlIntegralLeft_zero`: vanishing at the left endpoint `0`.
-- `Papers.«arxiv-2408.01842».supBoundConst` and `Papers.«arxiv-2408.01842».abs_rlIntegralLeft_le`:
-  pointwise bound `|rlIntegralLeft α 0 w x| ≤ supBoundConst α T ϕ gMin * x ^ (α - 1 / gMin) * ‖w‖`
-  (Proposition 3.4, `\label{P35}`, eq. `(3.16)`).
-- `Papers.«arxiv-2408.01842».rlIntegralLeftCont`, `rlIntegralLeftCont_zero`, and
+- `Papers.arxiv_2408_01842.holderContinuityConst` and
+  `Papers.arxiv_2408_01842.abs_rlIntegralLeft_sub_le`: Hölder continuity of
+  `rlIntegralLeft α 0 w` on `[0, T]` with sharp exponent `α - 1 / gMin` (Proposition 3.3).
+- `Papers.arxiv_2408_01842.rlIntegralLeft_zero`: vanishing at the left endpoint `0`.
+- `Papers.arxiv_2408_01842.supBoundConst` and `Papers.arxiv_2408_01842.abs_rlIntegralLeft_le`:
+  pointwise bound `|rlIntegralLeft α 0 w x| ≤ supBoundConst α T G gMin * x ^ (α - 1 / gMin) * ‖w‖`
+  (Proposition 3.4, eq. `(3.16)`).
+- `Papers.arxiv_2408_01842.rlIntegralLeftCont`, `rlIntegralLeftCont_zero`, and
   `norm_rlIntegralLeftCont_le`: bounded linear operator
   `OrliczSpace ℝ G (intervalMeasure T) →L[ℝ] C(Icc (0 : ℝ) T, ℝ)`.
-- `Papers.«arxiv-2408.01842».isCompact_closure_image_ball_rlIntegralLeftCont`: relative compactness
+- `Papers.arxiv_2408_01842.isCompact_closure_image_ball_rlIntegralLeftCont`: relative compactness
   of images of bounded balls in `C(Icc (0 : ℝ) T, ℝ)` via Arzelà–Ascoli (Proposition 3.5).
 
 ## Source correspondence
-- `main.tex` (`sec3`, lines 438–520): Propositions 3.3 (`\label{P34}`),
-  3.4 (`\label{P35}`), and 3.5.
+- `main.tex` (`sec3`, lines 438–520): Propositions 3.3, 3.4, and 3.5.
 
 ## Formalization notes
 - In `main.tex` line 409, equation `(3.13)` assumes $(x - \tau)^\alpha < x - \tau$ for all
@@ -51,6 +49,9 @@ integral $\mathbf{I}_{0^+}^\alpha : L^G(0, T) \to C([0, T], \mathbb{R})$.
   when $t_2 - \tau < 1$. We replace `(3.13)` by the sharp integrability condition `1 < α * gMin`
   ensuring $(x - \tau)^{\alpha - 1} \in L^{\overline{G}}(0, T)$ and obtain Hölder exponent
   `α - 1 / gMin` (which approaches $\alpha / g^+$ only as $g^- \to \infty$).
+- All results below assume only `IsNFunction G` and `HasScalingBounds G gMin gMax`, which is
+  equivalent to `(2.7)` for any Section 2.1 right-continuous increasing generator
+  `IsRightContNFunctionDeriv g` (`Preliminaries.lean`).
 -/
 
 public section
@@ -62,23 +63,19 @@ namespace Papers.arxiv_2408_01842
 
 section ConjugateGrowth
 
-/-- Conjugate power growth bound under Simonenko bounds: for `G = nFunctionOfDensity ϕ` with
-`HasSimonenkoBounds ϕ G gMin gMax` and `1 < gMin ≤ gMax`, the conjugate $N$-function satisfies
+/-- Conjugate power growth bound under scaling bounds: for any $N$-function `G` with
+`HasScalingBounds G gMin gMax` and `1 < gMin ≤ gMax`, the conjugate $N$-function satisfies
 `nComplement G s ≤ max s (s ^ (gMin / (gMin - 1))) * nComplement G 1` for all `s ≥ 0`. -/
-theorem nComplement_le_max_rpow {ϕ G : ℝ → ℝ} (hϕ : IsNFunctionDensity ϕ)
-    (hG_eq : G = nFunctionOfDensity ϕ) {gMin gMax : ℝ}
-    (hsim : HasSimonenkoBounds ϕ G gMin gMax) (hgMin1 : 1 < gMin) (hgMinMax : gMin ≤ gMax)
+theorem nComplement_le_max_rpow {G : ℝ → ℝ} (hG : IsNFunction G) {gMin gMax : ℝ}
+    (hsc : HasScalingBounds G gMin gMax) (hgMin1 : 1 < gMin) (hgMinMax : gMin ≤ gMax)
     {s : ℝ} (hs0 : 0 ≤ s) :
     nComplement G s ≤ max s (s ^ (gMin / (gMin - 1))) * nComplement G 1 := by
-  subst hG_eq
-  have hG' := hϕ.isNFunction
-  have hsc := hϕ.hasScalingBounds (by linarith) hgMinMax hsim
-  have hnonneg1 := hG'.nComplement.nonneg 1
+  have hnonneg1 := hG.nComplement.nonneg 1
   rcases le_total s 1 with hs1 | hs1
-  · have h1 := nFunction_mul_le_of_le_one hG'.nComplement hs0 hs1 zero_le_one
+  · have h1 := nFunction_mul_le_of_le_one hG.nComplement hs0 hs1 zero_le_one
     rw [one_mul] at h1
     exact h1.trans (mul_le_mul_of_nonneg_right (le_max_left _ _) hnonneg1)
-  · have hsc_c := hsc.hasScalingBounds_nComplement hG' hgMin1 hgMinMax
+  · have hsc_c := hsc.hasScalingBounds_nComplement hG hgMin1 hgMinMax
     have hq_le : gMax / (gMax - 1) ≤ gMin / (gMin - 1) := by
       rw [div_le_div_iff₀ (by linarith) (by linarith)]; nlinarith
     have h1 := ((hasScalingBounds_iff.1 hsc_c) 1 zero_le_one s hs0).2
@@ -89,26 +86,26 @@ end ConjugateGrowth
 
 section FractionalHolderAndSup
 
-private noncomputable def auxA₁ (α T : ℝ) (ϕ : ℝ → ℝ) (gMin : ℝ) : ℝ :=
+private noncomputable def auxA₁ (α T : ℝ) (G : ℝ → ℝ) (gMin : ℝ) : ℝ :=
   let qMax := gMin / (gMin - 1)
   let p₁ := (α - 1) * qMax + 1
-  nComplement (nFunctionOfDensity ϕ) 1 * (T ^ (α - p₁) / α + 1 / p₁)
+  nComplement G 1 * (T ^ (α - p₁) / α + 1 / p₁)
 
-private noncomputable def auxA₂ (α T : ℝ) (ϕ : ℝ → ℝ) (gMin : ℝ) : ℝ :=
+private noncomputable def auxA₂ (α T : ℝ) (G : ℝ → ℝ) (gMin : ℝ) : ℝ :=
   let qMax := gMin / (gMin - 1)
   let p₁ := (α - 1) * qMax + 1
-  nComplement (nFunctionOfDensity ϕ) 1 * (T ^ (α - p₁) / (1 - α) + 1 / ((2 - α) * qMax - 1))
+  nComplement G 1 * (T ^ (α - p₁) / (1 - α) + 1 / ((2 - α) * qMax - 1))
 
-private noncomputable def auxC₁ (α T : ℝ) (ϕ : ℝ → ℝ) (gMin : ℝ) : ℝ :=
+private noncomputable def auxC₁ (α T : ℝ) (G : ℝ → ℝ) (gMin : ℝ) : ℝ :=
   let qMax := gMin / (gMin - 1)
   let p₁ := (α - 1) * qMax + 1
-  let A₁ := auxA₁ α T ϕ gMin
+  let A₁ := auxA₁ α T G gMin
   2 * (max 1 (A₁ * T ^ p₁)) ^ (1 / gMin) * A₁ ^ (1 / qMax)
 
-private noncomputable def auxC₂ (α T : ℝ) (ϕ : ℝ → ℝ) (gMin : ℝ) : ℝ :=
+private noncomputable def auxC₂ (α T : ℝ) (G : ℝ → ℝ) (gMin : ℝ) : ℝ :=
   let qMax := gMin / (gMin - 1)
   let p₁ := (α - 1) * qMax + 1
-  let A₂ := auxA₂ α T ϕ gMin
+  let A₂ := auxA₂ α T G gMin
   2 * (max 1 (A₂ * T ^ p₁)) ^ (1 / gMin) * A₂ ^ (1 / qMax)
 
 private lemma exponent_facts {α gMin : ℝ} (hα0 : 0 < α) (hα1 : α < 1) (hgMin1 : 1 < gMin)
@@ -131,23 +128,23 @@ private lemma exponent_facts {α gMin : ℝ} (hα0 : 0 < α) (hα1 : α < 1) (hg
   refine ⟨hq, hp₁, hαp, by nlinarith, ?_, ?_⟩ <;> field_simp [hg0, hg1.ne'] ; ring
 
 private lemma auxConsts_pos {α T : ℝ} (hα0 : 0 < α) (hα1 : α < 1) (hT : 0 < T)
-    {ϕ : ℝ → ℝ} (hϕ : IsNFunctionDensity ϕ) {gMin : ℝ} (hgMin1 : 1 < gMin)
+    {G : ℝ → ℝ} (hG : IsNFunction G) {gMin : ℝ} (hgMin1 : 1 < gMin)
     (hαg : 1 < α * gMin) :
-    0 < auxA₁ α T ϕ gMin ∧ 0 < auxA₂ α T ϕ gMin ∧
-      0 < auxC₁ α T ϕ gMin ∧ 0 < auxC₂ α T ϕ gMin := by
+    0 < auxA₁ α T G gMin ∧ 0 < auxA₂ α T G gMin ∧
+      0 < auxC₁ α T G gMin ∧ 0 < auxC₂ α T G gMin := by
   obtain ⟨_, hp₁, _, hp₂, _, _⟩ := exponent_facts hα0 hα1 hgMin1 hαg
-  have hcG1 : 0 < nComplement (nFunctionOfDensity ϕ) 1 :=
-    hϕ.isNFunction.nComplement.pos_of_ne_zero one_ne_zero
-  have hA₁ : 0 < auxA₁ α T ϕ gMin := by
+  have hcG1 : 0 < nComplement G 1 :=
+    hG.nComplement.pos_of_ne_zero one_ne_zero
+  have hA₁ : 0 < auxA₁ α T G gMin := by
     dsimp [auxA₁]; exact mul_pos hcG1
       (add_pos (div_pos (Real.rpow_pos_of_pos hT _) hα0) (div_pos (zero_lt_one : (0 : ℝ) < 1) hp₁))
-  have hA₂ : 0 < auxA₂ α T ϕ gMin := by
+  have hA₂ : 0 < auxA₂ α T G gMin := by
     dsimp [auxA₂]; exact mul_pos hcG1
       (add_pos (div_pos (Real.rpow_pos_of_pos hT _) (by linarith))
         (div_pos (zero_lt_one : (0 : ℝ) < 1) hp₂))
-  have hB₁ : 0 < max (1 : ℝ) (auxA₁ α T ϕ gMin * T ^ ((α - 1) * (gMin / (gMin - 1)) + 1)) :=
+  have hB₁ : 0 < max (1 : ℝ) (auxA₁ α T G gMin * T ^ ((α - 1) * (gMin / (gMin - 1)) + 1)) :=
     lt_of_lt_of_le zero_lt_one (le_max_left _ _)
-  have hB₂ : 0 < max (1 : ℝ) (auxA₂ α T ϕ gMin * T ^ ((α - 1) * (gMin / (gMin - 1)) + 1)) :=
+  have hB₂ : 0 < max (1 : ℝ) (auxA₂ α T G gMin * T ^ ((α - 1) * (gMin / (gMin - 1)) + 1)) :=
     lt_of_lt_of_le zero_lt_one (le_max_left _ _)
   refine ⟨hA₁, hA₂, ?_, ?_⟩ <;> dsimp [auxC₁, auxC₂] <;> positivity
 
@@ -214,9 +211,8 @@ private lemma integral_Ioo_split {f : ℝ → ℝ} {a b c : ℝ} (hab : a ≤ b)
   exact setIntegral_union
     (Set.disjoint_left.2 fun x hx1 hx2 ↦ not_lt_of_ge hx1.2 hx2.1) measurableSet_Ioc h1 h2
 
-private lemma pairing_indicator_le {T : ℝ} {ϕ G : ℝ → ℝ} [hG : Fact (IsNFunction G)]
-    (hϕ : IsNFunctionDensity ϕ) (hG_eq : G = nFunctionOfDensity ϕ)
-    {gMin gMax : ℝ} (hsim : HasSimonenkoBounds ϕ G gMin gMax)
+private lemma pairing_indicator_le {T : ℝ} {G : ℝ → ℝ} [hG : Fact (IsNFunction G)]
+    {gMin gMax : ℝ} (hsc : HasScalingBounds G gMin gMax)
     (hgMin1 : 1 < gMin) (hgMinMax : gMin ≤ gMax)
     {J : Set ℝ} (hJ : MeasurableSet J) (hJ_sub : J ⊆ Ioc 0 T)
     {k : ℝ → ℝ} (hk_meas : Measurable k) {M B : ℝ} (hM0 : 0 ≤ M) (hMB : M ≤ B) (hB1 : 1 ≤ B)
@@ -227,8 +223,6 @@ private lemma pairing_indicator_le {T : ℝ} {ϕ G : ℝ → ℝ} [hG : Fact (Is
       |∫ τ in J, k τ * (w : ℝ → ℝ) τ| ≤
         2 * B ^ (1 / gMin) * M ^ ((gMin - 1) / gMin) * ‖w‖ := by
   have hG' := hG.out
-  have hsc : HasScalingBounds G gMin gMax := by
-    subst hG_eq; exact hϕ.hasScalingBounds (by linarith) hgMinMax hsim
   have hsc_c := hsc.hasScalingBounds_nComplement hG' hgMin1 hgMinMax
   set qMin := gMax / (gMax - 1)
   set qMax := gMin / (gMin - 1)
@@ -347,9 +341,8 @@ private lemma pairing_indicator_le {T : ℝ} {ϕ G : ℝ → ℝ} [hG : Fact (Is
       _ = 2 * B ^ (1 / gMin) * M ^ ((gMin - 1) / gMin) * ‖w‖ := by ring
 
 private lemma pairing_Ioo_rpow_bound {α T : ℝ} (hα0 : 0 < α) (hα1 : α < 1)
-    {ϕ G : ℝ → ℝ} [hG : Fact (IsNFunction G)] (hϕ : IsNFunctionDensity ϕ)
-    (hG_eq : G = nFunctionOfDensity ϕ) {gMin gMax : ℝ}
-    (hsim : HasSimonenkoBounds ϕ G gMin gMax) (hgMin1 : 1 < gMin) (hgMinMax : gMin ≤ gMax)
+    {G : ℝ → ℝ} [hG : Fact (IsNFunction G)] {gMin gMax : ℝ}
+    (hsc : HasScalingBounds G gMin gMax) (hgMin1 : 1 < gMin) (hgMinMax : gMin ≤ gMax)
     (hαg : 1 < α * gMin) (w : OrliczSpace ℝ G (intervalMeasure T))
     {a b δ A : ℝ} (ha : 0 ≤ a) (hbT : b ≤ T) (hδ0 : 0 ≤ δ) (hδT : δ ≤ T) (hA : 0 < A)
     {k : ℝ → ℝ} (hk_meas : Measurable k)
@@ -368,7 +361,7 @@ private lemma pairing_Ioo_rpow_bound {α T : ℝ} (hα0 : 0 < α) (hα1 : α < 1
   have hMB : A * δ ^ p₁ ≤ max 1 (A * T ^ p₁) :=
     (mul_le_mul_of_nonneg_left (Real.rpow_le_rpow hδ0 hδT hp₁_pos.le) hA.le).trans
       (le_max_right _ _)
-  obtain ⟨hint_w, hbd⟩ := pairing_indicator_le hϕ hG_eq hsim hgMin1 hgMinMax measurableSet_Ioo
+  obtain ⟨hint_w, hbd⟩ := pairing_indicator_le hsc hgMin1 hgMinMax measurableSet_Ioo
     (fun τ hτ ↦ ⟨lt_of_le_of_lt ha hτ.1, hτ.2.le.trans hbT⟩)
     hk_meas (mul_nonneg hA.le (Real.rpow_nonneg hδ0 _)) hMB (le_max_left _ _) hint_c hint_le w
   refine ⟨hint_w, hbd.trans ?_⟩
@@ -377,37 +370,36 @@ private lemma pairing_Ioo_rpow_bound {α T : ℝ} (hα0 : 0 < α) (hα1 : α < 1
   exact le_of_eq (by ring)
 
 /-- Explicit positive Hölder constant for $\mathbf{I}_{0^+}^\alpha : L^G(0, T) \to C([0, T])$
-under `1 < α * gMin` (`main.tex` Proposition 3.3, `\label{P34}`). -/
-noncomputable def holderContinuityConst (α T : ℝ) (ϕ : ℝ → ℝ) (gMin : ℝ) : ℝ :=
-  (2 * auxC₁ α T ϕ gMin + auxC₂ α T ϕ gMin) / Real.Gamma α
+under `1 < α * gMin` (`main.tex` Proposition 3.3). -/
+noncomputable def holderContinuityConst (α T : ℝ) (G : ℝ → ℝ) (gMin : ℝ) : ℝ :=
+  (2 * auxC₁ α T G gMin + auxC₂ α T G gMin) / Real.Gamma α
 
-/-- Positivity of `holderContinuityConst α T ϕ gMin` under `1 < α * gMin`. -/
+/-- Positivity of `holderContinuityConst α T G gMin` under `1 < α * gMin`. -/
 theorem holderContinuityConst_pos {α T : ℝ} (hα0 : 0 < α) (hα1 : α < 1) (hT : 0 < T)
-    {ϕ : ℝ → ℝ} (hϕ : IsNFunctionDensity ϕ) {gMin : ℝ} (hgMin1 : 1 < gMin)
+    {G : ℝ → ℝ} (hG : IsNFunction G) {gMin : ℝ} (hgMin1 : 1 < gMin)
     (hαg : 1 < α * gMin) :
-    0 < holderContinuityConst α T ϕ gMin := by
-  obtain ⟨_, _, hC₁, hC₂⟩ := auxConsts_pos hα0 hα1 hT hϕ hgMin1 hαg
+    0 < holderContinuityConst α T G gMin := by
+  obtain ⟨_, _, hC₁, hC₂⟩ := auxConsts_pos hα0 hα1 hT hG hgMin1 hαg
   have hGamma := Real.Gamma_pos_of_pos hα0
   dsimp [holderContinuityConst]; positivity
 
 private lemma bound_Ioo_dominated_piece {α T : ℝ} (hα0 : 0 < α) (hα1 : α < 1) (hT : 0 < T)
-    {ϕ G : ℝ → ℝ} [hG : Fact (IsNFunction G)] (hϕ : IsNFunctionDensity ϕ)
-    (hG_eq : G = nFunctionOfDensity ϕ) {gMin gMax : ℝ}
-    (hsim : HasSimonenkoBounds ϕ G gMin gMax) (hgMin1 : 1 < gMin) (hgMinMax : gMin ≤ gMax)
+    {G : ℝ → ℝ} [hG : Fact (IsNFunction G)] {gMin gMax : ℝ}
+    (hsc : HasScalingBounds G gMin gMax) (hgMin1 : 1 < gMin) (hgMinMax : gMin ≤ gMax)
     (hαg : 1 < α * gMin) (w : OrliczSpace ℝ G (intervalMeasure T))
     {a b δ : ℝ} (ha : 0 ≤ a) (hab : a ≤ b) (hbT : b ≤ T) (hba_δ : b - a ≤ δ) (hδT : δ ≤ T)
     {k : ℝ → ℝ} (hk_meas : Measurable k)
     (hk_dom : ∀ τ ∈ Ioo a b, |k τ| ≤ (b - τ) ^ (α - 1)) :
     IntegrableOn (fun τ ↦ k τ * (w : ℝ → ℝ) τ) (Ioo a b) volume ∧
       |∫ τ in Ioo a b, k τ * (w : ℝ → ℝ) τ| ≤
-        auxC₁ α T ϕ gMin * ‖w‖ * δ ^ (α - 1 / gMin) := by
+        auxC₁ α T G gMin * ‖w‖ * δ ^ (α - 1 / gMin) := by
   have hG' := hG.out
   obtain ⟨_, hp₁_pos, hα_sub_p₁, _, _, _⟩ := exponent_facts hα0 hα1 hgMin1 hαg
-  obtain ⟨hA₁_pos, _, _, _⟩ := auxConsts_pos hα0 hα1 hT hϕ hgMin1 hαg
+  obtain ⟨hA₁_pos, _, _, _⟩ := auxConsts_pos hα0 hα1 hT hG' hgMin1 hαg
   set qMax := gMin / (gMin - 1)
   set p₁ := (α - 1) * qMax + 1
-  set cG1 := nComplement (nFunctionOfDensity ϕ) 1
-  have hcG1_pos : 0 < cG1 := hϕ.isNFunction.nComplement.pos_of_ne_zero one_ne_zero
+  set cG1 := nComplement G 1
+  have hcG1_pos : 0 < cG1 := hG'.nComplement.pos_of_ne_zero one_ne_zero
   have hδ0 : 0 ≤ δ := (sub_nonneg.2 hab).trans hba_δ
   have hint1 := integrableOn_Ioo_sub_rpow (a := a) (b := b) (γ := α - 1) (by linarith)
   have hint2 := integrableOn_Ioo_sub_rpow (a := a) (b := b) (γ := (α - 1) * qMax) (by linarith)
@@ -417,10 +409,9 @@ private lemma bound_Ioo_dominated_piece {α T : ℝ} (hα0 : 0 < α) (hα1 : α 
     intro τ hτ
     have hmon := hG'.nComplement.strictMonoOn_Ici.monotoneOn
       (abs_nonneg _) (Real.rpow_nonneg (sub_nonneg.2 hτ.2.le) _) (hk_dom τ hτ)
-    have hgr := nComplement_le_max_rpow hϕ hG_eq hsim hgMin1 hgMinMax
+    have hgr := nComplement_le_max_rpow hG' hsc hgMin1 hgMinMax
       (Real.rpow_nonneg (sub_nonneg.2 hτ.2.le) (α - 1))
-    rw [show nComplement G 1 = cG1 by rw [hG_eq],
-      ← Real.rpow_mul (sub_nonneg.2 hτ.2.le)] at hgr
+    rw [← Real.rpow_mul (sub_nonneg.2 hτ.2.le)] at hgr
     have hmax_le : max ((b - τ) ^ (α - 1)) ((b - τ) ^ ((α - 1) * qMax)) ≤
         (b - τ) ^ (α - 1) + (b - τ) ^ ((α - 1) * qMax) :=
       max_le (le_add_of_nonneg_right (Real.rpow_nonneg (sub_nonneg.2 hτ.2.le) _))
@@ -431,7 +422,7 @@ private lemma bound_Ioo_dominated_piece {α T : ℝ} (hα0 : 0 < α) (hα1 : α 
     hdom.mono' ((hG'.nComplement.continuous.measurable.comp hk_meas.norm).aestronglyMeasurable)
       (ae_restrict_of_forall_mem measurableSet_Ioo fun τ hτ ↦ by
         rw [Real.norm_of_nonneg (hG'.nComplement.nonneg _)]; exact hpt τ hτ)
-  have hint_le : ∫ τ in Ioo a b, nComplement G |k τ| ≤ auxA₁ α T ϕ gMin * δ ^ p₁ := by
+  have hint_le : ∫ τ in Ioo a b, nComplement G |k τ| ≤ auxA₁ α T G gMin * δ ^ p₁ := by
     have hmono := integral_mono_ae hint_c hdom (ae_restrict_of_forall_mem measurableSet_Ioo hpt)
     rw [integral_const_mul] at hmono
     have hsum : ∫ τ in Ioo a b, ((b - τ) ^ (α - 1) + (b - τ) ^ ((α - 1) * qMax)) =
@@ -459,29 +450,28 @@ private lemma bound_Ioo_dominated_piece {α T : ℝ} (hα0 : 0 < α) (hα1 : α 
       rw [div_mul_eq_mul_div]; exact div_le_div_of_nonneg_right hδα_le hα0.le
     have hdiv2 : δ ^ p₁ / p₁ = 1 / p₁ * δ ^ p₁ := by ring
     linarith
-  exact pairing_Ioo_rpow_bound hα0 hα1 hϕ hG_eq hsim hgMin1 hgMinMax hαg w
+  exact pairing_Ioo_rpow_bound hα0 hα1 hsc hgMin1 hgMinMax hαg w
     ha hbT hδ0 hδT hA₁_pos hk_meas hint_c hint_le
 
 private lemma bound_Ioo_diff_far_piece {α T : ℝ} (hα0 : 0 < α) (hα1 : α < 1) (hT : 0 < T)
-    {ϕ G : ℝ → ℝ} [hG : Fact (IsNFunction G)] (hϕ : IsNFunctionDensity ϕ)
-    (hG_eq : G = nFunctionOfDensity ϕ) {gMin gMax : ℝ}
-    (hsim : HasSimonenkoBounds ϕ G gMin gMax) (hgMin1 : 1 < gMin) (hgMinMax : gMin ≤ gMax)
+    {G : ℝ → ℝ} [hG : Fact (IsNFunction G)] {gMin gMax : ℝ}
+    (hsc : HasScalingBounds G gMin gMax) (hgMin1 : 1 < gMin) (hgMinMax : gMin ≤ gMax)
     (hαg : 1 < α * gMin) (w : OrliczSpace ℝ G (intervalMeasure T))
     {t₁ t₂ : ℝ} (ht₂T : t₂ ≤ T) (hδ : 0 < t₂ - t₁) (hδt : t₂ - t₁ < t₁) :
     IntegrableOn (fun τ ↦ ((t₁ - τ) ^ (α - 1) - (t₂ - τ) ^ (α - 1)) * (w : ℝ → ℝ) τ)
         (Ioo 0 (t₁ - (t₂ - t₁))) volume ∧
       |∫ τ in Ioo 0 (t₁ - (t₂ - t₁)),
         ((t₁ - τ) ^ (α - 1) - (t₂ - τ) ^ (α - 1)) * (w : ℝ → ℝ) τ| ≤
-        auxC₂ α T ϕ gMin * ‖w‖ * (t₂ - t₁) ^ (α - 1 / gMin) := by
+        auxC₂ α T G gMin * ‖w‖ * (t₂ - t₁) ^ (α - 1 / gMin) := by
   have hG' := hG.out
   obtain ⟨_, _, hα_sub_p₁, _, _, _⟩ := exponent_facts hα0 hα1 hgMin1 hαg
-  obtain ⟨_, hA₂_pos, _, _⟩ := auxConsts_pos hα0 hα1 hT hϕ hgMin1 hαg
+  obtain ⟨_, hA₂_pos, _, _⟩ := auxConsts_pos hα0 hα1 hT hG' hgMin1 hαg
   set δ := t₂ - t₁
   set qMax := gMin / (gMin - 1)
   set p₁ := (α - 1) * qMax + 1
   set γ := (α - 2) * qMax
-  set cG1 := nComplement (nFunctionOfDensity ϕ) 1
-  have hcG1_pos : 0 < cG1 := hϕ.isNFunction.nComplement.pos_of_ne_zero one_ne_zero
+  set cG1 := nComplement G 1
+  have hcG1_pos : 0 < cG1 := hG'.nComplement.pos_of_ne_zero one_ne_zero
   have hδT : δ ≤ T := by dsimp only [δ]; linarith
   have hmvt_pt : ∀ τ ∈ Ioo 0 (t₁ - δ),
       |(t₁ - τ) ^ (α - 1) - (t₂ - τ) ^ (α - 1)| ≤ δ * (t₁ - τ) ^ (α - 2) := by
@@ -531,10 +521,9 @@ private lemma bound_Ioo_diff_far_piece {α T : ℝ} (hα0 : 0 < α) (hα1 : α <
     have ht₁τ : 0 ≤ t₁ - τ := by linarith [hτ.2]
     have hmon := hG'.nComplement.strictMonoOn_Ici.monotoneOn
       (abs_nonneg _) (mul_nonneg hδ.le (Real.rpow_nonneg ht₁τ _)) (hmvt_pt τ hτ)
-    have hgr := nComplement_le_max_rpow hϕ hG_eq hsim hgMin1 hgMinMax
+    have hgr := nComplement_le_max_rpow hG' hsc hgMin1 hgMinMax
       (mul_nonneg hδ.le (Real.rpow_nonneg ht₁τ (α - 2)))
-    rw [show nComplement G 1 = cG1 by rw [hG_eq],
-      Real.mul_rpow hδ.le (Real.rpow_nonneg ht₁τ _), ← Real.rpow_mul ht₁τ] at hgr
+    rw [Real.mul_rpow hδ.le (Real.rpow_nonneg ht₁τ _), ← Real.rpow_mul ht₁τ] at hgr
     have hmax_le : max (δ * (t₁ - τ) ^ (α - 2)) (δ ^ qMax * (t₁ - τ) ^ γ) ≤
         δ * (t₁ - τ) ^ (α - 2) + δ ^ qMax * (t₁ - τ) ^ γ :=
       max_le (le_add_of_nonneg_right (mul_nonneg (Real.rpow_nonneg hδ.le _)
@@ -551,7 +540,7 @@ private lemma bound_Ioo_diff_far_piece {α T : ℝ} (hα0 : 0 < α) (hα1 : α <
       (ae_restrict_of_forall_mem measurableSet_Ioo fun τ hτ ↦ by
         rw [Real.norm_of_nonneg (hG'.nComplement.nonneg _)]; exact hpt τ hτ)
   have hint_le : ∫ τ in Ioo 0 (t₁ - δ),
-      nComplement G |(t₁ - τ) ^ (α - 1) - (t₂ - τ) ^ (α - 1)| ≤ auxA₂ α T ϕ gMin * δ ^ p₁ := by
+      nComplement G |(t₁ - τ) ^ (α - 1) - (t₂ - τ) ^ (α - 1)| ≤ auxA₂ α T G gMin * δ ^ p₁ := by
     have hmono := integral_mono_ae hint_c hdom (ae_restrict_of_forall_mem measurableSet_Ioo hpt)
     rw [integral_const_mul] at hmono
     have hsum : ∫ τ in Ioo 0 (t₁ - δ), (δ * (t₁ - τ) ^ (α - 2) + δ ^ qMax * (t₁ - τ) ^ γ) =
@@ -587,20 +576,19 @@ private lemma bound_Ioo_diff_far_piece {α T : ℝ} (hα0 : 0 < α) (hα1 : α <
     refine hmono.trans ?_
     dsimp [auxA₂]; rw [mul_assoc cG1]
     exact mul_le_mul_of_nonneg_left (by linarith) hcG1_pos.le
-  exact pairing_Ioo_rpow_bound hα0 hα1 hϕ hG_eq hsim hgMin1 hgMinMax hαg w
+  exact pairing_Ioo_rpow_bound hα0 hα1 hsc hgMin1 hgMinMax hαg w
     le_rfl (by linarith) hδ.le hδT hA₂_pos
     (((measurable_const.sub measurable_id).pow_const _).sub
       ((measurable_const.sub measurable_id).pow_const _))
     hint_c hint_le
 
 private lemma abs_rlIntegralLeft_sub_le_of_le {α T : ℝ} (hα0 : 0 < α) (hα1 : α < 1) (hT : 0 < T)
-    {ϕ G : ℝ → ℝ} [hG : Fact (IsNFunction G)] (hϕ : IsNFunctionDensity ϕ)
-    (hG_eq : G = nFunctionOfDensity ϕ) {gMin gMax : ℝ}
-    (hsim : HasSimonenkoBounds ϕ G gMin gMax) (hgMin1 : 1 < gMin) (hgMinMax : gMin ≤ gMax)
+    {G : ℝ → ℝ} [hG : Fact (IsNFunction G)] {gMin gMax : ℝ}
+    (hsc : HasScalingBounds G gMin gMax) (hgMin1 : 1 < gMin) (hgMinMax : gMin ≤ gMax)
     (hαg : 1 < α * gMin) (w : OrliczSpace ℝ G (intervalMeasure T))
     {t₁ t₂ : ℝ} (ht₁ : t₁ ∈ Icc (0 : ℝ) T) (ht₂ : t₂ ∈ Icc (0 : ℝ) T) (ht₁₂ : t₁ ≤ t₂) :
     |rlIntegralLeft α 0 (w : ℝ → ℝ) t₂ - rlIntegralLeft α 0 (w : ℝ → ℝ) t₁| ≤
-      holderContinuityConst α T ϕ gMin * ‖w‖ * (t₂ - t₁) ^ (α - 1 / gMin) := by
+      holderContinuityConst α T G gMin * ‖w‖ * (t₂ - t₁) ^ (α - 1 / gMin) := by
   have hβ_pos : 0 < α - 1 / gMin := by rw [sub_pos, div_lt_iff₀ (by linarith)]; linarith
   rcases eq_or_lt_of_le ht₁₂ with rfl | hδ
   · rw [sub_self, abs_zero, sub_self, Real.zero_rpow hβ_pos.ne', mul_zero]
@@ -610,13 +598,13 @@ private lemma abs_rlIntegralLeft_sub_le_of_le {α T : ℝ} (hα0 : 0 < α) (hα1
   have hGamma := Real.Gamma_pos_of_pos hα0
   have hmeas_rpow : ∀ b : ℝ, Measurable (fun τ : ℝ ↦ (b - τ) ^ (α - 1)) :=
     fun b ↦ (measurable_const.sub measurable_id).pow_const _
-  obtain ⟨hint_12, hbd_12⟩ := bound_Ioo_dominated_piece hα0 hα1 hT hϕ hG_eq hsim hgMin1 hgMinMax
+  obtain ⟨hint_12, hbd_12⟩ := bound_Ioo_dominated_piece hα0 hα1 hT hsc hgMin1 hgMinMax
     hαg w ht₁.1 ht₁₂ ht₂.2 le_rfl hδT (hmeas_rpow t₂)
     (fun τ hτ ↦ by rw [abs_of_nonneg (Real.rpow_nonneg (sub_nonneg.2 hτ.2.le) _)])
-  obtain ⟨hint_02, _⟩ := bound_Ioo_dominated_piece hα0 hα1 hT hϕ hG_eq hsim hgMin1 hgMinMax
+  obtain ⟨hint_02, _⟩ := bound_Ioo_dominated_piece hα0 hα1 hT hsc hgMin1 hgMinMax
     hαg w le_rfl ht₂.1 ht₂.2 ((sub_zero t₂).le.trans ht₂.2) le_rfl (hmeas_rpow t₂)
     (fun τ hτ ↦ by rw [abs_of_nonneg (Real.rpow_nonneg (sub_nonneg.2 hτ.2.le) _)])
-  obtain ⟨hint_01, _⟩ := bound_Ioo_dominated_piece hα0 hα1 hT hϕ hG_eq hsim hgMin1 hgMinMax
+  obtain ⟨hint_01, _⟩ := bound_Ioo_dominated_piece hα0 hα1 hT hsc hgMin1 hgMinMax
     hαg w le_rfl ht₁.1 ht₁.2 ((sub_zero t₁).le.trans ht₁.2) le_rfl (hmeas_rpow t₁)
     (fun τ hτ ↦ by rw [abs_of_nonneg (Real.rpow_nonneg (sub_nonneg.2 hτ.2.le) _)])
   have hint_01_t2 : IntegrableOn (fun τ ↦ (t₂ - τ) ^ (α - 1) * (w : ℝ → ℝ) τ)
@@ -643,13 +631,13 @@ private lemma abs_rlIntegralLeft_sub_le_of_le {α T : ℝ} (hα0 : 0 < α) (hα1
           -(∫ τ in Ioo 0 t₁, ((t₁ - τ) ^ (α - 1) - (t₂ - τ) ^ (α - 1)) * (w : ℝ → ℝ) τ) by
         rw [← integral_neg]; refine setIntegral_congr_fun measurableSet_Ioo fun τ _ ↦ by ring]
     ring
-  obtain ⟨_, _, _, hC₂_pos⟩ := auxConsts_pos hα0 hα1 hT hϕ hgMin1 hαg
+  obtain ⟨_, _, _, hC₂_pos⟩ := auxConsts_pos hα0 hα1 hT hG.out hgMin1 hαg
   have hI₂_bd : |∫ τ in Ioo 0 t₁, ((t₁ - τ) ^ (α - 1) - (t₂ - τ) ^ (α - 1)) * (w : ℝ → ℝ) τ| ≤
-      (auxC₁ α T ϕ gMin + auxC₂ α T ϕ gMin) * ‖w‖ * δ ^ (α - 1 / gMin) := by
+      (auxC₁ α T G gMin + auxC₂ α T G gMin) * ‖w‖ * δ ^ (α - 1 / gMin) := by
     set m := max 0 (t₁ - δ)
     have hm_t₁ : m ≤ t₁ := max_le ht₁.1 (by linarith)
     have h_sub_le : t₁ - m ≤ δ := by have : t₁ - δ ≤ m := le_max_right _ _; linarith
-    obtain ⟨hint_m_t₁, hnear_bd⟩ := bound_Ioo_dominated_piece hα0 hα1 hT hϕ hG_eq hsim
+    obtain ⟨hint_m_t₁, hnear_bd⟩ := bound_Ioo_dominated_piece hα0 hα1 hT hsc
       hgMin1 hgMinMax hαg w (le_max_left _ _) hm_t₁ ht₁.2 h_sub_le hδT
       (k := fun τ ↦ (t₁ - τ) ^ (α - 1) - (t₂ - τ) ^ (α - 1))
       ((hmeas_rpow t₁).sub (hmeas_rpow t₂))
@@ -659,10 +647,10 @@ private lemma abs_rlIntegralLeft_sub_le_of_le {α T : ℝ} (hα0 : 0 < α) (hα1
         exact sub_le_self _ (Real.rpow_nonneg (by linarith [hτ.2, hδ_pos]) _))
     rcases le_or_gt t₁ δ with ht₁_le | ht₁_gt
     · rw [max_eq_left (sub_nonpos.2 ht₁_le)] at hnear_bd
-      have hC₂_nonneg : 0 ≤ auxC₂ α T ϕ gMin * ‖w‖ * δ ^ (α - 1 / gMin) := by positivity
+      have hC₂_nonneg : 0 ≤ auxC₂ α T G gMin * ‖w‖ * δ ^ (α - 1 / gMin) := by positivity
       linarith
     · have hm_eq : m = t₁ - δ := max_eq_right (sub_nonneg.2 ht₁_gt.le)
-      obtain ⟨hint_far, hfar_bd⟩ := bound_Ioo_diff_far_piece hα0 hα1 hT hϕ hG_eq hsim
+      obtain ⟨hint_far, hfar_bd⟩ := bound_Ioo_diff_far_piece hα0 hα1 hT hsc
         hgMin1 hgMinMax hαg w ht₂.2 hδ_pos ht₁_gt
       have hint_far' : IntegrableOn
           (fun τ ↦ ((t₁ - τ) ^ (α - 1) - (t₂ - τ) ^ (α - 1)) * (w : ℝ → ℝ) τ)
@@ -678,40 +666,40 @@ private lemma abs_rlIntegralLeft_sub_le_of_le {α T : ℝ} (hα0 : 0 < α) (hα1
     (∫ τ in Ioo t₁ t₂, (t₂ - τ) ^ (α - 1) * (w : ℝ → ℝ) τ)
     (∫ τ in Ioo 0 t₁, ((t₁ - τ) ^ (α - 1) - (t₂ - τ) ^ (α - 1)) * (w : ℝ → ℝ) τ)
   have hbd_12' : |∫ τ in Ioo t₁ t₂, (t₂ - τ) ^ (α - 1) * (w : ℝ → ℝ) τ| ≤
-      auxC₁ α T ϕ gMin * ‖w‖ * δ ^ (α - 1 / gMin) := by
+      auxC₁ α T G gMin * ‖w‖ * δ ^ (α - 1 / gMin) := by
     simpa [δ] using hbd_12
   have hsum_bd : |∫ τ in Ioo t₁ t₂, (t₂ - τ) ^ (α - 1) * (w : ℝ → ℝ) τ| +
       |∫ τ in Ioo 0 t₁, ((t₁ - τ) ^ (α - 1) - (t₂ - τ) ^ (α - 1)) * (w : ℝ → ℝ) τ| ≤
-      (2 * auxC₁ α T ϕ gMin + auxC₂ α T ϕ gMin) * ‖w‖ * δ ^ (α - 1 / gMin) := by
+      (2 * auxC₁ α T G gMin + auxC₂ α T G gMin) * ‖w‖ * δ ^ (α - 1 / gMin) := by
     calc |∫ τ in Ioo t₁ t₂, (t₂ - τ) ^ (α - 1) * (w : ℝ → ℝ) τ| +
           |∫ τ in Ioo 0 t₁, ((t₁ - τ) ^ (α - 1) - (t₂ - τ) ^ (α - 1)) * (w : ℝ → ℝ) τ|
-        ≤ auxC₁ α T ϕ gMin * ‖w‖ * δ ^ (α - 1 / gMin) +
-          (auxC₁ α T ϕ gMin + auxC₂ α T ϕ gMin) * ‖w‖ * δ ^ (α - 1 / gMin) :=
+        ≤ auxC₁ α T G gMin * ‖w‖ * δ ^ (α - 1 / gMin) +
+          (auxC₁ α T G gMin + auxC₂ α T G gMin) * ‖w‖ * δ ^ (α - 1 / gMin) :=
           add_le_add hbd_12' hI₂_bd
-      _ = (2 * auxC₁ α T ϕ gMin + auxC₂ α T ϕ gMin) * ‖w‖ * δ ^ (α - 1 / gMin) := by ring
+      _ = (2 * auxC₁ α T G gMin + auxC₂ α T G gMin) * ‖w‖ * δ ^ (α - 1 / gMin) := by ring
   refine (mul_le_mul_of_nonneg_left (htri.trans hsum_bd)
     (one_div_pos.2 hGamma).le).trans_eq ?_
   dsimp [holderContinuityConst, δ]; ring
 
-/-- **Proposition 3.4 (`P34`) of `main.tex` — Hölder continuity of $\mathbf{I}_{0^+}^\alpha$**:
-for `0 < α < 1`, `0 < T`, `G = nFunctionOfDensity ϕ` with Simonenko exponents `1 < gMin ≤ gMax`,
-and `1 < α * gMin`, the left-sided Riemann–Liouville integral of any `w ∈ L^G(0, T)` is
-Hölder continuous on `[0, T]` with exponent `α - 1 / gMin`. -/
+/-- **Proposition 3.3 of `main.tex` — Hölder continuity of $\mathbf{I}_{0^+}^\alpha$**:
+for `0 < α < 1`, `0 < T`, any $N$-function `G` satisfying `HasScalingBounds G gMin gMax` with
+`1 < gMin ≤ gMax` (including any Section 2.1 right-continuous generator satisfying `(2.7)`), and
+`1 < α * gMin`, the left-sided Riemann–Liouville integral of any `w ∈ L^G(0, T)` is Hölder
+continuous on `[0, T]` with exponent `α - 1 / gMin`. -/
 theorem abs_rlIntegralLeft_sub_le {α T : ℝ} (hα0 : 0 < α) (hα1 : α < 1) (hT : 0 < T)
-    {ϕ G : ℝ → ℝ} [hG : Fact (IsNFunction G)] (hϕ : IsNFunctionDensity ϕ)
-    (hG_eq : G = nFunctionOfDensity ϕ) {gMin gMax : ℝ}
-    (hsim : HasSimonenkoBounds ϕ G gMin gMax) (hgMin1 : 1 < gMin) (hgMinMax : gMin ≤ gMax)
+    {G : ℝ → ℝ} [hG : Fact (IsNFunction G)] {gMin gMax : ℝ}
+    (hsc : HasScalingBounds G gMin gMax) (hgMin1 : 1 < gMin) (hgMinMax : gMin ≤ gMax)
     (hαg : 1 < α * gMin) (w : OrliczSpace ℝ G (intervalMeasure T))
     {t₁ t₂ : ℝ} (ht₁ : t₁ ∈ Icc (0 : ℝ) T) (ht₂ : t₂ ∈ Icc (0 : ℝ) T) :
     |rlIntegralLeft α 0 (w : ℝ → ℝ) t₂ - rlIntegralLeft α 0 (w : ℝ → ℝ) t₁| ≤
-      holderContinuityConst α T ϕ gMin * ‖w‖ * |t₂ - t₁| ^ (α - 1 / gMin) := by
+      holderContinuityConst α T G gMin * ‖w‖ * |t₂ - t₁| ^ (α - 1 / gMin) := by
   rcases le_total t₁ t₂ with ht₁₂ | ht₂₁
   · rw [abs_of_nonneg (sub_nonneg.2 ht₁₂)]
-    exact abs_rlIntegralLeft_sub_le_of_le hα0 hα1 hT hϕ hG_eq hsim hgMin1 hgMinMax hαg w
+    exact abs_rlIntegralLeft_sub_le_of_le hα0 hα1 hT hsc hgMin1 hgMinMax hαg w
       ht₁ ht₂ ht₁₂
   · rw [abs_sub_comm (rlIntegralLeft α 0 (w : ℝ → ℝ) t₂), abs_sub_comm t₂ t₁,
       abs_of_nonneg (sub_nonneg.2 ht₂₁)]
-    exact abs_rlIntegralLeft_sub_le_of_le hα0 hα1 hT hϕ hG_eq hsim hgMin1 hgMinMax hαg w
+    exact abs_rlIntegralLeft_sub_le_of_le hα0 hα1 hT hsc hgMin1 hgMinMax hαg w
       ht₂ ht₁ ht₂₁
 
 /-- The left-sided Riemann–Liouville fractional integral anchored at `0` vanishes at `0`. -/
@@ -721,32 +709,32 @@ theorem abs_rlIntegralLeft_sub_le {α T : ℝ} (hα0 : 0 < α) (hα1 : α < 1) (
     Measure.restrict_empty, integral_zero_measure]
 
 /-- Explicit positive pointwise / $L^\infty$ bound constant for $\mathbf{I}_{0^+}^\alpha$
-under `1 < α * gMin` (`main.tex` Proposition 3.5, eq. `(3.16)`). -/
-noncomputable def supBoundConst (α T : ℝ) (ϕ : ℝ → ℝ) (gMin : ℝ) : ℝ :=
-  auxC₁ α T ϕ gMin / Real.Gamma α
+under `1 < α * gMin` (`main.tex` Proposition 3.4, eq. `(3.16)`). -/
+noncomputable def supBoundConst (α T : ℝ) (G : ℝ → ℝ) (gMin : ℝ) : ℝ :=
+  auxC₁ α T G gMin / Real.Gamma α
 
-/-- Positivity of `supBoundConst α T ϕ gMin` under `1 < α * gMin`. -/
+/-- Positivity of `supBoundConst α T G gMin` under `1 < α * gMin`. -/
 theorem supBoundConst_pos {α T : ℝ} (hα0 : 0 < α) (hα1 : α < 1) (hT : 0 < T)
-    {ϕ : ℝ → ℝ} (hϕ : IsNFunctionDensity ϕ) {gMin : ℝ} (hgMin1 : 1 < gMin)
+    {G : ℝ → ℝ} (hG : IsNFunction G) {gMin : ℝ} (hgMin1 : 1 < gMin)
     (hαg : 1 < α * gMin) :
-    0 < supBoundConst α T ϕ gMin := by
-  obtain ⟨_, _, hC₁, _⟩ := auxConsts_pos hα0 hα1 hT hϕ hgMin1 hαg
+    0 < supBoundConst α T G gMin := by
+  obtain ⟨_, _, hC₁, _⟩ := auxConsts_pos hα0 hα1 hT hG hgMin1 hαg
   have hGamma := Real.Gamma_pos_of_pos hα0
   dsimp [supBoundConst]; positivity
 
-/-- **Proposition 3.5 (`P35`, eq. `(3.16)`) of `main.tex` — pointwise bound**:
-for every `w ∈ L^G(0, T)` and `x ∈ [0, T]`,
-`|rlIntegralLeft α 0 w x| ≤ supBoundConst α T ϕ gMin * x ^ (α - 1 / gMin) * ‖w‖`. -/
+/-- **Proposition 3.4 (eq. `(3.16)`) of `main.tex` — pointwise bound**: for any $N$-function `G`
+satisfying `HasScalingBounds G gMin gMax` with `1 < gMin ≤ gMax` and `1 < α * gMin`, every
+`w ∈ L^G(0, T)` and `x ∈ [0, T]` satisfy
+`|rlIntegralLeft α 0 w x| ≤ supBoundConst α T G gMin * x ^ (α - 1 / gMin) * ‖w‖`. -/
 theorem abs_rlIntegralLeft_le {α T : ℝ} (hα0 : 0 < α) (hα1 : α < 1) (hT : 0 < T)
-    {ϕ G : ℝ → ℝ} [hG : Fact (IsNFunction G)] (hϕ : IsNFunctionDensity ϕ)
-    (hG_eq : G = nFunctionOfDensity ϕ) {gMin gMax : ℝ}
-    (hsim : HasSimonenkoBounds ϕ G gMin gMax) (hgMin1 : 1 < gMin) (hgMinMax : gMin ≤ gMax)
+    {G : ℝ → ℝ} [hG : Fact (IsNFunction G)] {gMin gMax : ℝ}
+    (hsc : HasScalingBounds G gMin gMax) (hgMin1 : 1 < gMin) (hgMinMax : gMin ≤ gMax)
     (hαg : 1 < α * gMin) (w : OrliczSpace ℝ G (intervalMeasure T))
     {x : ℝ} (hx : x ∈ Icc (0 : ℝ) T) :
     |rlIntegralLeft α 0 (w : ℝ → ℝ) x| ≤
-      supBoundConst α T ϕ gMin * x ^ (α - 1 / gMin) * ‖w‖ := by
+      supBoundConst α T G gMin * x ^ (α - 1 / gMin) * ‖w‖ := by
   have hGamma := Real.Gamma_pos_of_pos hα0
-  obtain ⟨_, hbd⟩ := bound_Ioo_dominated_piece hα0 hα1 hT hϕ hG_eq hsim hgMin1 hgMinMax hαg w
+  obtain ⟨_, hbd⟩ := bound_Ioo_dominated_piece hα0 hα1 hT hsc hgMin1 hgMinMax hαg w
     le_rfl hx.1 hx.2 (by linarith [hx.2]) hx.2
     (k := fun τ ↦ (x - τ) ^ (α - 1)) ((measurable_const.sub measurable_id).pow_const _)
     (fun τ hτ ↦ by rw [abs_of_nonneg (Real.rpow_nonneg (sub_nonneg.2 hτ.2.le) _)])
@@ -764,14 +752,13 @@ end FractionalHolderAndSup
 section OperatorAndCompactness
 
 private lemma integrableOn_rlKernel {α T : ℝ} (hα0 : 0 < α) (hα1 : α < 1) (hT : 0 < T)
-    {ϕ G : ℝ → ℝ} [hG : Fact (IsNFunction G)] (hϕ : IsNFunctionDensity ϕ)
-    (hG_eq : G = nFunctionOfDensity ϕ) {gMin gMax : ℝ}
-    (hsim : HasSimonenkoBounds ϕ G gMin gMax) (hgMin1 : 1 < gMin) (hgMinMax : gMin ≤ gMax)
+    {G : ℝ → ℝ} [hG : Fact (IsNFunction G)] {gMin gMax : ℝ}
+    (hsc : HasScalingBounds G gMin gMax) (hgMin1 : 1 < gMin) (hgMinMax : gMin ≤ gMax)
     (hαg : 1 < α * gMin) (w : OrliczSpace ℝ G (intervalMeasure T))
     {x : ℝ} (hx : x ∈ Icc (0 : ℝ) T) :
     IntegrableOn (fun τ ↦ ((x - τ) ^ (α - 1) / Real.Gamma α) • (w : ℝ → ℝ) τ)
       (Ioo 0 x) volume := by
-  obtain ⟨hint, _⟩ := bound_Ioo_dominated_piece hα0 hα1 hT hϕ hG_eq hsim hgMin1 hgMinMax hαg w
+  obtain ⟨hint, _⟩ := bound_Ioo_dominated_piece hα0 hα1 hT hsc hgMin1 hgMinMax hαg w
     le_rfl hx.1 hx.2 (by linarith [hx.2]) hx.2
     (k := fun τ ↦ (x - τ) ^ (α - 1)) ((measurable_const.sub measurable_id).pow_const _)
     (fun τ hτ ↦ by rw [abs_of_nonneg (Real.rpow_nonneg (sub_nonneg.2 hτ.2.le) _)])
@@ -779,70 +766,67 @@ private lemma integrableOn_rlKernel {α T : ℝ} (hα0 : 0 < α) (hα1 : α < 1)
     (fun τ _ ↦ by rw [smul_eq_mul]; ring) measurableSet_Ioo
 
 private lemma continuous_rlIntegralLeft_Icc {α T : ℝ} (hα0 : 0 < α) (hα1 : α < 1) (hT : 0 < T)
-    {ϕ G : ℝ → ℝ} [hG : Fact (IsNFunction G)] (hϕ : IsNFunctionDensity ϕ)
-    (hG_eq : G = nFunctionOfDensity ϕ) {gMin gMax : ℝ}
-    (hsim : HasSimonenkoBounds ϕ G gMin gMax) (hgMin1 : 1 < gMin) (hgMinMax : gMin ≤ gMax)
+    {G : ℝ → ℝ} [hG : Fact (IsNFunction G)] {gMin gMax : ℝ}
+    (hsc : HasScalingBounds G gMin gMax) (hgMin1 : 1 < gMin) (hgMinMax : gMin ≤ gMax)
     (hαg : 1 < α * gMin) (w : OrliczSpace ℝ G (intervalMeasure T)) :
     Continuous (fun x : Icc (0 : ℝ) T ↦ rlIntegralLeft α 0 (w : ℝ → ℝ) x.1) := by
   have hβ_pos : 0 < α - 1 / gMin := by rw [sub_pos, div_lt_iff₀ (by linarith)]; linarith
-  have hC_nonneg : 0 ≤ holderContinuityConst α T ϕ gMin * ‖w‖ :=
-    mul_nonneg (holderContinuityConst_pos hα0 hα1 hT hϕ hgMin1 hαg).le (norm_nonneg w)
+  have hC_nonneg : 0 ≤ holderContinuityConst α T G gMin * ‖w‖ :=
+    mul_nonneg (holderContinuityConst_pos hα0 hα1 hT hG.out hgMin1 hαg).le (norm_nonneg w)
   rw [continuous_iff_continuousAt]; intro x₀; rw [ContinuousAt, Metric.tendsto_nhds]; intro ε hε
   have hcont_maj : Continuous (fun x : Icc (0 : ℝ) T ↦
-      holderContinuityConst α T ϕ gMin * ‖w‖ * (dist x x₀) ^ (α - 1 / gMin)) :=
+      holderContinuityConst α T G gMin * ‖w‖ * (dist x x₀) ^ (α - 1 / gMin)) :=
     continuous_const.mul ((continuous_id.dist continuous_const).rpow_const
       fun _ ↦ Or.inr hβ_pos.le)
   have hlim : Tendsto (fun x : Icc (0 : ℝ) T ↦
-      holderContinuityConst α T ϕ gMin * ‖w‖ * (dist x x₀) ^ (α - 1 / gMin))
+      holderContinuityConst α T G gMin * ‖w‖ * (dist x x₀) ^ (α - 1 / gMin))
       (𝓝 x₀) (𝓝 0) := by
     convert hcont_maj.tendsto x₀ using 2
     rw [dist_self, Real.zero_rpow hβ_pos.ne', mul_zero]
   filter_upwards [(Metric.tendsto_nhds.1 hlim) ε hε] with x hx
   rw [Real.dist_eq] at hx ⊢
   rw [sub_zero, abs_of_nonneg (mul_nonneg hC_nonneg (Real.rpow_nonneg dist_nonneg _))] at hx
-  have hbd := abs_rlIntegralLeft_sub_le hα0 hα1 hT hϕ hG_eq hsim hgMin1 hgMinMax hαg w x₀.2 x.2
+  have hbd := abs_rlIntegralLeft_sub_le hα0 hα1 hT hsc hgMin1 hgMinMax hαg w x₀.2 x.2
   rw [Subtype.dist_eq, Real.dist_eq] at hx
   exact lt_of_le_of_lt hbd hx
 
 private lemma norm_continuousMap_rl_le {α T : ℝ} (hα0 : 0 < α) (hα1 : α < 1) (hT : 0 < T)
-    {ϕ G : ℝ → ℝ} [hG : Fact (IsNFunction G)] (hϕ : IsNFunctionDensity ϕ)
-    (hG_eq : G = nFunctionOfDensity ϕ) {gMin gMax : ℝ}
-    (hsim : HasSimonenkoBounds ϕ G gMin gMax) (hgMin1 : 1 < gMin) (hgMinMax : gMin ≤ gMax)
+    {G : ℝ → ℝ} [hG : Fact (IsNFunction G)] {gMin gMax : ℝ}
+    (hsc : HasScalingBounds G gMin gMax) (hgMin1 : 1 < gMin) (hgMinMax : gMin ≤ gMax)
     (hαg : 1 < α * gMin) (w : OrliczSpace ℝ G (intervalMeasure T)) :
     ‖(⟨fun x : Icc (0 : ℝ) T ↦ rlIntegralLeft α 0 (w : ℝ → ℝ) x.1,
-        continuous_rlIntegralLeft_Icc hα0 hα1 hT hϕ hG_eq hsim hgMin1 hgMinMax hαg w⟩ :
+        continuous_rlIntegralLeft_Icc hα0 hα1 hT hsc hgMin1 hgMinMax hαg w⟩ :
         C(Icc (0 : ℝ) T, ℝ))‖ ≤
-      supBoundConst α T ϕ gMin * T ^ (α - 1 / gMin) * ‖w‖ := by
+      supBoundConst α T G gMin * T ^ (α - 1 / gMin) * ‖w‖ := by
   have hβ_pos : 0 < α - 1 / gMin := by rw [sub_pos, div_lt_iff₀ (by linarith)]; linarith
-  have hC_pos := supBoundConst_pos hα0 hα1 hT hϕ hgMin1 hαg
+  have hC_pos := supBoundConst_pos hα0 hα1 hT hG.out hgMin1 hαg
   refine (ContinuousMap.norm_le _ (by positivity)).2 fun x ↦ ?_
   rw [ContinuousMap.coe_mk, Real.norm_eq_abs]
-  exact (abs_rlIntegralLeft_le hα0 hα1 hT hϕ hG_eq hsim hgMin1 hgMinMax hαg w x.2).trans
+  exact (abs_rlIntegralLeft_le hα0 hα1 hT hsc hgMin1 hgMinMax hαg w x.2).trans
     (mul_le_mul_of_nonneg_right
       (mul_le_mul_of_nonneg_left (Real.rpow_le_rpow x.2.1 x.2.2 hβ_pos.le) hC_pos.le)
       (norm_nonneg w))
 
 /-- The left-sided Riemann–Liouville fractional integral as a bounded linear operator
 `OrliczSpace ℝ G (intervalMeasure T) →L[ℝ] C(Icc (0 : ℝ) T, ℝ)`
-(`main.tex` Propositions 3.4–3.6). -/
+(`main.tex` Propositions 3.3–3.5). -/
 noncomputable def rlIntegralLeftCont {α T : ℝ} (hα0 : 0 < α) (hα1 : α < 1) (hT : 0 < T)
-    {ϕ : ℝ → ℝ} (G : ℝ → ℝ) [hG : Fact (IsNFunction G)] (hϕ : IsNFunctionDensity ϕ)
-    (hG_eq : G = nFunctionOfDensity ϕ) {gMin gMax : ℝ}
-    (hsim : HasSimonenkoBounds ϕ G gMin gMax) (hgMin1 : 1 < gMin) (hgMinMax : gMin ≤ gMax)
+    (G : ℝ → ℝ) [hG : Fact (IsNFunction G)] {gMin gMax : ℝ}
+    (hsc : HasScalingBounds G gMin gMax) (hgMin1 : 1 < gMin) (hgMinMax : gMin ≤ gMax)
     (hαg : 1 < α * gMin) :
     OrliczSpace ℝ G (intervalMeasure T) →L[ℝ] C(Icc (0 : ℝ) T, ℝ) :=
   LinearMap.mkContinuous
     { toFun := fun w ↦
         ⟨fun x ↦ rlIntegralLeft α 0 (w : ℝ → ℝ) x.1,
-          continuous_rlIntegralLeft_Icc hα0 hα1 hT hϕ hG_eq hsim hgMin1 hgMinMax hαg w⟩
+          continuous_rlIntegralLeft_Icc hα0 hα1 hT hsc hgMin1 hgMinMax hαg w⟩
       map_add' := fun u v ↦ by
         ext x; simp only [ContinuousMap.coe_mk, ContinuousMap.add_apply]
         rcases eq_or_lt_of_le x.2.1 with hx0 | _
         · simp [← hx0]
         · have hu_int :=
-            integrableOn_rlKernel hα0 hα1 hT hϕ hG_eq hsim hgMin1 hgMinMax hαg u x.2
+            integrableOn_rlKernel hα0 hα1 hT hsc hgMin1 hgMinMax hαg u x.2
           have hv_int :=
-            integrableOn_rlKernel hα0 hα1 hT hϕ hG_eq hsim hgMin1 hgMinMax hαg v x.2
+            integrableOn_rlKernel hα0 hα1 hT hsc hgMin1 hgMinMax hαg v x.2
           have h1 :
               ((u + v : OrliczSpace ℝ G (intervalMeasure T)) : ℝ → ℝ)
                 =ᵐ[volume.restrict (Ioc 0 T)] (u : ℝ → ℝ) + (v : ℝ → ℝ) := by
@@ -860,7 +844,7 @@ noncomputable def rlIntegralLeftCont {α T : ℝ} (hα0 : 0 < α) (hα1 : α < 1
           smul_eq_mul]
         rcases eq_or_lt_of_le x.2.1 with hx0 | _
         · simp [← hx0]
-        · have hw_int := integrableOn_rlKernel hα0 hα1 hT hϕ hG_eq hsim hgMin1 hgMinMax hαg w x.2
+        · have hw_int := integrableOn_rlKernel hα0 hα1 hT hsc hgMin1 hgMinMax hαg w x.2
           have h1 :
               ((c • w : OrliczSpace ℝ G (intervalMeasure T)) : ℝ → ℝ)
                 =ᵐ[volume.restrict (Ioc 0 T)] c • (w : ℝ → ℝ) := by
@@ -873,58 +857,55 @@ noncomputable def rlIntegralLeftCont {α T : ℝ} (hα0 : 0 < α) (hα1 : α < 1
           rw [← smul_eq_mul, ← integral_smul]
           refine integral_congr_ae (hae.mono fun τ hτ ↦ ?_)
           dsimp only; rw [hτ, Pi.smul_apply, smul_comm] }
-    (supBoundConst α T ϕ gMin * T ^ (α - 1 / gMin))
-    (norm_continuousMap_rl_le hα0 hα1 hT hϕ hG_eq hsim hgMin1 hgMinMax hαg)
+    (supBoundConst α T G gMin * T ^ (α - 1 / gMin))
+    (norm_continuousMap_rl_le hα0 hα1 hT hsc hgMin1 hgMinMax hαg)
 
 /-- Pointwise evaluation of `rlIntegralLeftCont`. -/
 @[simp] theorem rlIntegralLeftCont_apply {α T : ℝ} (hα0 : 0 < α) (hα1 : α < 1) (hT : 0 < T)
-    {ϕ : ℝ → ℝ} (G : ℝ → ℝ) [hG : Fact (IsNFunction G)] (hϕ : IsNFunctionDensity ϕ)
-    (hG_eq : G = nFunctionOfDensity ϕ) {gMin gMax : ℝ}
-    (hsim : HasSimonenkoBounds ϕ G gMin gMax) (hgMin1 : 1 < gMin) (hgMinMax : gMin ≤ gMax)
+    (G : ℝ → ℝ) [hG : Fact (IsNFunction G)] {gMin gMax : ℝ}
+    (hsc : HasScalingBounds G gMin gMax) (hgMin1 : 1 < gMin) (hgMinMax : gMin ≤ gMax)
     (hαg : 1 < α * gMin) (w : OrliczSpace ℝ G (intervalMeasure T)) (x : Icc (0 : ℝ) T) :
-    rlIntegralLeftCont hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg w x =
+    rlIntegralLeftCont hα0 hα1 hT G hsc hgMin1 hgMinMax hαg w x =
       rlIntegralLeft α 0 (w : ℝ → ℝ) x.1 := by
   rw [rlIntegralLeftCont]; rfl
 
 /-- Every function in the image of `rlIntegralLeftCont` vanishes at `0`. -/
 theorem rlIntegralLeftCont_zero {α T : ℝ} (hα0 : 0 < α) (hα1 : α < 1) (hT : 0 < T)
-    {ϕ : ℝ → ℝ} (G : ℝ → ℝ) [hG : Fact (IsNFunction G)] (hϕ : IsNFunctionDensity ϕ)
-    (hG_eq : G = nFunctionOfDensity ϕ) {gMin gMax : ℝ}
-    (hsim : HasSimonenkoBounds ϕ G gMin gMax) (hgMin1 : 1 < gMin) (hgMinMax : gMin ≤ gMax)
+    (G : ℝ → ℝ) [hG : Fact (IsNFunction G)] {gMin gMax : ℝ}
+    (hsc : HasScalingBounds G gMin gMax) (hgMin1 : 1 < gMin) (hgMinMax : gMin ≤ gMax)
     (hαg : 1 < α * gMin) (w : OrliczSpace ℝ G (intervalMeasure T)) :
-    rlIntegralLeftCont hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg w
+    rlIntegralLeftCont hα0 hα1 hT G hsc hgMin1 hgMinMax hαg w
       ⟨0, ⟨le_rfl, hT.le⟩⟩ = 0 := by
   simp
 
 /-- Supremum norm bound for `rlIntegralLeftCont`. -/
 theorem norm_rlIntegralLeftCont_le {α T : ℝ} (hα0 : 0 < α) (hα1 : α < 1) (hT : 0 < T)
-    {ϕ : ℝ → ℝ} (G : ℝ → ℝ) [hG : Fact (IsNFunction G)] (hϕ : IsNFunctionDensity ϕ)
-    (hG_eq : G = nFunctionOfDensity ϕ) {gMin gMax : ℝ}
-    (hsim : HasSimonenkoBounds ϕ G gMin gMax) (hgMin1 : 1 < gMin) (hgMinMax : gMin ≤ gMax)
+    (G : ℝ → ℝ) [hG : Fact (IsNFunction G)] {gMin gMax : ℝ}
+    (hsc : HasScalingBounds G gMin gMax) (hgMin1 : 1 < gMin) (hgMinMax : gMin ≤ gMax)
     (hαg : 1 < α * gMin) (w : OrliczSpace ℝ G (intervalMeasure T)) :
-    ‖rlIntegralLeftCont hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg w‖ ≤
-      supBoundConst α T ϕ gMin * T ^ (α - 1 / gMin) * ‖w‖ :=
-  norm_continuousMap_rl_le hα0 hα1 hT hϕ hG_eq hsim hgMin1 hgMinMax hαg w
+    ‖rlIntegralLeftCont hα0 hα1 hT G hsc hgMin1 hgMinMax hαg w‖ ≤
+      supBoundConst α T G gMin * T ^ (α - 1 / gMin) * ‖w‖ :=
+  norm_continuousMap_rl_le hα0 hα1 hT hsc hgMin1 hgMinMax hαg w
 
-/-- **Proposition 3.6 of `main.tex` — Arzelà–Ascoli compactness**: for every `R : ℝ`, the image
+/-- **Proposition 3.5 of `main.tex` — Arzelà–Ascoli compactness**: for every `R : ℝ`, the image
 under `rlIntegralLeftCont` of `Metric.closedBall (0 : OrliczSpace ℝ G (intervalMeasure T)) R` has
-compact closure in `C(Icc (0 : ℝ) T, ℝ)`. -/
+compact closure in `C(Icc (0 : ℝ) T, ℝ)`. Holds for any $N$-function `G` satisfying
+`HasScalingBounds G gMin gMax` with `1 < gMin ≤ gMax` and `1 < α * gMin`. -/
 theorem isCompact_closure_image_ball_rlIntegralLeftCont {α T : ℝ} (hα0 : 0 < α) (hα1 : α < 1)
-    (hT : 0 < T) {ϕ : ℝ → ℝ} (G : ℝ → ℝ) [hG : Fact (IsNFunction G)]
-    (hϕ : IsNFunctionDensity ϕ) (hG_eq : G = nFunctionOfDensity ϕ) {gMin gMax : ℝ}
-    (hsim : HasSimonenkoBounds ϕ G gMin gMax) (hgMin1 : 1 < gMin) (hgMinMax : gMin ≤ gMax)
+    (hT : 0 < T) (G : ℝ → ℝ) [hG : Fact (IsNFunction G)] {gMin gMax : ℝ}
+    (hsc : HasScalingBounds G gMin gMax) (hgMin1 : 1 < gMin) (hgMinMax : gMin ≤ gMax)
     (hαg : 1 < α * gMin) (R : ℝ) :
-    IsCompact (closure (rlIntegralLeftCont hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg ''
+    IsCompact (closure (rlIntegralLeftCont hα0 hα1 hT G hsc hgMin1 hgMinMax hαg ''
       Metric.closedBall 0 R)) := by
-  set L := rlIntegralLeftCont hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg
+  set L := rlIntegralLeftCont hα0 hα1 hT G hsc hgMin1 hgMinMax hαg
   let hHomeo : C(Icc (0 : ℝ) T, ℝ) ≃ₜ ((Icc (0 : ℝ) T) →ᵇ ℝ) :=
     (ContinuousMap.isometryEquivBoundedOfCompact (Icc (0 : ℝ) T) ℝ).toHomeomorph
   have hβ_pos : 0 < α - 1 / gMin := by rw [sub_pos, div_lt_iff₀ (by linarith)]; linarith
-  have hSup_pos := supBoundConst_pos hα0 hα1 hT hϕ hgMin1 hαg
-  have hHold_pos := holderContinuityConst_pos hα0 hα1 hT hϕ hgMin1 hαg
+  have hSup_pos := supBoundConst_pos hα0 hα1 hT hG.out hgMin1 hαg
+  have hHold_pos := holderContinuityConst_pos hα0 hα1 hT hG.out hgMin1 hαg
   set R' := max R 0
-  set M_R := supBoundConst α T ϕ gMin * T ^ (α - 1 / gMin) * R'
-  set K_R := holderContinuityConst α T ϕ gMin * R'
+  set M_R := supBoundConst α T G gMin * T ^ (α - 1 / gMin) * R'
+  set K_R := holderContinuityConst α T G gMin * R'
   set A : Set ((Icc (0 : ℝ) T) →ᵇ ℝ) := hHomeo '' (L '' Metric.closedBall 0 R)
   have hA_compact : IsCompact (closure A) := by
     refine BoundedContinuousFunction.arzela_ascoli (Metric.closedBall (0 : ℝ) M_R)
@@ -934,7 +915,7 @@ theorem isCompact_closure_image_ball_rlIntegralLeftCont {α T : ℝ} (hα0 : 0 <
       have hw_le : ‖w‖ ≤ R' := by
         rw [Metric.mem_closedBall, dist_zero_right] at hw; exact hw.trans (le_max_left _ _)
       exact (ContinuousMap.norm_coe_le_norm (L w) x).trans
-        ((norm_rlIntegralLeftCont_le hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg w).trans
+        ((norm_rlIntegralLeftCont_le hα0 hα1 hT G hsc hgMin1 hgMinMax hαg w).trans
           (mul_le_mul_of_nonneg_left hw_le (by positivity)))
     · refine (Metric.uniformEquicontinuous_iff.2 fun ε hε ↦ ?_).equicontinuous
       set δ := min 1 ((ε / (K_R + 1)) ^ (1 / (α - 1 / gMin)))
@@ -952,8 +933,8 @@ theorem isCompact_closure_image_ball_rlIntegralLeftCont {α T : ℝ} (hα0 : 0 <
       have hK_nonneg : 0 ≤ K_R := mul_nonneg hHold_pos.le (le_max_right _ _)
       calc dist ((hHomeo (L w)) x₁) ((hHomeo (L w)) x₂)
           = |rlIntegralLeft α 0 (w : ℝ → ℝ) x₁.1 - rlIntegralLeft α 0 (w : ℝ → ℝ) x₂.1| := rfl
-        _ ≤ holderContinuityConst α T ϕ gMin * ‖w‖ * |x₁.1 - x₂.1| ^ (α - 1 / gMin) :=
-            abs_rlIntegralLeft_sub_le hα0 hα1 hT hϕ hG_eq hsim hgMin1 hgMinMax hαg w x₂.2 x₁.2
+        _ ≤ holderContinuityConst α T G gMin * ‖w‖ * |x₁.1 - x₂.1| ^ (α - 1 / gMin) :=
+            abs_rlIntegralLeft_sub_le hα0 hα1 hT hsc hgMin1 hgMinMax hαg w x₂.2 x₁.2
         _ ≤ K_R * (ε / (K_R + 1)) :=
             mul_le_mul (mul_le_mul_of_nonneg_left hw_le hHold_pos.le) hdist_rpow
               (Real.rpow_nonneg (abs_nonneg _) _) hK_nonneg

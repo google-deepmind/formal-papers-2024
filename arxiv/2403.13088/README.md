@@ -60,3 +60,7 @@ None. All compiled mathematical definitions, lemmas, propositions, and theorems 
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
+
+## Related formalizations
+
+- **Companion Lean/Rocq/Coq formalization (Max Zeuner, Matthias Hutzler)** ([https://github.com/agda/cubical/blob/master/Cubical/Papers/FunctorialQcQsSchemes.agda](https://github.com/agda/cubical/blob/master/Cubical/Papers/FunctorialQcQsSchemes.agda)) — Original Lean/Rocq/Coq formalization referenced in arXiv:2403.13088; this Lean 4 package is an independent AI-generated formalization from the paper.

@@ -38,6 +38,10 @@ related_formalizations:
     relationship: "builds-on"
   - id: "https://github.com/TauCetiProject/TauCeti"
     relationship: "builds-on"
+  - id: "prior-mechanization-arxiv-2404.14919"
+    name: "Original Isabelle/AFP formalization (Laura P. Gamboa Guzman, Kristin Y. Rozier)"
+    relationship: "independent"
+    note: "Original Isabelle/AFP formalization described in arXiv:2404.14919; this Lean 4 package is an independent AI-generated formalization from the paper."
 
 automation:
   methods:

@@ -44,3 +44,7 @@ All results are stated on canonical Mathlib carriers: `AbsoluteValue`, `AddValua
 | `FiniteAdeleCover.lean` | Section 5.2.3 | `FinsetAdeleRing.toFiniteAdeleRing`, `FinsetAdeleRing.support`, `FinsetAdeleRing.ofFiniteAdeleSupport`, `FinsetAdeleRing.algebraMap_inducing`, `FinsetAdeleRing.algebraMap_isOpenEmbedding`, `finiteAdeleRing_locallyCompactSpace`, `numberFieldFiniteAdeleRing_locallyCompactSpace` |
 | `FiniteAdeleTopology.lean` | Section 4.2.2 & Section 5.2.3 Remark | `principalIdealAdeles`, `principalIdealAdeles_submodulesRingBasis`, `hasBasis_nhds_zero_ringSmul`, `principalIdealAdeles_topology_eq`, `hasBasis_nhds_zero_maximalIdealPow`, `hasBasis_nhds_zero_fieldSmul`, `finiteAdeleRing_locallyCompactSpace_of_nhds_zero` |
 | `AdeleRing.lean` | Sections 4.1, 4.3, 5.3, 6.3 | `adeleRing_locallyCompactSpace`, `numberFieldAdeleRing_locallyCompactSpace`, `infinitePlaceRealIsometryEquiv`, `infinitePlaceComplexIsometryEquiv`, `infiniteAdeleRingEquivMixedSpace`, `infiniteAdeleHomeomorphMixedSpace`, `ratAdeleRingEquiv`, `ratAdeleHomeomorph` |
+
+## Related formalizations
+
+- **Companion Lean formalization (Salvatore Mercuri)** ([https://github.com/mariainesdff/LocalClassFieldTheory](https://github.com/mariainesdff/LocalClassFieldTheory)) — Original Lean formalization referenced in arXiv:2405.19270; this Lean 4 package is an independent AI-generated formalization from the paper.

@@ -10,7 +10,7 @@ module
    authors is implied. See README.md.
 -/
 
-public import PaperLib.Logic.NeighborhoodModal.ActionModel
+public import Papers.arxiv_2406_10010.Prerequisites.Logic.NeighborhoodModal.ActionModel
 public import Mathlib.Data.Fintype.Basic
 public import Mathlib.Data.Finset.Card
 public import Mathlib.Data.Set.Finite.Basic

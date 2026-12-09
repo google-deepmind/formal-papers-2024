@@ -13,7 +13,7 @@ module
 
 public import Papers.arxiv_2401_03274.Defs
 public import Papers.arxiv_2401_03274.MultipleConclusion
-public import PaperLib.Logic.MatrixLogic.FilterDuality
+public import Papers.arxiv_2401_03274.Prerequisites.Logic.MatrixLogic.FilterDuality
 import Mathlib.Order.Zorn
 
 /-!

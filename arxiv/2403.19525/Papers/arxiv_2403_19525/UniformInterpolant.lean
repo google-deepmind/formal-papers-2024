@@ -11,7 +11,7 @@ module
 -/
 
 public import Papers.arxiv_2403_19525.Defs
-public import PaperLib.Logic.Intuitionistic.UniformInterpolation
+public import Papers.arxiv_2403_19525.Prerequisites.Logic.Intuitionistic.UniformInterpolation
 
 /-!
 # Parametric Uniform Post-Interpolants, Upward Approximations, and Relative Projectivity

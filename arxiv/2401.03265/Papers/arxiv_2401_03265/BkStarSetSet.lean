@@ -13,8 +13,8 @@ module
 
 public import PaperLib.Logic.MatrixLogic.Calculi
 public import PaperLib.Logic.MatrixLogic.Consequence
-public import PaperLib.Logic.MatrixLogic.Disjunction
-public import PaperLib.Logic.MatrixLogic.Monadic
+public import Papers.arxiv_2401_03265.Prerequisites.Logic.MatrixLogic.Disjunction
+public import Papers.arxiv_2401_03265.Prerequisites.Logic.MatrixLogic.Monadic
 public import Papers.arxiv_2401_03265.Semantics
 public import Papers.arxiv_2401_03265.Examples
 public import Papers.arxiv_2401_03265.BkSetSet

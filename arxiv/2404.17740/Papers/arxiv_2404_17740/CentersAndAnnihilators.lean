@@ -10,7 +10,7 @@ module
    endorsement by the original authors is implied. See README.md.
 -/
 
-public import PaperLib.Algebra.NonAssociative.Leibniz.Ternary
+public import Papers.arxiv_2404_17740.Prerequisites.Algebra.NonAssociative.Leibniz.Ternary
 
 /-!
 # Section 2: Subalgebras, Ideals, Annihilators, Centers, and Inner Derivations

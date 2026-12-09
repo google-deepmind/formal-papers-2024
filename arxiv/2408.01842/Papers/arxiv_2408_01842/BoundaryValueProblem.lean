@@ -161,10 +161,12 @@ def IsWeakSolution {α T : ℝ} (hα0 : 0 < α) (hα1 : α < 1) (hT : 0 < T)
         oddNFunctionDeriv ϕ ((CaputoOrliczSpace.caputoDeriv v.1 : ℝ → ℝ) t) *
           (CaputoOrliczSpace.caputoDeriv ψ.1 : ℝ → ℝ) t =
       ∫ t in Ioc 0 T,
-        a t (caputoZeroContRep hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg v
-          (projIcc 0 T hT.le t)) *
-          caputoZeroContRep hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg ψ
-            (projIcc 0 T hT.le t)
+        a t (caputoZeroContRep hα0 hα1 hT G
+            (hasScalingBounds_nFunction hϕ hG_eq hsim (by linarith) hgMinMax)
+            hgMin1 hgMinMax hαg v (projIcc 0 T hT.le t)) *
+          caputoZeroContRep hα0 hα1 hT G
+            (hasScalingBounds_nFunction hϕ hG_eq hsim (by linarith) hgMinMax)
+            hgMin1 hgMinMax hαg ψ (projIcc 0 T hT.le t)
 
 /-- **Energy functional $\mathcal{J} : \mathcal{O}_0^{\alpha, G} \to \mathbb{R}$ (`main.tex`
 eq. `(4.2)`)**:
@@ -177,8 +179,9 @@ noncomputable def energyFunctional {α T : ℝ} (hα0 : 0 < α) (hα1 : α < 1) 
     (v : CaputoOrliczZeroSpace α T (hα0 := hα0) (hα1 := hα1) hT G) : ℝ :=
   caputoZeroModular v.1 -
     ∫ t in Ioc 0 T,
-      potentialOfRHS a t (caputoZeroContRep hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg v
-        (projIcc 0 T hT.le t))
+      potentialOfRHS a t (caputoZeroContRep hα0 hα1 hT G
+        (hasScalingBounds_nFunction hϕ hG_eq hsim (by linarith) hgMinMax)
+        hgMin1 hgMinMax hαg v (projIcc 0 T hT.le t))
 
 theorem energyFunctional_def {α T : ℝ} (hα0 : 0 < α) (hα1 : α < 1) (hT : 0 < T)
     {ϕ : ℝ → ℝ} (G : ℝ → ℝ) [Fact (IsNFunction G)] (hϕ : IsNFunctionDensity ϕ)
@@ -189,8 +192,9 @@ theorem energyFunctional_def {α T : ℝ} (hα0 : 0 < α) (hα1 : α < 1) (hT : 
     energyFunctional hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg a v =
       caputoZeroModular v.1 -
         ∫ t in Ioc 0 T,
-          potentialOfRHS a t (caputoZeroContRep hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg v
-            (projIcc 0 T hT.le t)) := by
+          potentialOfRHS a t (caputoZeroContRep hα0 hα1 hT G
+            (hasScalingBounds_nFunction hϕ hG_eq hsim (by linarith) hgMinMax)
+            hgMin1 hgMinMax hαg v (projIcc 0 T hT.le t)) := by
   unfold energyFunctional
   rfl
 
@@ -201,6 +205,7 @@ theorem energyFunctional_def {α T : ℝ} (hα0 : 0 < α) (hα1 : α < 1) (hT : 
     (hαg : 1 < α * gMin) (a : ℝ → ℝ → ℝ) :
     energyFunctional hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg a 0 = 0 := by
   have hG : IsNFunction G := Fact.out
+  have hsc := hasScalingBounds_nFunction hϕ hG_eq hsim (by linarith) hgMinMax
   have hmod0 : caputoZeroModular (0 : CaputoOrliczSpace α T G) = 0 := by
     rw [caputoZeroModular_def]
     have h0 : ((CaputoOrliczSpace.caputoDeriv (0 : CaputoOrliczSpace α T G) : ℝ → ℝ)) =ᵐ[
@@ -215,10 +220,10 @@ theorem energyFunctional_def {α T : ℝ} (hα0 : 0 < α) (hα1 : α < 1) (hT : 
           rw [ht]
       _ = 0 := by simp [hG.map_zero]
   have hrep0 : ∀ t : ℝ,
-      caputoZeroContRep hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg 0
+      caputoZeroContRep hα0 hα1 hT G hsc hgMin1 hgMinMax hαg 0
         (projIcc 0 T hT.le t) = 0 := by
     intro t
-    have hmap : caputoZeroContRep hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg 0 = 0 := by
+    have hmap : caputoZeroContRep hα0 hα1 hT G hsc hgMin1 hgMinMax hαg 0 = 0 := by
       rw [← caputoZeroToContinuous_apply, map_zero]
     rw [hmap]
     rfl
@@ -240,10 +245,12 @@ private noncomputable def energyFDerivFun {α T : ℝ} (hα0 : 0 < α) (hα1 : �
       oddNFunctionDeriv ϕ ((CaputoOrliczSpace.caputoDeriv v.1 : ℝ → ℝ) t) *
         (CaputoOrliczSpace.caputoDeriv ψ.1 : ℝ → ℝ) t) -
     (∫ t in Ioc 0 T,
-      a t (caputoZeroContRep hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg v
-        (projIcc 0 T hT.le t)) *
-        caputoZeroContRep hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg ψ
-          (projIcc 0 T hT.le t))
+      a t (caputoZeroContRep hα0 hα1 hT G
+          (hasScalingBounds_nFunction hϕ hG_eq hsim (by linarith) hgMinMax)
+          hgMin1 hgMinMax hαg v (projIcc 0 T hT.le t)) *
+        caputoZeroContRep hα0 hα1 hT G
+          (hasScalingBounds_nFunction hϕ hG_eq hsim (by linarith) hgMinMax)
+          hgMin1 hgMinMax hαg ψ (projIcc 0 T hT.le t))
 
 private lemma integrable_rhs_mul_rep {α T : ℝ} (hα0 : 0 < α) (hα1 : α < 1) (hT : 0 < T)
     {ϕ : ℝ → ℝ} (G : ℝ → ℝ) [Fact (IsNFunction G)] (hϕ : IsNFunctionDensity ϕ)
@@ -253,25 +260,28 @@ private lemma integrable_rhs_mul_rep {α T : ℝ} (hα0 : 0 < α) (hα1 : α < 1
     (ha : ContinuousOn (Function.uncurry a) (Icc (0 : ℝ) T ×ˢ univ))
     (v ψ : CaputoOrliczZeroSpace α T (hα0 := hα0) (hα1 := hα1) hT G) :
     IntegrableOn (fun t ↦
-      a t (caputoZeroContRep hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg v
-        (projIcc 0 T hT.le t)) *
-        caputoZeroContRep hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg ψ
-          (projIcc 0 T hT.le t))
+      a t (caputoZeroContRep hα0 hα1 hT G
+          (hasScalingBounds_nFunction hϕ hG_eq hsim (by linarith) hgMinMax)
+          hgMin1 hgMinMax hαg v (projIcc 0 T hT.le t)) *
+        caputoZeroContRep hα0 hα1 hT G
+          (hasScalingBounds_nFunction hϕ hG_eq hsim (by linarith) hgMinMax)
+          hgMin1 hgMinMax hαg ψ (projIcc 0 T hT.le t))
       (Ioc 0 T) volume := by
+  have hsc := hasScalingBounds_nFunction hϕ hG_eq hsim (by linarith) hgMinMax
   have hcont_v : Continuous (fun t : ℝ ↦
-      caputoZeroContRep hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg v
+      caputoZeroContRep hα0 hα1 hT G hsc hgMin1 hgMinMax hαg v
         (projIcc 0 T hT.le t)) :=
-    (caputoZeroContRep hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg v).continuous.comp
+    (caputoZeroContRep hα0 hα1 hT G hsc hgMin1 hgMinMax hαg v).continuous.comp
       continuous_projIcc
   have hcont_ψ : Continuous (fun t : ℝ ↦
-      caputoZeroContRep hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg ψ
+      caputoZeroContRep hα0 hα1 hT G hsc hgMin1 hgMinMax hαg ψ
         (projIcc 0 T hT.le t)) :=
-    (caputoZeroContRep hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg ψ).continuous.comp
+    (caputoZeroContRep hα0 hα1 hT G hsc hgMin1 hgMinMax hαg ψ).continuous.comp
       continuous_projIcc
   have hcont_prod : ContinuousOn (fun t ↦
-      a t (caputoZeroContRep hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg v
+      a t (caputoZeroContRep hα0 hα1 hT G hsc hgMin1 hgMinMax hαg v
         (projIcc 0 T hT.le t)) *
-        caputoZeroContRep hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg ψ
+        caputoZeroContRep hα0 hα1 hT G hsc hgMin1 hgMinMax hαg ψ
           (projIcc 0 T hT.le t)) (Icc 0 T) :=
     (ha.comp (continuousOn_id.prodMk hcont_v.continuousOn) fun t ht ↦ ⟨ht, trivial⟩).mul
       hcont_ψ.continuousOn
@@ -287,6 +297,7 @@ private lemma energyFDerivFun_add {α T : ℝ} (hα0 : 0 < α) (hα1 : α < 1) (
     energyFDerivFun hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg a v (ψ₁ + ψ₂) =
       energyFDerivFun hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg a v ψ₁ +
         energyFDerivFun hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg a v ψ₂ := by
+  have hsc := hasScalingBounds_nFunction hϕ hG_eq hsim (by linarith) hgMinMax
   dsimp only [energyFDerivFun]
   have h1 : (fun t ↦ oddNFunctionDeriv ϕ ((CaputoOrliczSpace.caputoDeriv v.1 : ℝ → ℝ) t) *
         (CaputoOrliczSpace.caputoDeriv (ψ₁ + ψ₂).1 : ℝ → ℝ) t) =ᵐ[volume.restrict (Ioc 0 T)]
@@ -303,22 +314,22 @@ private lemma energyFDerivFun_add {α T : ℝ} (hα0 : 0 < α) (hα1 : α < 1) (
     filter_upwards [hsum] with t ht
     rw [ht, Pi.add_apply, mul_add]
   have h2 : ∀ t : ℝ,
-      a t (caputoZeroContRep hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg v
+      a t (caputoZeroContRep hα0 hα1 hT G hsc hgMin1 hgMinMax hαg v
         (projIcc 0 T hT.le t)) *
-        caputoZeroContRep hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg (ψ₁ + ψ₂)
+        caputoZeroContRep hα0 hα1 hT G hsc hgMin1 hgMinMax hαg (ψ₁ + ψ₂)
           (projIcc 0 T hT.le t) =
-      a t (caputoZeroContRep hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg v
+      a t (caputoZeroContRep hα0 hα1 hT G hsc hgMin1 hgMinMax hαg v
         (projIcc 0 T hT.le t)) *
-        caputoZeroContRep hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg ψ₁
+        caputoZeroContRep hα0 hα1 hT G hsc hgMin1 hgMinMax hαg ψ₁
           (projIcc 0 T hT.le t) +
-      a t (caputoZeroContRep hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg v
+      a t (caputoZeroContRep hα0 hα1 hT G hsc hgMin1 hgMinMax hαg v
         (projIcc 0 T hT.le t)) *
-        caputoZeroContRep hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg ψ₂
+        caputoZeroContRep hα0 hα1 hT G hsc hgMin1 hgMinMax hαg ψ₂
           (projIcc 0 T hT.le t) := by
     intro t
-    have hlin : caputoZeroContRep hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg (ψ₁ + ψ₂) =
-        caputoZeroContRep hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg ψ₁ +
-          caputoZeroContRep hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg ψ₂ := by
+    have hlin : caputoZeroContRep hα0 hα1 hT G hsc hgMin1 hgMinMax hαg (ψ₁ + ψ₂) =
+        caputoZeroContRep hα0 hα1 hT G hsc hgMin1 hgMinMax hαg ψ₁ +
+          caputoZeroContRep hα0 hα1 hT G hsc hgMin1 hgMinMax hαg ψ₂ := by
       simp only [← caputoZeroToContinuous_apply, map_add]
     rw [hlin, ContinuousMap.add_apply, mul_add]
   rw [integral_congr_ae h1,
@@ -337,6 +348,7 @@ private lemma energyFDerivFun_smul {α T : ℝ} (hα0 : 0 < α) (hα1 : α < 1) 
     (v ψ : CaputoOrliczZeroSpace α T (hα0 := hα0) (hα1 := hα1) hT G) :
     energyFDerivFun hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg a v (c • ψ) =
       c * energyFDerivFun hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg a v ψ := by
+  have hsc := hasScalingBounds_nFunction hϕ hG_eq hsim (by linarith) hgMinMax
   dsimp only [energyFDerivFun]
   have h1 : (fun t ↦ oddNFunctionDeriv ϕ ((CaputoOrliczSpace.caputoDeriv v.1 : ℝ → ℝ) t) *
         (CaputoOrliczSpace.caputoDeriv (c • ψ).1 : ℝ → ℝ) t) =ᵐ[volume.restrict (Ioc 0 T)]
@@ -350,17 +362,17 @@ private lemma energyFDerivFun_smul {α T : ℝ} (hα0 : 0 < α) (hα1 : α < 1) 
     rw [ht, Pi.smul_apply, smul_eq_mul]
     ring
   have h2 : ∀ t : ℝ,
-      a t (caputoZeroContRep hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg v
+      a t (caputoZeroContRep hα0 hα1 hT G hsc hgMin1 hgMinMax hαg v
         (projIcc 0 T hT.le t)) *
-        caputoZeroContRep hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg (c • ψ)
+        caputoZeroContRep hα0 hα1 hT G hsc hgMin1 hgMinMax hαg (c • ψ)
           (projIcc 0 T hT.le t) =
-      c * (a t (caputoZeroContRep hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg v
+      c * (a t (caputoZeroContRep hα0 hα1 hT G hsc hgMin1 hgMinMax hαg v
         (projIcc 0 T hT.le t)) *
-        caputoZeroContRep hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg ψ
+        caputoZeroContRep hα0 hα1 hT G hsc hgMin1 hgMinMax hαg ψ
           (projIcc 0 T hT.le t)) := by
     intro t
-    have hlin : caputoZeroContRep hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg (c • ψ) =
-        c • caputoZeroContRep hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg ψ := by
+    have hlin : caputoZeroContRep hα0 hα1 hT G hsc hgMin1 hgMinMax hαg (c • ψ) =
+        c • caputoZeroContRep hα0 hα1 hT G hsc hgMin1 hgMinMax hαg ψ := by
       simp only [← caputoZeroToContinuous_apply, map_smul]
     rw [hlin, ContinuousMap.smul_apply, smul_eq_mul]
     ring
@@ -377,13 +389,14 @@ private lemma exists_bound_energyFDerivFun {α T : ℝ} (hα0 : 0 < α) (hα1 : 
     (v : CaputoOrliczZeroSpace α T (hα0 := hα0) (hα1 := hα1) hT G) :
     ∃ C : ℝ, ∀ ψ : CaputoOrliczZeroSpace α T (hα0 := hα0) (hα1 := hα1) hT G,
       |energyFDerivFun hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg a v ψ| ≤ C * ‖ψ‖ := by
+  have hsc := hasScalingBounds_nFunction hϕ hG_eq hsim (by linarith) hgMinMax
   let gV := derivNemytskiiOrlicz hϕ hG_eq hsim hgMin1 hgMinMax (CaputoOrliczSpace.caputoDeriv v.1)
-  let repV := caputoZeroContRep hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg v
+  let repV := caputoZeroContRep hα0 hα1 hT G hsc hgMin1 hgMinMax hαg v
   have hcont_a : ContinuousOn (fun t : ℝ ↦ a t (repV (projIcc 0 T hT.le t))) (Icc 0 T) :=
     ha.comp (continuousOn_id.prodMk (repV.continuous.comp continuous_projIcc).continuousOn)
       fun t ht ↦ ⟨ht, trivial⟩
   obtain ⟨M_a, hM_a⟩ := isCompact_Icc.exists_bound_of_continuousOn hcont_a
-  let C_inf : ℝ := max 0 (supBoundConst α T ϕ gMin * T ^ (α - 1 / gMin))
+  let C_inf : ℝ := max 0 (supBoundConst α T G gMin * T ^ (α - 1 / gMin))
   refine ⟨2 * ‖gV‖ + T * max 0 M_a * C_inf, fun ψ ↦ ?_⟩
   dsimp only [energyFDerivFun]
   have hterm1 :
@@ -422,18 +435,18 @@ private lemma exists_bound_energyFDerivFun {α T : ℝ} (hα0 : 0 < α) (hα1 : 
   have hterm2 :
       |∫ t in Ioc 0 T,
           a t (repV (projIcc 0 T hT.le t)) *
-            caputoZeroContRep hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg ψ
+            caputoZeroContRep hα0 hα1 hT G hsc hgMin1 hgMinMax hαg ψ
               (projIcc 0 T hT.le t)| ≤
         T * max 0 M_a * C_inf * ‖ψ‖ := by
     have hrep_le : ∀ t ∈ Ioc 0 T,
-        |caputoZeroContRep hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg ψ
+        |caputoZeroContRep hα0 hα1 hT G hsc hgMin1 hgMinMax hαg ψ
           (projIcc 0 T hT.le t)| ≤ C_inf * ‖ψ‖ := by
       intro t _
       have h1 := ContinuousMap.norm_coe_le_norm
-        (caputoZeroContRep hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg ψ)
+        (caputoZeroContRep hα0 hα1 hT G hsc hgMin1 hgMinMax hαg ψ)
         (projIcc 0 T hT.le t)
       rw [Real.norm_eq_abs] at h1
-      have h2 := (norm_caputoZeroContRep_le hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg ψ).trans
+      have h2 := (norm_caputoZeroContRep_le hα0 hα1 hT G hsc hgMin1 hgMinMax hαg ψ).trans
         (mul_le_mul_of_nonneg_right (le_max_right 0 _) (caputoSemiNorm_nonneg ψ.1))
       have h3 : caputoSemiNorm ψ.1 ≤ ‖ψ‖ := (caputoSemiNorm_equiv_norm hα0 hα1 hT G ψ).1
       exact h1.trans (h2.trans (mul_le_mul_of_nonneg_left h3 (le_max_left 0 _)))
@@ -441,7 +454,7 @@ private lemma exists_bound_energyFDerivFun {α T : ℝ} (hα0 : 0 < α) (hα1 : 
     refine (norm_integral_le_integral_norm _).trans ?_
     have hmono_int : ∫ t in Ioc 0 T,
           ‖a t (repV (projIcc 0 T hT.le t)) *
-            caputoZeroContRep hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg ψ
+            caputoZeroContRep hα0 hα1 hT G hsc hgMin1 hgMinMax hαg ψ
               (projIcc 0 T hT.le t)‖ ≤
         ∫ _ in Ioc 0 T, max 0 M_a * (C_inf * ‖ψ‖) := by
       refine integral_mono_of_nonneg (Eventually.of_forall fun _ ↦ norm_nonneg _)
@@ -460,14 +473,14 @@ private lemma exists_bound_energyFDerivFun {α T : ℝ} (hα0 : 0 < α) (hα1 : 
             (CaputoOrliczSpace.caputoDeriv ψ.1 : ℝ → ℝ) t) -
         (∫ t in Ioc 0 T,
           a t (repV (projIcc 0 T hT.le t)) *
-            caputoZeroContRep hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg ψ
+            caputoZeroContRep hα0 hα1 hT G hsc hgMin1 hgMinMax hαg ψ
               (projIcc 0 T hT.le t))|
       ≤ |∫ t in Ioc 0 T,
           oddNFunctionDeriv ϕ ((CaputoOrliczSpace.caputoDeriv v.1 : ℝ → ℝ) t) *
             (CaputoOrliczSpace.caputoDeriv ψ.1 : ℝ → ℝ) t| +
         |∫ t in Ioc 0 T,
           a t (repV (projIcc 0 T hT.le t)) *
-            caputoZeroContRep hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg ψ
+            caputoZeroContRep hα0 hα1 hT G hsc hgMin1 hgMinMax hαg ψ
               (projIcc 0 T hT.le t)| := abs_sub _ _
     _ ≤ 2 * ‖gV‖ * ‖ψ‖ + T * max 0 M_a * C_inf * ‖ψ‖ := add_le_add hterm1 hterm2
     _ = (2 * ‖gV‖ + T * max 0 M_a * C_inf) * ‖ψ‖ := by ring
@@ -505,10 +518,12 @@ noncomputable def energyFDeriv {α T : ℝ} (hα0 : 0 < α) (hα1 : α < 1) (hT 
           oddNFunctionDeriv ϕ ((CaputoOrliczSpace.caputoDeriv v.1 : ℝ → ℝ) t) *
             (CaputoOrliczSpace.caputoDeriv ψ.1 : ℝ → ℝ) t) -
         (∫ t in Ioc 0 T,
-          a t (caputoZeroContRep hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg v
-            (projIcc 0 T hT.le t)) *
-            caputoZeroContRep hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg ψ
-              (projIcc 0 T hT.le t)) := by
+          a t (caputoZeroContRep hα0 hα1 hT G
+              (hasScalingBounds_nFunction hϕ hG_eq hsim (by linarith) hgMinMax)
+              hgMin1 hgMinMax hαg v (projIcc 0 T hT.le t)) *
+            caputoZeroContRep hα0 hα1 hT G
+              (hasScalingBounds_nFunction hϕ hG_eq hsim (by linarith) hgMinMax)
+              hgMin1 hgMinMax hαg ψ (projIcc 0 T hT.le t)) := by
   unfold energyFDeriv
   simp [energyFDerivFun]
 
@@ -742,36 +757,38 @@ private lemma hasFDerivAt_energyFunctional_pot_rem {α T : ℝ} (hα0 : 0 < α) 
     (hαg : 1 < α * gMin) {a : ℝ → ℝ → ℝ}
     (ha : ContinuousOn (Function.uncurry a) (Icc (0 : ℝ) T ×ˢ univ))
     (toC : CaputoOrliczZeroSpace α T (hα0 := hα0) (hα1 := hα1) hT G →L[ℝ] C(Icc (0 : ℝ) T, ℝ))
-    (htoC : toC = caputoZeroToContinuous hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg)
+    (htoC : toC = caputoZeroToContinuous hα0 hα1 hT G
+      (hasScalingBounds_nFunction hϕ hG_eq hsim (by linarith) hgMinMax) hgMin1 hgMinMax hαg)
     (v u : CaputoOrliczZeroSpace α T (hα0 := hα0) (hα1 := hα1) hT G) {ε η : ℝ} (hε : 0 < ε)
     (hη : ∀ x ∈ Icc (0 : ℝ) T ×ˢ
-      Icc (-(‖toC v‖ + max 0 (supBoundConst α T ϕ gMin * T ^ (α - 1 / gMin)) + 1))
-        (‖toC v‖ + max 0 (supBoundConst α T ϕ gMin * T ^ (α - 1 / gMin)) + 1),
+      Icc (-(‖toC v‖ + max 0 (supBoundConst α T G gMin * T ^ (α - 1 / gMin)) + 1))
+        (‖toC v‖ + max 0 (supBoundConst α T G gMin * T ^ (α - 1 / gMin)) + 1),
       ∀ y ∈ Icc (0 : ℝ) T ×ˢ
-        Icc (-(‖toC v‖ + max 0 (supBoundConst α T ϕ gMin * T ^ (α - 1 / gMin)) + 1))
-          (‖toC v‖ + max 0 (supBoundConst α T ϕ gMin * T ^ (α - 1 / gMin)) + 1),
+        Icc (-(‖toC v‖ + max 0 (supBoundConst α T G gMin * T ^ (α - 1 / gMin)) + 1))
+          (‖toC v‖ + max 0 (supBoundConst α T G gMin * T ^ (α - 1 / gMin)) + 1),
         dist x y < η →
           dist (Function.uncurry a x) (Function.uncurry a y) <
-            ε / (4 * (T * max 0 (supBoundConst α T ϕ gMin * T ^ (α - 1 / gMin)) + 1)))
+            ε / (4 * (T * max 0 (supBoundConst α T G gMin * T ^ (α - 1 / gMin)) + 1)))
     (hu_lt_one : ‖u - v‖ < 1)
-    (hu_lt_η : ‖u - v‖ < η / (max 0 (supBoundConst α T ϕ gMin * T ^ (α - 1 / gMin)) + 1)) :
+    (hu_lt_η : ‖u - v‖ < η / (max 0 (supBoundConst α T G gMin * T ^ (α - 1 / gMin)) + 1)) :
     |(∫ t in Ioc 0 T, potentialOfRHS a t (toC u (projIcc 0 T hT.le t))) -
       (∫ t in Ioc 0 T, potentialOfRHS a t (toC v (projIcc 0 T hT.le t))) -
       (∫ t in Ioc 0 T, a t (toC v (projIcc 0 T hT.le t)) *
         toC (u - v) (projIcc 0 T hT.le t))| ≤
       (ε / 4) * ‖u - v‖ := by
+  have hsc := hasScalingBounds_nFunction hϕ hG_eq hsim (by linarith) hgMinMax
   let h := u - v
   let repV : C(Icc (0 : ℝ) T, ℝ) := toC v
   let repH : C(Icc (0 : ℝ) T, ℝ) := toC h
-  let C_inf : ℝ := max 0 (supBoundConst α T ϕ gMin * T ^ (α - 1 / gMin))
+  let C_inf : ℝ := max 0 (supBoundConst α T G gMin * T ^ (α - 1 / gMin))
   have hC_inf_nn : 0 ≤ C_inf := le_max_left 0 _
   let M_box : ℝ := ‖repV‖ + C_inf + 1
   have hrepU : toC u = repV + repH := by
     dsimp only [repV, repH, h]
     rw [map_sub, add_sub_cancel]
   have hrepH_norm : ‖repH‖ ≤ C_inf * ‖h‖ := by
-    have h1 : ‖repH‖ ≤ supBoundConst α T ϕ gMin * T ^ (α - 1 / gMin) * caputoSemiNorm h.1 := by
-      have h0 := norm_caputoZeroContRep_le hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg h
+    have h1 : ‖repH‖ ≤ supBoundConst α T G gMin * T ^ (α - 1 / gMin) * caputoSemiNorm h.1 := by
+      have h0 := norm_caputoZeroContRep_le hα0 hα1 hT G hsc hgMin1 hgMinMax hαg h
       rwa [← caputoZeroToContinuous_apply, ← htoC] at h0
     exact (h1.trans (mul_le_mul_of_nonneg_right (le_max_right 0 _)
       (caputoSemiNorm_nonneg h.1))).trans
@@ -786,7 +803,7 @@ private lemma hasFDerivAt_energyFunctional_pot_rem {α T : ℝ} (hα0 : 0 < α) 
       (fun t ↦ a t (repV (projIcc 0 T hT.le t)) * toC h (projIcc 0 T hT.le t))
       (Ioc 0 T) volume := by
     have h0 := integrable_rhs_mul_rep hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg ha v h
-    simp_rw [← caputoZeroToContinuous_apply, ← htoC] at h0
+    simp_rw [← caputoZeroToContinuous_apply (hsc := hsc), ← htoC] at h0
     exact h0
   have hsub1 : (∫ t in Ioc 0 T, potentialOfRHS a t (toC u (projIcc 0 T hT.le t))) -
       (∫ t in Ioc 0 T, potentialOfRHS a t (repV (projIcc 0 T hT.le t))) =
@@ -889,16 +906,17 @@ theorem hasFDerivAt_energyFunctional {α T : ℝ} (hα0 : 0 < α) (hα1 : α < 1
     HasFDerivAt
       (energyFunctional hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg a)
       (energyFDeriv hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg ha v) v := by
+  have hsc := hasScalingBounds_nFunction hϕ hG_eq hsim (by linarith) hgMinMax
   let J := energyFunctional hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg a
   let dJ := energyFDeriv hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg ha v
-  let toC := caputoZeroToContinuous hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg
+  let toC := caputoZeroToContinuous hα0 hα1 hT G hsc hgMin1 hgMinMax hαg
   have htoC_eq : ∀ u : CaputoOrliczZeroSpace α T (hα0 := hα0) (hα1 := hα1) hT G,
-      caputoZeroContRep hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg u = toC u := fun u ↦
-    (caputoZeroToContinuous_apply hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg u).symm
+      caputoZeroContRep hα0 hα1 hT G hsc hgMin1 hgMinMax hαg u = toC u := fun u ↦
+    (caputoZeroToContinuous_apply hα0 hα1 hT G hsc hgMin1 hgMinMax hαg u).symm
   rw [hasFDerivAt_iff_tendsto (𝕜 := ℝ), Metric.tendsto_nhds]
   intro ε hε
   let repV : C(Icc (0 : ℝ) T, ℝ) := toC v
-  let C_inf : ℝ := max 0 (supBoundConst α T ϕ gMin * T ^ (α - 1 / gMin))
+  let C_inf : ℝ := max 0 (supBoundConst α T G gMin * T ^ (α - 1 / gMin))
   have hnem_cont := (continuous_derivNemytskiiOrlicz hϕ hG_eq hsim hgMin1 hgMinMax).continuousAt
     (x := CaputoOrliczSpace.caputoDeriv v.1)
   obtain ⟨δ₁, hδ₁_pos, hδ₁⟩ := Metric.tendsto_nhds_nhds.1 hnem_cont (ε / 8) (by linarith)
@@ -975,12 +993,13 @@ theorem continuous_energyFDeriv {α T : ℝ} (hα0 : 0 < α) (hα1 : α < 1) (hT
     (hαg : 1 < α * gMin) {a : ℝ → ℝ → ℝ}
     (ha : ContinuousOn (Function.uncurry a) (Icc (0 : ℝ) T ×ˢ univ)) :
     Continuous (energyFDeriv hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg ha) := by
+  have hsc := hasScalingBounds_nFunction hϕ hG_eq hsim (by linarith) hgMinMax
   refine continuous_iff_continuousAt.2 fun v ↦ ?_
   refine (Metric.continuousAt_iff
     (α := CaputoOrliczZeroSpace α T (hα0 := hα0) (hα1 := hα1) hT G)
     (β := CaputoOrliczZeroSpace α T (hα0 := hα0) (hα1 := hα1) hT G →L[ℝ] ℝ)).2 fun ε hε ↦ ?_
-  let repV := caputoZeroContRep hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg v
-  let C_inf : ℝ := max 0 (supBoundConst α T ϕ gMin * T ^ (α - 1 / gMin))
+  let repV := caputoZeroContRep hα0 hα1 hT G hsc hgMin1 hgMinMax hαg v
+  let C_inf : ℝ := max 0 (supBoundConst α T G gMin * T ^ (α - 1 / gMin))
   have hC_inf_nn : 0 ≤ C_inf := le_max_left 0 _
   have hnem_cont := (continuous_derivNemytskiiOrlicz hϕ hG_eq hsim hgMin1 hgMinMax).continuousAt
     (x := CaputoOrliczSpace.caputoDeriv v.1)
@@ -1006,8 +1025,8 @@ theorem continuous_energyFDeriv {α T : ℝ} (hα0 : 0 < α) (hα1 : α < 1) (hT
   rw [sub_apply, energyFDeriv_apply, energyFDeriv_apply, Real.norm_eq_abs]
   let gU := derivNemytskiiOrlicz hϕ hG_eq hsim hgMin1 hgMinMax (CaputoOrliczSpace.caputoDeriv u.1)
   let gV := derivNemytskiiOrlicz hϕ hG_eq hsim hgMin1 hgMinMax (CaputoOrliczSpace.caputoDeriv v.1)
-  let repU := caputoZeroContRep hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg u
-  let repΨ := caputoZeroContRep hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg ψ
+  let repU := caputoZeroContRep hα0 hα1 hT G hsc hgMin1 hgMinMax hαg u
+  let repΨ := caputoZeroContRep hα0 hα1 hT G hsc hgMin1 hgMinMax hαg ψ
   have hgUV_lt : ‖gU - gV‖ < ε / 8 := by
     have hderiv_dist : dist (CaputoOrliczSpace.caputoDeriv u.1)
         (CaputoOrliczSpace.caputoDeriv v.1) < δ₁ := by
@@ -1017,15 +1036,15 @@ theorem continuous_energyFDeriv {α T : ℝ} (hα0 : 0 < α) (hα1 : α < 1) (hT
     simpa [gU, gV, dist_eq_norm] using hδ₁ hderiv_dist
   have hrepUV_norm : ‖repU - repV‖ ≤ C_inf * ‖u - v‖ := by
     have heq : repU - repV =
-        caputoZeroContRep hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg (u - v) := by
+        caputoZeroContRep hα0 hα1 hT G hsc hgMin1 hgMinMax hαg (u - v) := by
       simp only [repU, repV, ← caputoZeroToContinuous_apply, map_sub]
     rw [heq]
-    have h1 := (norm_caputoZeroContRep_le hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg
+    have h1 := (norm_caputoZeroContRep_le hα0 hα1 hT G hsc hgMin1 hgMinMax hαg
       (u - v)).trans (mul_le_mul_of_nonneg_right (le_max_right 0 _) (caputoSemiNorm_nonneg _))
     exact h1.trans (mul_le_mul_of_nonneg_left (caputoSemiNorm_equiv_norm hα0 hα1 hT G (u - v)).1
       hC_inf_nn)
   have hrepΨ_norm : ‖repΨ‖ ≤ C_inf * ‖ψ‖ :=
-    ((norm_caputoZeroContRep_le hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg ψ).trans
+    ((norm_caputoZeroContRep_le hα0 hα1 hT G hsc hgMin1 hgMinMax hαg ψ).trans
       (mul_le_mul_of_nonneg_right (le_max_right 0 _) (caputoSemiNorm_nonneg _))).trans
       (mul_le_mul_of_nonneg_left (caputoSemiNorm_equiv_norm hα0 hα1 hT G ψ).1 hC_inf_nn)
   have ht1 :
@@ -1221,10 +1240,12 @@ theorem contDiff_one_energyFunctional {α T : ℝ} (hα0 : 0 < α) (hα1 : α < 
           oddNFunctionDeriv ϕ ((CaputoOrliczSpace.caputoDeriv v.1 : ℝ → ℝ) t) *
             (CaputoOrliczSpace.caputoDeriv ψ.1 : ℝ → ℝ) t) -
         (∫ t in Ioc 0 T,
-          a t (caputoZeroContRep hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg v
-            (projIcc 0 T hT.le t)) *
-            caputoZeroContRep hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg ψ
-              (projIcc 0 T hT.le t)) := by
+          a t (caputoZeroContRep hα0 hα1 hT G
+              (hasScalingBounds_nFunction hϕ hG_eq hsim (by linarith) hgMinMax)
+              hgMin1 hgMinMax hαg v (projIcc 0 T hT.le t)) *
+            caputoZeroContRep hα0 hα1 hT G
+              (hasScalingBounds_nFunction hϕ hG_eq hsim (by linarith) hgMinMax)
+              hgMin1 hgMinMax hαg ψ (projIcc 0 T hT.le t)) := by
   rw [(hasFDerivAt_energyFunctional hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg ha v).fderiv,
     energyFDeriv_apply]
 

@@ -10,7 +10,7 @@ module
 -/
 
 public import Papers.arxiv_2406_12867.Prelims
-public import PaperLib.RepresentationTheory.NicholsAlgebra.RankThreeGluing
+public import Papers.arxiv_2406_12867.Prerequisites.RepresentationTheory.NicholsAlgebra.RankThreeGluing
 public import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.RingTheory.RootsOfUnity.Complex
 

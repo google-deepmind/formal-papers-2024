@@ -105,3 +105,7 @@ formalized inside `namespace Papers.arxiv_2403_14064`:
    so `VDecl` formalizes the five completely specified core declarations (`block`, `axiom`,
    `opaque`, `def`, `example`), while inductive and quotient extensions are supported at the
    `VEnv.Ordered` level via sequences of `const` and `defeq` additions.
+
+## Related formalizations
+
+- **Lean4Lean (Lean 4 kernel formalization by Mario Carneiro)** ([https://github.com/digama0/lean4lean](https://github.com/digama0/lean4lean)) — Author's original Lean 4 formalization of the Lean 4 typechecker described in arXiv:2403.14064.

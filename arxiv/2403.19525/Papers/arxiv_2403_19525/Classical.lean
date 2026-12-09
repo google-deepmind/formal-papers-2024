@@ -10,7 +10,7 @@ module
    endorsement by the original authors is implied. See README.md.
 -/
 
-public import PaperLib.Logic.Intuitionistic.UniformInterpolation
+public import Papers.arxiv_2403_19525.Prerequisites.Logic.Intuitionistic.UniformInterpolation
 public import Papers.arxiv_2403_19525.Defs
 
 import PaperLib.Logic.Intuitionistic.Intermediate

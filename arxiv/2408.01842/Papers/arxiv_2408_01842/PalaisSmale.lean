@@ -175,8 +175,9 @@ private lemma bounded_of_isPalaisSmaleSeqAt {α T : ℝ} (hα0 : 0 < α) (hα1 :
               (u n)‖ * ‖u n‖ := hop
         _ ≤ 1 * ‖u n‖ := mul_le_mul_of_nonneg_right h1.le (norm_nonneg _)
         _ = ‖u n‖ := one_mul _
+    let hsc := hasScalingBounds_nFunction hϕ hG_eq hsim (by linarith) hgMinMax
     let wN := CaputoOrliczSpace.caputoDeriv (u n).1
-    let repN := caputoZeroContRep hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg (u n)
+    let repN := caputoZeroContRep hα0 hα1 hT G hsc hgMin1 hgMinMax hαg (u n)
     have hderiv_int_le :
         (∫ t in Ioc 0 T, oddNFunctionDeriv ϕ ((wN : ℝ → ℝ) t) * (wN : ℝ → ℝ) t) ≤
           k * caputoZeroModular (u n).1 := by
@@ -300,9 +301,13 @@ private lemma exists_weakLimit_caputoZeroSpace {α T : ℝ} (hα0 : 0 < α) (hα
     ∃ (v₀ : CaputoOrliczZeroSpace α T (hα0 := hα0) (hα1 := hα1) hT G) (σ : ℕ → ℕ),
       StrictMono σ ∧
       Tendsto
-        (fun n ↦ caputoZeroToContinuous hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg (u (σ n)))
+        (fun n ↦ caputoZeroToContinuous hα0 hα1 hT G
+          (hasScalingBounds_nFunction hϕ hG_eq hsim (by linarith) hgMinMax)
+          hgMin1 hgMinMax hαg (u (σ n)))
         atTop
-        (𝓝 (caputoZeroToContinuous hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg v₀)) ∧
+        (𝓝 (caputoZeroToContinuous hα0 hα1 hT G
+          (hasScalingBounds_nFunction hϕ hG_eq hsim (by linarith) hgMinMax)
+          hgMin1 hgMinMax hαg v₀)) ∧
       ∀ ψ : OrliczSpace ℝ (nComplement G) (intervalMeasure T),
         Tendsto
           (fun n ↦ ∫ t,
@@ -314,8 +319,9 @@ private lemma exists_weakLimit_caputoZeroSpace {α T : ℝ} (hα0 : 0 < α) (hα
               ∂(intervalMeasure T))) := by
   have hG : IsNFunction G := Fact.out
   have := isFiniteMeasure_intervalMeasure T
+  have hsc := hasScalingBounds_nFunction hϕ hG_eq hsim (by linarith) hgMinMax
   have hΔ2_G : SatisfiesDelta2 (toYoungFunction G) :=
-    (hasScalingBounds_nFunction hϕ hG_eq hsim (by linarith) hgMinMax).satisfiesDelta2 hG hgMinMax
+    hsc.satisfiesDelta2 hG hgMinMax
   have hΔ2_nComp : SatisfiesDelta2 (toYoungFunction (nComplement G)) :=
     satisfiesDelta2_nComplement hϕ hG_eq hsim hgMin1 hgMinMax
   have hw_bdd : ∃ B, ∀ n : ℕ, ‖CaputoOrliczSpace.caputoDeriv (u n).1‖ ≤ B := by
@@ -324,12 +330,12 @@ private lemma exists_weakLimit_caputoZeroSpace {α T : ℝ} (hα0 : 0 < α) (hα
     exact (caputoSemiNorm_equiv_norm hα0 hα1 hT G (u n)).1.trans (hR n)
   obtain ⟨φ₁, w₀, hφ₁, hw_lim⟩ :=
     OrliczSpace.exists_subseq_weakStar_tendsto_of_delta2 hΔ2_nComp hw_bdd
-  let toC := caputoZeroToContinuous hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg
+  let toC := caputoZeroToContinuous hα0 hα1 hT G hsc hgMin1 hgMinMax hαg
   have hmem_ball : ∀ n : ℕ, toC (u (φ₁ n)) ∈ closure (toC '' Metric.closedBall 0 R) := fun n ↦
     subset_closure ⟨u (φ₁ n), by
       rw [Metric.mem_closedBall, dist_zero_right]; exact hR (φ₁ n), rfl⟩
   obtain ⟨y₀, _, φ₂, hφ₂, hy_lim⟩ :=
-    (isCompact_closure_image_ball_caputoZeroToContinuous hα0 hα1 hT G hϕ hG_eq hsim hgMin1
+    (isCompact_closure_image_ball_caputoZeroToContinuous hα0 hα1 hT G hsc hgMin1
       hgMinMax hαg R).tendsto_subseq hmem_ball
   let σ : ℕ → ℕ := φ₁ ∘ φ₂
   have hσ : StrictMono σ := hφ₁.comp hφ₂
@@ -395,8 +401,9 @@ private lemma exists_weakLimit_caputoZeroSpace {α T : ℝ} (hα0 : 0 < α) (hα
       rw [← integral_sub hi1 hi2]
       change ∫ t in Ioc 0 T, _ = ∫ t in Ioc 0 T, _
       refine integral_congr_ae ?_
-      have hval_ae := caputoZeroContRep_ae_eq hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg
+      have hval_ae := caputoZeroContRep_ae_eq hα0 hα1 hT G hsc hgMin1 hgMinMax hαg
         (u (σ n))
+      dsimp only [toC]
       rw [caputoZeroToContinuous_apply]
       filter_upwards [hval_ae, hy₀_ae] with t ⟨hx, ht1⟩ ht2
       have hproj : projIcc 0 T hT.le t = ⟨t, hx⟩ := projIcc_of_mem hT.le hx
@@ -661,7 +668,7 @@ private lemma exists_weakLimit_caputoZeroSpace {α T : ℝ} (hα0 : 0 < α) (hα
     ext t
     have hae_ioo : ∀ᵐ s ∂volume, s ∈ Ioo 0 T →
         toC v₀ (projIcc 0 T hT.le s) = y₀ (projIcc 0 T hT.le s) := by
-      have hae1 := caputoZeroContRep_ae_eq hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg v₀
+      have hae1 := caputoZeroContRep_ae_eq hα0 hα1 hT G hsc hgMin1 hgMinMax hαg v₀
       dsimp only [toC]
       rw [caputoZeroToContinuous_apply]
       change ∀ᵐ s ∂volume.restrict (Ioc 0 T), _ at hae1
@@ -864,9 +871,13 @@ private lemma energyFunctional_deriv_gap_tendsto_zero {α T : ℝ} (hα0 : 0 < �
     (huρ : TauCeti.IsPalaisSmaleSeqAt
       (energyFunctional hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg a) c (u ∘ ρ))
     (hy_lim' : Tendsto
-      (fun n ↦ caputoZeroToContinuous hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg (u (ρ n)))
+      (fun n ↦ caputoZeroToContinuous hα0 hα1 hT G
+        (hasScalingBounds_nFunction hϕ hG_eq hsim (by linarith) hgMinMax)
+        hgMin1 hgMinMax hαg (u (ρ n)))
       atTop
-      (𝓝 (caputoZeroToContinuous hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg v₀)))
+      (𝓝 (caputoZeroToContinuous hα0 hα1 hT G
+        (hasScalingBounds_nFunction hϕ hG_eq hsim (by linarith) hgMinMax)
+        hgMin1 hgMinMax hαg v₀)))
     (hw_lim' : ∀ ψ : OrliczSpace ℝ (nComplement G) (intervalMeasure T),
       Tendsto (fun n ↦ ∫ t,
         ⟪(CaputoOrliczSpace.caputoDeriv (u (ρ n)).1 : ℝ → ℝ) t, (ψ : ℝ → ℝ) t⟫
@@ -881,7 +892,8 @@ private lemma energyFunctional_deriv_gap_tendsto_zero {α T : ℝ} (hα0 : 0 < �
           ((CaputoOrliczSpace.caputoDeriv (u (ρ n)).1 : ℝ → ℝ) t -
             (CaputoOrliczSpace.caputoDeriv v₀.1 : ℝ → ℝ) t))
       atTop (𝓝 0) := by
-  let toC := caputoZeroToContinuous hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg
+  let toC := caputoZeroToContinuous hα0 hα1 hT G
+    (hasScalingBounds_nFunction hϕ hG_eq hsim (by linarith) hgMinMax) hgMin1 hgMinMax hαg
   let J := energyFunctional hα0 hα1 hT G hϕ hG_eq hsim hgMin1 hgMinMax hαg a
   let w := CaputoOrliczSpace.caputoDeriv v₀.1
   let wSeq : ℕ → OrliczSpace ℝ G (intervalMeasure T) :=

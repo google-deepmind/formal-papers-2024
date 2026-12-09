@@ -60,3 +60,7 @@ All declarations live in `namespace Papers.arxiv_2402_06064` and are exported vi
    - In Lemma 2 (`th:valueexp`, `main.tex:555`), `W₁.value` is generalized from `T² → ℝ>0` to `T → T → ℝ≥0` matching Listing `list:networth` (`main.tex:470`) so it applies directly to `Γ.mintedprice` (which takes value `0` on uninitialized pools).
    - Following Section 2 (`main.tex:374`, `L532–546`), the trace type `Tx` includes all four AMM transaction kinds (`Create`, `Deposit`, `Redeem`, and `Swap`), with `Create` minting `√(v₀ · v₁)` LP tokens and `Redeem` supporting both partial redemption and full redemption (which zeroes reserves and uninitializes the pool, preserving Proposition 1 in all cases).
    - Example 2 (`main.tex:647,649`) cites `ex:results:suffopt` where `ex:results:swapdirection` is meant, and Example 3 (`main.tex:685`) omits the division slash in `(r₁ + x) / (r₀ - sw.y) = o(τ₀) / o(τ₁)`; both identities are verified in `Examples.lean`.
+
+## Related formalizations
+
+- **Original Lean formalization (Daniele Pusceddu, Massimo Bartoletti)** — Original Lean formalization described in arXiv:2402.06064; this Lean 4 package is an independent AI-generated formalization from the paper.

@@ -10,7 +10,7 @@ module
    original authors is implied. See README.md.
 -/
 
-public import PaperLib.Dynamics.NonautonomousDichotomy.RandomCocycle
+public import Papers.arxiv_2410_13697.Prerequisites.Dynamics.NonautonomousDichotomy.RandomCocycle
 public import Papers.arxiv_2410_13697.GrowthRates
 
 import Mathlib.Analysis.Normed.Operator.Banach

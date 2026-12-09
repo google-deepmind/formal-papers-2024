@@ -125,3 +125,7 @@ original authors is implied.
 | Sec. 3.3, App. A.3–A.4 | Functors `FCG`, `FSG` (Lemma 3.3.3, Lemma 3.3.5, App. A.3–A.4) | [EquivalenceConnFunctors.lean](Papers/arxiv_2401_10553/EquivalenceConnFunctors.lean) |
 | Sec. 3.3–3.4 | Lemma 3.3.7, Lemma 3.3.9, Theorem 3.3.1, Theorem 3.4.1 | [EquivalenceConnInv.lean](Papers/arxiv_2401_10553/EquivalenceConnInv.lean) |
 | Formalization notes | Compiling countermodels for Formalization notes 1–5 | [ErrataWitnesses.lean](Papers/arxiv_2401_10553/ErrataWitnesses.lean) |
+
+## Related formalizations
+
+- **AFP CubicalCategories (Isabelle/HOL formalization by Georg Struth and Tanguy Massacrier)** ([https://www.isa-afp.org/entries/CubicalCategories.html](https://www.isa-afp.org/entries/CubicalCategories.html)) — Authors' original Isabelle/HOL formalization in the Archive of Formal Proofs (January 2024) accompanying arXiv:2401.10553; this Lean 4 package is an independent AI-generated formalization from the paper.

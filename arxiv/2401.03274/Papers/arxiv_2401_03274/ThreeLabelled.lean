@@ -12,7 +12,7 @@ module
 -/
 
 public import Papers.arxiv_2401_03274.Defs
-public import PaperLib.Logic.MatrixLogic.LabelledStreamlining
+public import Papers.arxiv_2401_03274.Prerequisites.Logic.MatrixLogic.LabelledStreamlining
 
 /-!
 # Three-Labelled Sequent Calculi, Generating Subprocedure, and Streamlining

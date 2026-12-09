@@ -11,10 +11,10 @@ module
    authors is implied. See README.md.
 -/
 
-public import PaperLib.Order.PartialOrder.Pomonoid.Basic
-public import PaperLib.Order.PartialOrder.Pomonoid.Day
-public import PaperLib.Order.PartialOrder.Pomonoid.ClosedLowerSet
-public import PaperLib.Order.PartialOrder.Pomonoid.Chu
+public import Papers.arxiv_2404_06233.Prerequisites.Order.PartialOrder.Pomonoid.Basic
+public import Papers.arxiv_2404_06233.Prerequisites.Order.PartialOrder.Pomonoid.Day
+public import Papers.arxiv_2404_06233.Prerequisites.Order.PartialOrder.Pomonoid.ClosedLowerSet
+public import Papers.arxiv_2404_06233.Prerequisites.Order.PartialOrder.Pomonoid.Chu
 public import Papers.arxiv_2404_06233.Syntax
 
 /-!

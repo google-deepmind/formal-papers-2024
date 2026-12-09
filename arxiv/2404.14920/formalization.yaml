@@ -38,6 +38,11 @@ classification:
 related_formalizations:
   - id: "https://github.com/leanprover-community/mathlib4"
     relationship: "builds-on"
+  - id: "https://www.isa-afp.org/entries/Quaternions.html"
+    name: "Companion Isabelle/AFP/PVS formalization (Thaynara Arielly de Lima, Andréia Borges Avelar, André Luiz Galdino et al.)"
+    relationship: "independent"
+    url: "https://www.isa-afp.org/entries/Quaternions.html"
+    note: "Original Isabelle/AFP/PVS formalization referenced in arXiv:2404.14920; this Lean 4 package is an independent AI-generated formalization from the paper."
 
 automation:
   methods:

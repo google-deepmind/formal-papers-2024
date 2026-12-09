@@ -85,3 +85,7 @@ definitions fixed on the countably infinite variable alphabet `ℕ` at distinct 
   $\mathsf{CK} \oplus \mathsf{N}_{\Diamond} \oplus \mathsf{I}_{\Diamond\Box}$ from $\mathsf{FIK}$,
   separation of $\mathsf{CK} \oplus \mathsf{N}_{\Diamond} \oplus \mathsf{wCD}$ from $\mathsf{CK}$
   via $\mathsf{wCD}_{\Box}$, and Open Question 3).
+
+## Related formalizations
+
+- **CK (Rocq mechanization by de Groot, Shillito, and Clouston)** ([https://github.com/ianshil/CK](https://github.com/ianshil/CK)) — Authors' original Rocq/Coq mechanization accompanying arXiv:2408.00262 (LICS 2025, DOI 10.1109/LICS65433.2025.00059); this Lean 4 package is an independent AI-generated formalization from the paper.

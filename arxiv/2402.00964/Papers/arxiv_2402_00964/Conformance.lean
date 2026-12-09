@@ -14,7 +14,7 @@ Adaptation notice: AI-generated Lean 4 formalization adapted from the source pre
 Non-endorsement: The original authors do not endorse this adapted work.
 See README.md. -/
 
-public import PaperLib.Logic.TransitionSystem.SimulationLogic
+public import Papers.arxiv_2402_00964.Prerequisites.Logic.TransitionSystem.SimulationLogic
 
 /-!
 # Conformance Simulations and Logic $\mathcal{L}_{CS}$

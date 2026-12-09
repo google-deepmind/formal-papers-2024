@@ -39,6 +39,11 @@ related_formalizations:
     relationship: "builds-on"
   - id: "https://github.com/TauCetiProject/TauCeti"
     relationship: "builds-on"
+  - id: "https://github.com/mariainesdff/LocalClassFieldTheory"
+    name: "Companion Lean formalization (Salvatore Mercuri)"
+    relationship: "independent"
+    url: "https://github.com/mariainesdff/LocalClassFieldTheory"
+    note: "Original Lean formalization referenced in arXiv:2405.19270; this Lean 4 package is an independent AI-generated formalization from the paper."
 
 automation:
   methods:

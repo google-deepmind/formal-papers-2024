@@ -1,4 +1,5 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
 version: "v0.4"
 
 project:
@@ -30,6 +31,9 @@ sources:
 related_formalizations:
   - id: "https://github.com/leanprover-community/mathlib4"
     relationship: "builds-on"
+  - id: "https://github.com/teorth/pfr"
+    relationship: "independent"
+    note: "Independent Lean 4 formalization (Marton's conjecture (the polynomial Freiman-Ruzsa conjecture)) of arXiv:2404.02244."
 
 automation:
   methods:

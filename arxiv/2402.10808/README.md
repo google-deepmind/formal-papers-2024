@@ -231,3 +231,7 @@ Paper: Dmitrii Zakharov, *Most integers are not a sum of two palindromes*, `arXi
 | Subset swaps & `2 ^ S(p, q)` multiplicity, lines 211–219 | `Nat.setSymmetricSlice`, `Nat.digitSlice_setSymmetricSlice_mirror`, `Nat.digitSlice_setSymmetricSlice_of_disjoint_Ico`, `Papers.arxiv_2402_10808.zakharovSwapPair`, `Papers.arxiv_2402_10808.two_pow_zakharovMatchCount_unguarded_counterexample` (formalization note), `Papers.arxiv_2402_10808.two_pow_zakharovMatchCount_le_card_representations`, `Papers.arxiv_2402_10808.two_pow_zakharovMatchCount_le_card_representations_of_eq_zero_or_three_le` |
 | Unconditional sumset bound, lines 220–226 | `Papers.arxiv_2402_10808.card_add_basePalindromesOfLength_le` |
 | Large-`m` sum & `c < 1 / 4` (`c = 0.1`), lines 227–234 | `Papers.arxiv_2402_10808.sum_large_length_card_add_basePalindromesOfLength_eventually_lt`, `Papers.arxiv_2402_10808.eventually_card_sumsOfTwoBasePalindromesBelow_le_of_lt_quarter`, `Papers.arxiv_2402_10808.eventually_card_sumsOfTwoBasePalindromesBelow_le_one_tenth` |
+
+## Related formalizations
+
+- [https://github.com/ronak14p/green95-lean](https://github.com/ronak14p/green95-lean) — Independent Lean 4 formalization referencing arXiv:2402.10808.

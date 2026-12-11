@@ -2,6 +2,8 @@
 Copyright (c) 2026 Formal Papers Contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
+module
+
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Chris Monico, "An elementary proof of a
    universal approximation theorem", arXiv:2406.10002 (v2), https://arxiv.org/abs/2406.10002.
@@ -11,7 +13,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
    authors is implied. See README.md.
 -/
-module
 
 public import Papers.arxiv_2406_10002.Definitions
 public import Papers.arxiv_2406_10002.Separation

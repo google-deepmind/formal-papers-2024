@@ -2,6 +2,8 @@
 Copyright (c) 2026 Formal Papers Contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
+module
+
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Chris Monico, "An elementary proof of a
    universal approximation theorem", arXiv:2406.10002 (v2), https://arxiv.org/abs/2406.10002.
@@ -11,7 +13,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
    authors is implied. See README.md.
 -/
-module
 
 public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 public import Mathlib.Topology.ContinuousMap.Bounded.Normed
@@ -23,6 +24,7 @@ import Mathlib.Order.Filter.AtTopBot.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import Mathlib.Topology.Algebra.Monoid
 import Mathlib.Topology.Order.IntermediateValue
 
 /-!
@@ -232,15 +234,6 @@ lemma NN_affine_scale {σ : ℝ → ℝ} {n k : ℕ} (hk : 1 ≤ k)
   have h := NN_affine_comb hk hg (NN_const hk 0) s t 0
   simpa using h
 
-private lemma continuous_sum_fin {α : Type*} [TopologicalSpace α] {m : ℕ}
-    (f : Fin m → α → ℝ) (hf : ∀ i, Continuous (f i)) :
-    Continuous (fun x => ∑ i : Fin m, f i x) := by
-  induction m with
-  | zero => simp [continuous_const]
-  | succ m ih =>
-    simp_rw [Fin.sum_univ_castSucc]
-    exact (ih (fun i => f i.castSucc) (fun i => hf i.castSucc)).add (hf (Fin.last m))
-
 /-- Every function in `𝒩_k` is continuous (assuming `σ` is continuous). -/
 lemma NN_continuous {σ : ℝ → ℝ} (hσ : Continuous σ) {n k : ℕ}
     {g : (Fin n → ℝ) → ℝ} (hg : g ∈ NN σ n k) : Continuous g := by
@@ -250,11 +243,11 @@ lemma NN_continuous {σ : ℝ → ℝ} (hσ : Continuous σ) {n k : ℕ}
     cases k with
     | zero =>
       obtain ⟨a₀, a, rfl⟩ := hg
-      refine continuous_const.add (continuous_sum_fin _ fun i => ?_)
+      refine continuous_const.add (continuous_finsetSum Finset.univ fun i _ => ?_)
       exact continuous_const.mul (continuous_apply i)
     | succ k' =>
       obtain ⟨m, a₀, a, F, hF, rfl⟩ := hg
-      refine continuous_const.add (continuous_sum_fin _ fun j => ?_)
+      refine continuous_const.add (continuous_finsetSum Finset.univ fun j _ => ?_)
       obtain ⟨f, hf, hFeq⟩ := hF j
       rw [hFeq]
       exact continuous_const.mul (hσ.comp (ih hf))

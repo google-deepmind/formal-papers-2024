@@ -77,7 +77,7 @@ noncomputable def limitConst (lam : ℝ) : ℝ :=
 
 /-- A positive integer `n` is `t`-powersmooth if every prime-power divisor `p ^ k ∣ n`
 satisfies `p ^ k ≤ t`. -/
-def IsPowersmooth (t : ℝ) (n : ℕ) : Prop :=
+@[expose] def IsPowersmooth (t : ℝ) (n : ℕ) : Prop :=
   0 < n ∧ ∀ p k : ℕ, p.Prime → p ^ k ∣ n → (p ^ k : ℝ) ≤ t
 
 /-- Unique integer representative `ī ∈ (-q / 2, q / 2]` congruent to `i` modulo `q`. -/
@@ -86,7 +86,7 @@ def symmRep (q : ℕ) (i : ℤ) : ℤ :=
   if 2 * r ≤ (q : ℤ) then r else r - (q : ℤ)
 
 /-- Collection `Σ^{[s]}(A)` of sums of subsets of `A` of cardinality at most `s`. -/
-def subsetSumsUpTo (s : ℕ) (A : Finset ℤ) : Finset ℤ :=
+@[expose] def subsetSumsUpTo (s : ℕ) (A : Finset ℤ) : Finset ℤ :=
   (A.powerset.filter fun B ↦ B.card ≤ s).image fun B ↦ ∑ x ∈ B, x
 
 theorem egyptianSum_def (A : Finset ℕ) :

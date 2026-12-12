@@ -235,12 +235,13 @@ structure ProperIntGAP (k : ℕ) where
     fun ℓ ↦ base + ∑ i : Fin k, (ℓ i (Finset.mem_univ i) : ℤ) * step i).card = ∏ i : Fin k, len i
 
 /-- Membership set of a `ProperIntGAP`. -/
-def ProperIntGAP.toFinset {k : ℕ} (P : ProperIntGAP k) : Finset ℤ :=
+@[expose] def ProperIntGAP.toFinset {k : ℕ} (P : ProperIntGAP k) : Finset ℤ :=
   (Finset.univ.pi fun i ↦ Finset.range (P.len i)).image
     fun ℓ ↦ P.base + ∑ i : Fin k, (ℓ i (Finset.mem_univ i) : ℤ) * P.step i
 
 /-- Homogeneous `c s P` dilation of `P` with centered steps. -/
-def ProperIntGAP.isHomogeneousTranslateOf {k : ℕ} (Q P : ProperIntGAP k) (scale : ℝ) : Prop :=
+@[expose] def ProperIntGAP.isHomogeneousTranslateOf {k : ℕ} (Q P : ProperIntGAP k) (scale : ℝ) :
+    Prop :=
   (∀ i, Q.step i = P.step i) ∧
   (∃ d : ℤ, d ∣ Q.base ∧ ∀ i, d ∣ P.step i) ∧
   (∀ i, (Q.len i : ℝ) ≥ scale * (P.len i : ℝ))
@@ -250,7 +251,7 @@ for any `β > 1` and `0 < η < 1`, there exist `c > 0` and `k ≥ 1` such that e
 subset `A ⊆ [n]` (`|A| = m`, `n ≤ m^β`) and `s ∈ [m^η, c m / log m]` admits `Â ⊆ A`
 contained in a proper GAP `P` of dimension `≤ k` whose `s`-subset sums contain a homogeneous
 translate of `c s P`. -/
-def HomogeneousAPBuildHyp : Prop :=
+@[expose] def HomogeneousAPBuildHyp : Prop :=
   ∀ (β η : ℝ), 1 < β → 0 < η → η < 1 →
     ∃ (c : ℝ) (k : ℕ), 0 < c ∧ 0 < k ∧
       ∀ (n : ℕ) (A : Finset ℤ) (s : ℕ),
@@ -367,26 +368,25 @@ theorem card_divisors_le_of_le_sq :
             gcongr
         _ = 2 * max 1 PaperLib.Nat.wigertGlobalConst * Real.log q / Real.log (Real.log q) := by ring
 
-/-- **Claim 1 (`eq:sol-count`)**, modular solution-count bound:
-Suppose `q ≥ 3`, `0 < T < q` with `Nat.Coprime T q`, `I ⊆ [1, B_I]`, `J ⊆ [0, q)` such that every
-`j₀ ∈ J` has an inverse `i ∈ I` (`(i : ℤ) * j₀ ≡ 1 [ZMOD q]`) and satisfies
-`|symmRep q (T * j₀)| ≤ B_J`. Let `M = ⌊(B_I * B_J : ℝ) / q⌋₊`. If `B_I * B_J ≤ q ^ 2`, then
-`J.card ≤ (2 * M + 2) * exp (C * log q / log (log q))` (where `C` is the Wigert constant from
-`card_divisors_le_of_le_sq`). -/
-theorem claim_sol_count {q T : ℕ} (hq : 3 ≤ q) (hT0 : 0 < T) (hTq : T < q)
-    (hcop : Nat.Coprime T q) {B_I B_J : ℝ} (hBI : 0 ≤ B_I)
-    (hbound_sq : B_I * B_J ≤ (q : ℝ) ^ 2)
-    {I : Finset ℕ} (hI_pos : ∀ i ∈ I, 1 ≤ i) (hI_le : ∀ i ∈ I, (i : ℝ) ≤ B_I)
-    {J : Finset ℤ} (hJ_range : ∀ j₀ ∈ J, 0 ≤ j₀ ∧ j₀ < q)
-    (hJ_inv : ∀ j₀ ∈ J, ∃ i ∈ I, ((i : ℤ) * j₀ ≡ 1 [ZMOD q]))
-    (hJ_rep : ∀ j₀ ∈ J, |(symmRep q (T * j₀) : ℝ)| ≤ B_J) :
-    ∃ C > (0 : ℝ),
-      (J.card : ℝ) ≤
-        ((2 * ⌊B_I * B_J / q⌋₊ + 2 : ℕ) : ℝ) *
-          Real.exp (C * Real.log q / Real.log (Real.log q)) := by
+/-- **Claim 1 (`eq:sol-count`)**, uniform-constant version:
+there exists an absolute constant `C > 0` such that for all `q ≥ 3`, `0 < T < q` with
+`Nat.Coprime T q`, `I ⊆ [1, B_I]`, and `J ⊆ [0, q)` satisfying the modular-inverse and
+symmetric-representative hypotheses with `B_I * B_J ≤ q ^ 2`, we have
+`J.card ≤ (2 * ⌊B_I * B_J / q⌋₊ + 2) * exp (C * log q / log (log q))`. -/
+theorem claim_sol_count_uniform :
+    ∃ C > (0 : ℝ), ∀ {q T : ℕ}, 3 ≤ q → 0 < T → T < q → Nat.Coprime T q →
+      ∀ {B_I B_J : ℝ}, 0 ≤ B_I → B_I * B_J ≤ (q : ℝ) ^ 2 →
+      ∀ {I : Finset ℕ}, (∀ i ∈ I, 1 ≤ i) → (∀ i ∈ I, (i : ℝ) ≤ B_I) →
+      ∀ {J : Finset ℤ}, (∀ j₀ ∈ J, 0 ≤ j₀ ∧ j₀ < q) →
+        (∀ j₀ ∈ J, ∃ i ∈ I, ((i : ℤ) * j₀ ≡ 1 [ZMOD q])) →
+        (∀ j₀ ∈ J, |(symmRep q (T * j₀) : ℝ)| ≤ B_J) →
+        (J.card : ℝ) ≤
+          ((2 * ⌊B_I * B_J / q⌋₊ + 2 : ℕ) : ℝ) *
+            Real.exp (C * Real.log q / Real.log (Real.log q)) := by
   classical
   obtain ⟨C, hC, hWig⟩ := card_divisors_le_of_le_sq
-  refine ⟨C, hC, ?_⟩
+  refine ⟨C, hC, fun {q T} hq hT0 hTq hcop {B_I B_J} hBI hbound_sq {I} hI_pos hI_le {J}
+      hJ_range hJ_inv hJ_rep ↦ ?_⟩
   have hqpos : 0 < q := by omega
   have hqR : (0 : ℝ) < q := by exact_mod_cast hqpos
   let M : ℕ := ⌊B_I * B_J / q⌋₊
@@ -558,5 +558,24 @@ theorem claim_sol_count {q T : ℕ} (hq : 3 ≤ q) (hT0 : 0 < T) (hTq : T < q)
     _ ≤ (xRangeGood.card : ℝ) * Real.exp (C * Real.log q / Real.log (Real.log q)) := htarget_le
     _ ≤ ((2 * M + 2 : ℕ) : ℝ) * Real.exp (C * Real.log q / Real.log (Real.log q)) := by
         gcongr
+
+/-- **Claim 1 (`eq:sol-count`)**, modular solution-count bound:
+Suppose `q ≥ 3`, `0 < T < q` with `Nat.Coprime T q`, `I ⊆ [1, B_I]`, `J ⊆ [0, q)` such that every
+`j₀ ∈ J` has an inverse `i ∈ I` (`(i : ℤ) * j₀ ≡ 1 [ZMOD q]`) and satisfies
+`|symmRep q (T * j₀)| ≤ B_J`. Let `M = ⌊(B_I * B_J : ℝ) / q⌋₊`. If `B_I * B_J ≤ q ^ 2`, then
+`J.card ≤ (2 * M + 2) * exp (C * log q / log (log q))`. -/
+theorem claim_sol_count {q T : ℕ} (hq : 3 ≤ q) (hT0 : 0 < T) (hTq : T < q)
+    (hcop : Nat.Coprime T q) {B_I B_J : ℝ} (hBI : 0 ≤ B_I)
+    (hbound_sq : B_I * B_J ≤ (q : ℝ) ^ 2)
+    {I : Finset ℕ} (hI_pos : ∀ i ∈ I, 1 ≤ i) (hI_le : ∀ i ∈ I, (i : ℝ) ≤ B_I)
+    {J : Finset ℤ} (hJ_range : ∀ j₀ ∈ J, 0 ≤ j₀ ∧ j₀ < q)
+    (hJ_inv : ∀ j₀ ∈ J, ∃ i ∈ I, ((i : ℤ) * j₀ ≡ 1 [ZMOD q]))
+    (hJ_rep : ∀ j₀ ∈ J, |(symmRep q (T * j₀) : ℝ)| ≤ B_J) :
+    ∃ C > (0 : ℝ),
+      (J.card : ℝ) ≤
+        ((2 * ⌊B_I * B_J / q⌋₊ + 2 : ℕ) : ℝ) *
+          Real.exp (C * Real.log q / Real.log (Real.log q)) := by
+  obtain ⟨C, hC, h⟩ := claim_sol_count_uniform
+  exact ⟨C, hC, h hq hT0 hTq hcop hBI hbound_sq hI_pos hI_le hJ_range hJ_inv hJ_rep⟩
 
 end Papers.arxiv_2404_16016

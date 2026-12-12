@@ -13,8 +13,13 @@ module
 
 public import Papers.arxiv_2404_16016.Defs
 public import Papers.arxiv_2404_16016.Entropy
+public import Papers.arxiv_2404_16016.EntropyLower
 public import Papers.arxiv_2404_16016.ModularInverses
+public import Papers.arxiv_2404_16016.ModularInversesThm
 public import Papers.arxiv_2404_16016.Absorption
+public import Papers.arxiv_2404_16016.AbsorptionMain
+public import Papers.arxiv_2404_16016.AbsorptionLoop
+public import Papers.arxiv_2404_16016.MainCount
 
 import Mathlib.Tactic.NormNum
 
@@ -32,6 +37,10 @@ totalizations:
   giving a unique `c > 0` with `0 < optEnt c 4`.
 * `lem_nbh_hyps`: `q = 7`, `k = 1`, `d = ![1]`, `a = ![2]` satisfies all hypotheses of
   `lem_nbh` (including `b₁ ≤ 7`).
+* `claim_absorption_step_hyps`: `ε = 1, L = 2, Q = {3}, B 3 = {3}` satisfies
+  `claim_absorption_step`.
+* `thm_main_count_explicit_den_witness`: `(1/2 : ℚ).den = 2` is `16^(3/4)`-powersmooth (`2 ≤ 8`).
+* `main_theorems_witness`: `thm_main_prime` and `thm_main_count` are jointly instantiated.
 -/
 
 public section
@@ -140,5 +149,35 @@ theorem claim_absorption_step_hyps :
         rw [Nat.one_le_floor_iff, ← Real.sqrt_eq_rpow]
         exact Real.one_le_sqrt.mpr (by norm_num)
       simpa using h3
+
+/-- `(1 / 2 : ℚ)` has `16^(3/4)`-powersmooth denominator (`2 ≤ 8`),
+witnessing `thm_main_count_explicit`. -/
+theorem thm_main_count_explicit_den_witness :
+    IsPowersmooth ((16 : ℝ) ^ (3 / 4 : ℝ)) (1 / 2 : ℚ).den := by
+  have hden : (1 / 2 : ℚ).den = 2 := by norm_num
+  rw [hden]
+  refine ⟨by decide, fun p k hp hdvd ↦ ?_⟩
+  have hpk_le : p ^ k ≤ 2 := Nat.le_of_dvd (by decide) hdvd
+  have h8 : (2 : ℝ) ≤ (16 : ℝ) ^ (3 / 4 : ℝ) := by
+    have h16 : (16 : ℝ) = (2 : ℝ) ^ (4 : ℝ) := by norm_num
+    rw [h16, ← Real.rpow_mul (by norm_num)]
+    norm_num
+  exact le_trans (by exact_mod_cast hpk_le) h8
+
+/-- Type-level witness bundling `thm_main_prime` and `thm_main_count`. -/
+theorem main_theorems_witness :
+    Nonempty (HomogeneousAPBuildHyp →
+      ∀ {δ ε : ℝ}, 0 < δ → 0 < ε → ε < 1 →
+        ∃ Q : ℕ, ∀ q : ℕ, Q ≤ q → Nat.Prime q →
+          ∀ I : Finset ℕ, I ⊆ Finset.Icc ⌈(q : ℝ) ^ ε⌉₊ ⌊2 * (q : ℝ) ^ ε⌋₊ →
+            (∀ i ∈ I, Nat.Coprime i q) → δ * (q : ℝ) ^ ε ≤ (I.card : ℝ) →
+            ∀ r : ZMod q, ∃ B ⊆ I, B.card ≤ ⌊(q : ℝ) ^ (ε / 2)⌋₊ ∧
+              ∑ b ∈ B, ((b : ZMod q)⁻¹) = r) ∧
+    Nonempty (PrimePowerModInvHyp →
+      ∀ {x : ℚ} {ε : ℝ}, 0 < x → 0 < ε → Filter.atTop.Eventually fun n : ℕ ↦
+        (2 : ℝ) ^ ((limitConst (limitParam x) - ε) * n) ≤ (egyptianCountEq n x : ℝ) ∧
+          (egyptianCountEq n x : ℝ) ≤ (2 : ℝ) ^ ((limitConst (limitParam x) + ε) * n)) := by
+  refine ⟨⟨fun hHAP {δ ε} hδ hε0 hε1 ↦ thm_main_prime hHAP hδ hε0 hε1⟩,
+    ⟨fun hPP {x ε} hx hε ↦ (thm_main_count hPP).2.2.2.2.2.2 hx hε⟩⟩
 
 end Papers.arxiv_2404_16016

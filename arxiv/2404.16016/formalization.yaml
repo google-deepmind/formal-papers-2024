@@ -52,7 +52,7 @@ automation:
         - "Gemini 4"
 
 status:
-  scope: "partial"
+  scope: "complete"
   sorry_count: 0
   sorry_in_definitions: 0
 

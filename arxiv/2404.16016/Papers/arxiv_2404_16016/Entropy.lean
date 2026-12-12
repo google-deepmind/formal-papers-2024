@@ -106,6 +106,32 @@ private lemma binEntropy_le_cross {p q : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1)
       simp only [Real.negMulLog_def]
       linarith
 
+/-- `binEnt2` is monotone increasing on `[0, 1 / 2]`. -/
+theorem binEnt2_monoOn_half : MonotoneOn binEnt2 (Set.Icc 0 (1 / 2)) := by
+  intro p hp q hq hpq
+  rw [binEnt2_def, binEnt2_def]
+  refine div_le_div_of_nonneg_right ?_ (Real.log_nonneg one_le_two)
+  rcases eq_or_lt_of_le hq.2 with hq_half | hq_lt
+  · have h_half : Real.binEntropy (1 / 2) = Real.log 2 := by
+      rw [Real.binEntropy_eq_negMulLog_add_negMulLog_one_sub]
+      norm_num [Real.negMulLog_def]
+      rw [Real.log_div one_ne_zero two_ne_zero, Real.log_one, zero_sub]
+      ring
+    rw [hq_half, h_half]
+    exact Real.binEntropy_le_log_two
+  · by_cases hq0 : q = 0
+    · have hp0 : p = 0 := le_antisymm (hpq.trans hq0.le) hp.1
+      rw [hp0, hq0]
+    · have hq_pos : 0 < q := lt_of_le_of_ne hq.1 (Ne.symm hq0)
+      have h1q : 0 < 1 - q := by linarith
+      have hratio_lt : q / (1 - q) < 1 := (div_lt_one h1q).mpr (by linarith)
+      have hlog_neg : Real.log (q / (1 - q)) ≤ 0 :=
+        Real.log_nonpos (div_pos hq_pos h1q).le hratio_lt.le
+      have hcross := binEntropy_le_cross hp.1 (by linarith [hp.2]) hq_pos (by linarith)
+      have hmul : 0 ≤ (p - q) * Real.log (q / (1 - q)) :=
+        mul_nonneg_of_nonpos_of_nonpos (sub_nonpos.mpr hpq) hlog_neg
+      linarith
+
 /-- **Lemma 2 (`lem:opt-dis`), uniqueness and existence**: for `n ≥ 1` and
 `0 < x < (1 / 2) * ∑_{m=1}^n 1 / m`, there is a unique `c > 0` such that
 `∑_{m=1}^n optProb c m n / m = x`. -/

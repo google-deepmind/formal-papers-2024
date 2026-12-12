@@ -1,0 +1,58 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "arxiv-2411.11610"
+  description: "Lean 4 formalization of \"Approximate predictive control barrier function for discrete-time systems\" (arXiv:2411.11610): the relation of two definitions of control barrier functions, the predictive control barrier function and its continuous extension, and input-to-state stability of the closed loop under an approximate safety filter."
+  authors:
+    - "Formal Papers Contributor"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Approximate predictive control barrier function for discrete-time systems"
+    authors:
+      - "Alexandre Didier"
+      - "Melanie N. Zeilinger"
+    id: "https://arxiv.org/abs/2411.11610"
+    type: "article"
+    relationship: "formalizes"
+    license: "LicenseRef-arXiv-nonexclusive-distrib-1.0"
+    license_url: "https://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+    author_endorsement: "other"
+    note: "Contributed under the name of Alexandre Didier, one of the authors of the paper. The contributor states that they hold the rights to the paper. The other author was not contacted separately."
+    year: 2024
+    url: "https://arxiv.org/abs/2411.11610v2"
+    source_category: "arxiv"
+    arxiv: "2411.11610"
+    arxiv_version: "v2"
+    submitted_date: "2024-11-18"
+    updated_date: "2025-08-25"
+
+classification:
+  arxiv:
+    - "eess.SY"
+    - "cs.SY"
+    - "math.OC"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: "builds-on"
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+
+automation:
+  methods:
+    - method: "autonomous"
+      models:
+        - "claude-opus-5-5"
+      framework: "Claude Code"
+  notes: "AI-authored Lean 4 formalization, checked by the Lean 4 kernel and by the automated lint and axiom audits."
+
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+
+review:
+  status: "agent-reviewed"
+  notes: "Statements were compared with the LaTeX source by the authoring agent. No human review has been recorded."

@@ -14,7 +14,7 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
 public import Papers.arxiv_2411_14634.Defs
 
-import PaperLib.NumberTheory.Prime.ShortIntervalGaps
+import Papers.arxiv_2411_14634.PNTShortInterval
 import Mathlib.Algebra.Field.ZMod
 import Mathlib.Combinatorics.Configuration
 import Mathlib.Data.ZMod.Basic
@@ -398,8 +398,9 @@ private lemma real_prime_quad_bounds {x η ε s q : ℝ}
   · nlinarith
   · nlinarith
 
-/-- Chooses a threshold `N₀` above which Dusart's prime gap yields a prime `q` fitting a projective
-plane block `q^2 + q + 1` alongside `s - 3` blocks of size `(n - 1)/(s - 1)`. -/
+/-- Chooses a threshold `N₀` above which a prime `q` from the classical Prime Number Theorem
+(`eventually_exists_prime_Ioc_mul`) fits a projective plane block `q^2 + q + 1` alongside `s - 3`
+blocks of size `(n - 1)/(s - 1)`. -/
 theorem exists_prime_quad_params {s : ℕ} (hs : 3 ≤ s) {ε : ℝ} (hε : 0 < ε) :
     ∃ N₀ : ℕ, ∀ n : ℕ, N₀ ≤ n →
       ∃ q : ℕ, q.Prime ∧
@@ -411,10 +412,9 @@ theorem exists_prime_quad_params {s : ℕ} (hs : 3 ≤ s) {ε : ℝ} (hε : 0 < 
   have hη_pos : 0 < η := lt_min (by norm_num) (by linarith)
   have hη_le1 : η ≤ 1 / 4 := min_le_left _ _
   have hη_le2 : η ≤ ε / 6 := min_le_right _ _
-  let M : ℝ := 1 / (5 * Real.sqrt η)
-  have hM_pos : 0 < M := by positivity
-  let B : ℝ := max (max 396738 (Real.exp M)) (max (16 / η) (8 * (s : ℝ) / η))
-  have hB_pos : 0 < B := lt_of_lt_of_le (by norm_num) ((le_max_left _ _).trans (le_max_left _ _))
+  obtain ⟨X₁, hX₁, hprime⟩ := eventually_exists_prime_Ioc_mul hη_pos
+  let B : ℝ := max X₁ (max (16 / η) (8 * (s : ℝ) / η))
+  have hB_pos : 0 < B := lt_of_lt_of_le (by linarith) (le_max_left _ _)
   refine ⟨Nat.ceil (B ^ 2 * ((s : ℝ) - 1)) + s + 2, fun n hn ↦ ?_⟩
   have hs3_r : (3 : ℝ) ≤ (s : ℝ) := by exact_mod_cast hs
   have hs1_pos : (0 : ℝ) < (s : ℝ) - 1 := by linarith
@@ -427,34 +427,12 @@ theorem exists_prime_quad_params {s : ℕ} (hs : 3 ≤ s) {ε : ℝ} (hε : 0 < 
   have hB_le_x : B ≤ x := by
     have hx_nonneg : 0 ≤ x := Real.sqrt_nonneg _
     nlinarith
-  have hx396 : (396738 : ℝ) ≤ x :=
-    ((le_max_left _ _).trans (le_max_left _ _)).trans hB_le_x
-  have hexpM_le : Real.exp M ≤ x :=
-    ((le_max_right _ _).trans (le_max_left _ _)).trans hB_le_x
+  have hX₁_le : X₁ ≤ x := (le_max_left _ _).trans hB_le_x
   have h16_le : 16 / η ≤ x :=
     ((le_max_left _ _).trans (le_max_right _ _)).trans hB_le_x
   have h8s_le : 8 * (s : ℝ) / η ≤ x :=
     ((le_max_right _ _).trans (le_max_right _ _)).trans hB_le_x
-  have hlog_ge : M ≤ Real.log x := by
-    rw [← Real.log_exp M]
-    exact Real.log_le_log (Real.exp_pos M) hexpM_le
-  have hlog_pos : 0 < Real.log x := lt_of_lt_of_le hM_pos hlog_ge
-  have hgap_le : 1 / (25 * (Real.log x) ^ 2) ≤ η := by
-    have hsq : M ^ 2 ≤ (Real.log x) ^ 2 := pow_le_pow_left₀ hM_pos.le hlog_ge 2
-    have h25 : 25 * M ^ 2 = 1 / η := by
-      dsimp [M]
-      rw [div_pow, one_pow, mul_pow, Real.sq_sqrt hη_pos.le]
-      field_simp
-      norm_num
-    have hden : 1 / η ≤ 25 * (Real.log x) ^ 2 := by linarith
-    rw [div_le_iff₀ (by positivity)]
-    have : 1 ≤ η * (25 * (Real.log x) ^ 2) := by
-      have := mul_le_mul_of_nonneg_left hden hη_pos.le
-      rwa [mul_one_div_cancel hη_pos.ne'] at this
-    linarith
-  obtain ⟨q, hq, hxq, hqx⟩ := PaperLib.Nat.dusart_exists_prime_Ioc hx396
-  have hq_upper : (q : ℝ) ≤ x * (1 + η) :=
-    hqx.trans (mul_le_mul_of_nonneg_left (by linarith) (by linarith))
+  obtain ⟨q, hq, hxq, hq_upper⟩ := hprime x hX₁_le
   obtain ⟨hq_2x, hq_eps, hs_lt_q, hq1_x2⟩ :=
     real_prime_quad_bounds hη_pos hη_le1 hη_le2 hs3_r h16_le h8s_le hxq hq_upper
   let ℓ := (n - 1) / (s - 1)

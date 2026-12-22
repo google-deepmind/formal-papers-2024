@@ -1,0 +1,101 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "arxiv-2412.17003"
+  description: >-
+    Lean 4 formalization of Roni Con, "Anonymous Shamir's Secret Sharing via Reed-Solomon
+    Codes Against Permutations, Insertions, and Deletions" (arXiv:2412.17003v3).
+  authors:
+    - "Google DeepMind"
+  license: "Apache-2.0"
+
+sources:
+  - title: >-
+      Anonymous Shamir's Secret Sharing via Reed-Solomon Codes Against Permutations,
+      Insertions, and Deletions
+    authors:
+      - "Roni Con"
+    id: "arxiv:2412.17003"
+    type: "article"
+    relationship: "formalizes"
+    license: "CC-BY-4.0"
+    license_url: "https://creativecommons.org/licenses/by/4.0/"
+    author_endorsement: "not-contacted"
+    year: 2024
+    url: "https://arxiv.org/abs/2412.17003v3"
+    source_category: "arxiv"
+    arxiv: "2412.17003"
+    arxiv_version: "v3"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: "builds-on"
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+
+automation:
+  methods:
+    - method: "autonomous"
+      models:
+        - "Gemini 4"
+
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+    - declaration: "Papers.arxiv_2412_17003.clm_correcting_cond"
+      file: "Papers/arxiv_2412_17003/CodingAndAnonymity.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2412_17003.cor_ano_sec_ramp"
+      file: "Papers/arxiv_2412_17003/CodingAndAnonymity.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2412_17003.prop_algebraic_condition"
+      file: "Papers/arxiv_2412_17003/CodingAndAnonymity.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2412_17003.clm_no_intersection_eq_sub_pair"
+      file: "Papers/arxiv_2412_17003/MinimalSubpairsAndDet.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2412_17003.decomposition_exists_unique"
+      file: "Papers/arxiv_2412_17003/MinimalSubpairsAndDet.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2412_17003.clm_two_dis_ind_in_free"
+      file: "Papers/arxiv_2412_17003/MinimalSubpairsAndDet.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2412_17003.prop_formal_det_1"
+      file: "Papers/arxiv_2412_17003/MinimalSubpairsAndDet.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2412_17003.prop_existence_first_cond_count"
+      file: "Papers/arxiv_2412_17003/SchwartzZippelAndExistence.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2412_17003.prop_existence_first_cond"
+      file: "Papers/arxiv_2412_17003/SchwartzZippelAndExistence.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2412_17003.prop_determinant_implies_robustness"
+      file: "Papers/arxiv_2412_17003/RobustnessAndMain.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2412_17003.thm_main"
+      file: "Papers/arxiv_2412_17003/RobustnessAndMain.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2412_17003.cor_ano_sec_ramp_exists"
+      file: "Papers/arxiv_2412_17003/RobustnessAndMain.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2412_17003.thm_cnst_k_2"
+      file: "Papers/arxiv_2412_17003/ExplicitK2.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2412_17003.cor_cnst_k_2"
+      file: "Papers/arxiv_2412_17003/ExplicitK2.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2412_17003.thm_abc_poly"
+      file: "Papers/arxiv_2412_17003/MasonStothers.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2412_17003.thm_cnst_k_gen"
+      file: "Papers/arxiv_2412_17003/ExplicitGen.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2412_17003.cor_cnst_k_gen"
+      file: "Papers/arxiv_2412_17003/ExplicitGen.lean"
+      sorry_count: 0
+
+review:
+  status: "agent-reviewed"

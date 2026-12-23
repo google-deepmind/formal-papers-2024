@@ -4,7 +4,7 @@ version: "v0.4"
 
 project:
   name: "Papers.arxiv_2405_15887"
-  description: "Partial Lean 4 formalization of \"Data-adaptive exposure thresholds for the Horvitz-Thompson estimator of the Average Treatment Effect in experiments with network interference\" (arxiv:2405.15887v2): the exposure-threshold Horvitz-Thompson estimator; its exact signed bias on power cycles under unit randomization (Proposition 1); instances where the printed formulas of Propositions 2, 3 and 4 fail; and the union bounds and some proof steps of Theorem 1 and Corollary 1. The concentration bounds and Proposition 5 are not formalized."
+  description: "Lean 4 formalization of \"Data-adaptive exposure thresholds for the Horvitz-Thompson estimator of the Average Treatment Effect in experiments with network interference\" (arxiv:2405.15887v2): the exposure-threshold Horvitz-Thompson estimator and its estimated mean squared error; Theorem 1 and Corollary 1 on the probability of selecting the wrong threshold, under unit-level and cluster-level Bernoulli randomization (the latter for clusters of bounded size); the exact signed bias on power cycles under unit randomization (Proposition 1); counterexamples to the printed formulas of Propositions 2, 3 and 4 with corrected general statements; and Proposition 5 for finite sets of thresholds, where it is trivial."
   authors:
     - "Jeffrey Arnold"
   license: "Apache-2.0"

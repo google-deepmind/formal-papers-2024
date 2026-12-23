@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Papers.arxiv_2405_15887"
+  description: "Lean 4 formalization of \"Data-adaptive exposure thresholds for the Horvitz-Thompson estimator of the Average Treatment Effect in experiments with network interference\" (arxiv:2405.15887v2): the exposure-threshold Horvitz-Thompson estimator and its estimated mean squared error; Theorem 1 and Corollary 1 on the probability of selecting the wrong threshold, under unit-level and cluster-level Bernoulli randomization (the latter for clusters of bounded size); the exact signed bias on power cycles under unit randomization (Proposition 1); counterexamples to the printed formulas of Propositions 2, 3 and 4 with corrected general statements; and Proposition 5 for finite sets of thresholds, where it is trivial."
+  authors:
+    - "Jeffrey Arnold"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Data-adaptive exposure thresholds for the Horvitz-Thompson estimator of the Average Treatment Effect in experiments with network interference"
+    authors:
+      - "Vydhourie Thiyageswaran"
+      - "Tyler McCormick"
+      - "Jennifer Brennan"
+    id: "arxiv:2405.15887"
+    type: "article"
+    relationship: "formalizes"
+    license: "CC-BY-4.0"
+    license_url: "https://creativecommons.org/licenses/by/4.0/"
+    author_endorsement: "not-contacted"
+    year: 2024
+    url: "https://arxiv.org/abs/2405.15887v2"
+    source_category: "arxiv"
+    arxiv: "2405.15887"
+    arxiv_version: "v2"
+    submitted_date: "2024-05-24"
+    updated_date: "2025-02-04"
+
+classification:
+  arxiv:
+    - "stat.ME"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: "builds-on"
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+  - id: "https://github.com/Jiyuan-Tan/CausalSmith"
+    relationship: "adapts"
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "Claude Code"
+      prompting_notes: "Written with Claude (an AI coding assistant) under Jeffrey Arnold's direction; the statements were checked against the source by separate AI review agents; Jeffrey Arnold is responsible for the submission."
+
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+
+review:
+  status: "agent-reviewed"
